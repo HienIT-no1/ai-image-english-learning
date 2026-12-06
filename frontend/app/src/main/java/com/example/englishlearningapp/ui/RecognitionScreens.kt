@@ -250,7 +250,7 @@ class RecognitionFragment : ScreenFragment() {
                     errorMsg = null
                     if (it.detections.isNotEmpty()) {
                         val timestamp = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(Date())
-                        val entries = it.detections.map { detection ->
+                        val entries = uniqueDetectionsByWord(it.detections).map { detection ->
                             RecognitionHistoryCodec.encode(RecognitionHistoryEntry(
                                 detection.vocabulary.vocabularyId?.toString(), detection.vocabulary.word,
                                 detection.vocabulary.ipa.orEmpty(), detection.vocabulary.meaningVi.orEmpty(), timestamp))
@@ -287,11 +287,12 @@ class RecognitionFragment : ScreenFragment() {
         if (currentResult != null) {
             photo?.setDetections(currentResult.detections, currentResult.imageWidth, currentResult.imageHeight)
 
-            if (currentResult.detections.isEmpty()) {
+            val uniqueDetections = uniqueDetectionsByWord(currentResult.detections)
+            if (uniqueDetections.isEmpty()) {
                 notice("Không tìm thấy đồ vật nào. Hãy thử chụp gần hơn.")
             } else {
-                section("Từ vựng phát hiện (${currentResult.detections.size}):")
-                currentResult.detections.forEach { det ->
+                section("Từ vựng phát hiện (${uniqueDetections.size}):")
+                uniqueDetections.forEach { det ->
                     val card = column(color = Palette.surface, padding = 14)
 
                     text(det.vocabulary.word, 18, Palette.white, bold = true, parent = card)
@@ -337,4 +338,9 @@ class RecognitionFragment : ScreenFragment() {
             go(R.id.flashcardFragment)
         }
     }
+
+    private fun uniqueDetectionsByWord(detections: List<DetectionItemDto>): List<DetectionItemDto> =
+        detections
+            .sortedByDescending { it.confidence }
+            .distinctBy { it.vocabulary.word.ifBlank { it.label }.trim().lowercase() }
 }

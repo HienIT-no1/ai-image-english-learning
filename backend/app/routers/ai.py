@@ -17,7 +17,7 @@ def read_image(file: UploadFile):
     return data
 
 @router.post("/detect/realtime",response_model=RealtimeDetectResponse)
-def detect_realtime(file: UploadFile=File(...),conf: float=Query(.55,ge=.1,le=1.0),db: Session=Depends(get_db)):
+def detect_realtime(file: UploadFile=File(...),conf: float=Query(.60,ge=.1,le=1.0),db: Session=Depends(get_db)):
     """Read-only scanning in the worker pool, without database writes or cloud uploads."""
     data=read_image(file)
     try:
@@ -27,7 +27,7 @@ def detect_realtime(file: UploadFile=File(...),conf: float=Query(.55,ge=.1,le=1.
     return {"image_width":width,"image_height":height,"count":len(detections),"detections":detections}
 
 @router.post("/detect/capture",response_model=CaptureDetectResponse)
-def detect_and_capture(file: UploadFile=File(...),conf: float=Query(.55,ge=.1,le=1.0),
+def detect_and_capture(file: UploadFile=File(...),conf: float=Query(.60,ge=.1,le=1.0),
                        user: User=Depends(get_current_user),db: Session=Depends(get_db)):
     """Validate the account before inference, upload or vocabulary creation."""
     data=read_image(file)

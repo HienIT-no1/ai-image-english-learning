@@ -13,7 +13,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 
 class AiRepository(private val api: ApiService) {
 
-    suspend fun detectCapture(context: Context, imageUri: Uri, conf: Float = 0.35f): Result<CaptureDetectResponseDto> = withContext(Dispatchers.IO) {
+    suspend fun detectCapture(context: Context, imageUri: Uri, conf: Float = 0.60f): Result<CaptureDetectResponseDto> = withContext(Dispatchers.IO) {
         try { Result.success(run {
             val contentResolver = context.contentResolver
             val bytes = contentResolver.openInputStream(imageUri)?.use { it.readBytes() }
@@ -31,7 +31,7 @@ class AiRepository(private val api: ApiService) {
         catch (error: Exception) { Result.failure(error) }
     }
 
-    suspend fun detectRealtime(imageBytes: ByteArray, conf: Float = 0.35f): Result<com.example.englishlearningapp.data.model.RealtimeDetectResponseDto> = withContext(Dispatchers.IO) {
+    suspend fun detectRealtime(imageBytes: ByteArray, conf: Float = 0.60f): Result<com.example.englishlearningapp.data.model.RealtimeDetectResponseDto> = withContext(Dispatchers.IO) {
         try { Result.success(run {
             val requestFile = imageBytes.toRequestBody("image/jpeg".toMediaTypeOrNull())
             val body = MultipartBody.Part.createFormData("file", "frame.jpg", requestFile)

@@ -55,19 +55,64 @@ def _candidates(model, image, conf):
     return [Candidate(str(model.names[int(b.cls[0])]), float(b.conf[0]), tuple(float(v) for v in b.xyxy[0].tolist()))
             for result in model.predict(source=image, conf=conf, verbose=False) for b in result.boxes]
 
+def _box_geometry(a: Candidate, b: Candidate) -> tuple[float, float, float]:
+    x1, y1 = max(a.box[0], b.box[0]), max(a.box[1], b.box[1])
+    x2, y2 = min(a.box[2], b.box[2]), min(a.box[3], b.box[3])
+    intersection = max(0.0, x2 - x1) * max(0.0, y2 - y1)
+    aa = max(0.0, a.box[2] - a.box[0]) * max(0.0, a.box[3] - a.box[1])
+    ab = max(0.0, b.box[2] - b.box[0]) * max(0.0, b.box[3] - b.box[1])
+    return intersection, aa, ab
+
+
 def overlap(a, b):
-    x1,y1=max(a.box[0],b.box[0]),max(a.box[1],b.box[1])
-    x2,y2=min(a.box[2],b.box[2]),min(a.box[3],b.box[3])
-    intersection=max(0.0,x2-x1)*max(0.0,y2-y1)
-    aa=max(0.0,a.box[2]-a.box[0])*max(0.0,a.box[3]-a.box[1])
-    ab=max(0.0,b.box[2]-b.box[0])*max(0.0,b.box[3]-b.box[1])
-    return intersection/(aa+ab-intersection) if aa+ab-intersection else 0.0
+    intersection, aa, ab = _box_geometry(a, b)
+    return intersection / (aa + ab - intersection) if aa + ab - intersection else 0.0
+
+
+def containment(a: Candidate, b: Candidate) -> float:
+    """Return intersection over the smaller box area to catch nested duplicate boxes."""
+    intersection, aa, ab = _box_geometry(a, b)
+    min_area = min(aa, ab)
+    return intersection / min_area if min_area else 0.0
+
+
+# Closely related labels that represent the same physical object when overlapping.
+LABEL_FAMILIES = {
+    "table": "table",
+    "dining table": "table",
+    "kitchen table": "table",
+    "coffee table": "table",
+}
+
+
+def _label_family(label: str) -> str:
+    normalized = label.strip().lower()
+    return LABEL_FAMILIES.get(normalized, normalized)
+
+
+def deduplicate_candidates(candidates: list[Candidate]) -> list[Candidate]:
+    """Keep the highest-confidence box when duplicate or nested boxes overlap."""
+    result: list[Candidate] = []
+    for candidate in sorted(candidates, key=lambda c: c.confidence, reverse=True):
+        family = _label_family(candidate.label)
+        is_duplicate = any(
+            (
+                _label_family(old.label) == family
+                and (overlap(candidate, old) >= 0.45 or containment(candidate, old) >= 0.75)
+            )
+            or overlap(candidate, old) >= 0.70
+            for old in result
+        )
+        if not is_duplicate:
+            result.append(candidate)
+    return result
 
 # Only equivalent vocabulary classes; e.g. generic COCO bottle is not assumed to be a water bottle.
 REFERENCE_LABELS = {
-    "cell phone":"Phone", "tv":"tv", "mouse":"Mouse", "keyboard":"Keyboard", "laptop":"laptop",
+    "cell phone":"cellular telephone", "tv":"television", "mouse":"computer mouse",
+    "keyboard":"keyboard", "laptop":"laptop",
     "apple":"apple", "banana":"banana", "orange":"orange", "backpack":"backpack", "bed":"bed",
-    "chair":"chair", "clock":"clock", "couch":"couch", "dining table":"dining table",
+    "chair":"chair", "clock":"clock", "couch":"sofa", "dining table":"dining table",
     "microwave":"microwave", "oven":"oven", "refrigerator":"refrigerator", "scissors":"scissors",
     "sink":"sink", "toaster":"toaster", "toilet":"toilet",
 }
@@ -84,9 +129,8 @@ def reconcile(custom, reference):
                  and r.confidence>=original.confidence+.15 and overlap(original,r)>=.5]
         best=max(matches,key=lambda r:r.confidence,default=None)
         candidate=Candidate(REFERENCE_LABELS[best.label],best.confidence,best.box) if best else original
-        if not any(candidate.label.lower()==old.label.lower() and overlap(candidate,old)>=.65 for old in result):
-            result.append(candidate)
-    return result
+        result.append(candidate)
+    return deduplicate_candidates(result)
 
 def detect_candidates(image, conf):
     if float(image.reshape(-1,3).std(axis=0).max())<6.0:
@@ -95,10 +139,14 @@ def detect_candidates(image, conf):
         # Ultralytics predictors retain mutable state between requests.
         with _predict_lock:
             custom=_candidates(_load_model("best.pt"),image,conf)
-            if not custom or not settings.AI_REFERENCE_ENABLED:
-                return custom
+            if not settings.AI_REFERENCE_ENABLED:
+                return deduplicate_candidates(custom)
             reference=_candidates(_load_model("yolo11n.pt"),image,max(conf,.75))
-        return reconcile(custom,reference)
+        merged = reconcile(custom, reference)
+        for r in reference:
+            if r.label in REFERENCE_LABELS and r.confidence >= 0.80:
+                merged.append(Candidate(REFERENCE_LABELS[r.label], r.confidence, r.box))
+        return deduplicate_candidates(merged)
     except DetectionUnavailableError:
         raise
     except Exception as exc:

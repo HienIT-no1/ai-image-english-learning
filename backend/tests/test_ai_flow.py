@@ -8,7 +8,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.services import ai_service, ai_detection, cloudinary_service
-from app.services.ai_detection import Candidate, reconcile
+from app.services.ai_detection import Candidate, deduplicate_candidates, reconcile
 from app.services.cloudinary_service import UploadedImage, ImageStorageError
 from tests.test_topic_flow import isolated_db
 from tests.test_session_collection import api, register
@@ -141,6 +141,18 @@ def test_reference_corrects_only_stronger_same_object_predictions():
     assert reconcile([original],[Candidate('apple',.74,(0,0,100,100))])==[original]
     assert reconcile([original],[Candidate('bottle',.99,(0,0,100,100))])==[original]
     assert reconcile([Candidate('pomegranate',.9,original.box)],[apple])[0].label=='pomegranate'
+
+def test_deduplicate_candidates_merges_overlapping_and_nested_same_family_boxes():
+    # Nested/overlapping table & dining table detections keep only the highest-confidence box,
+    # same-box competing labels (IoU >= 0.70) keep the stronger one, while distinct objects
+    # on the table (laptop) and separate tables remain.
+    full_table=Candidate('table',.65,(0,0,200,200))
+    table_top=Candidate('dining table',.88,(10,10,180,140))
+    competing_dish=Candidate('dish',.78,(40,40,120,100))
+    laptop_on_table=Candidate('laptop',.85,(40,40,120,100))
+    second_table=Candidate('table',.72,(250,0,400,200))
+    kept=deduplicate_candidates([full_table,table_top,competing_dish,laptop_on_table,second_table])
+    assert kept==[table_top,laptop_on_table,second_table]
 
 def test_cloudinary_errors_do_not_expose_provider_credentials(monkeypatch):
     for key in ['CLOUDINARY_CLOUD_NAME','CLOUDINARY_API_KEY','CLOUDINARY_API_SECRET']:
