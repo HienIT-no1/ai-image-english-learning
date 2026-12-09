@@ -1,0 +1,115 @@
+'use client';
+
+import {useCallback,useEffect,useRef,useState} from 'react';
+import Link from 'next/link';
+import {Camera, Upload, ScanLine, LoaderCircle, ImagePlus, X, Play, Pause, Heart, Trophy, RotateCcw, Keyboard, Check, Volume2} from 'lucide-react';
+import {api,meaning,ApiError} from '@/lib/api';
+import type {DetectionResult,Game} from '@/lib/types';
+import {AudioButton,Empty,ErrorNotice,Loading,PageHeading,useApp} from './shared';
+
+export function RecognitionPage(){
+  const {notify,words,detail}=useApp();
+  const [file,setFile]=useState<File|null>(null),[preview,setPreview]=useState(''),[result,setResult]=useState<DetectionResult|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[camera,setCamera]=useState(false),[confidence,setConfidence]=useState(60);
+  const stream=useRef<MediaStream|null>(null),video=useRef<HTMLVideoElement>(null),fileInput=useRef<HTMLInputElement>(null);
+  const stopCamera=useCallback(()=>{stream.current?.getTracks().forEach(t=>t.stop());stream.current=null;setCamera(false);},[]);
+  useEffect(()=>()=>{stream.current?.getTracks().forEach(t=>t.stop());},[]);
+  useEffect(()=>{if(camera&&video.current&&stream.current){video.current.srcObject=stream.current;void video.current.play();}},[camera]);
+  useEffect(()=>{if(!file){setPreview('');return;}const url=URL.createObjectURL(file);setPreview(url);return()=>URL.revokeObjectURL(url);},[file]);
+  const select=(f:File|undefined)=>{
+    if(!f)return;if(!f.type.startsWith('image/')){setError('Hãy chọn một file ảnh.');return;}
+    if(f.size>10*1024*1024){setError('Ảnh cần nhỏ hơn 10 MB.');return;}
+    stopCamera();setFile(f);setResult(null);setError('');
+  };
+  const openCamera=async()=>{
+    setError('');
+    try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Camera cần HTTPS hoặc địa chỉ localhost và trình duyệt hỗ trợ.');stream.current=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});setCamera(true);setResult(null);}
+    catch(e){setError((e as Error).name==='NotAllowedError'?'Bạn chưa cấp quyền camera. Có thể chọn ảnh từ thiết bị để tiếp tục.':(e as Error).message);}
+  };
+  const capture=async()=>{
+    const v=video.current;if(!v?.videoWidth)return;
+    const canvas=document.createElement('canvas');canvas.width=v.videoWidth;canvas.height=v.videoHeight;canvas.getContext('2d')?.drawImage(v,0,0);
+    canvas.toBlob(blob=>{if(blob)select(new File([blob],'lenslearn-camera.jpg',{type:'image/jpeg'}));},'image/jpeg',.9);
+  };
+  const detect=async()=>{
+    if(!file||busy)return;setBusy(true);setError('');setResult(null);
+    try{const form=new FormData();form.append('file',file);const r=await api<DetectionResult>(`ai/detect/realtime?conf=${confidence/100}`,{method:'POST',body:form});setResult(r);}
+    catch(e){setError((e as Error).message);}finally{setBusy(false);}
+  };
+  return <><PageHeading eyebrow="SEE IT. LEARN IT." title="Thế giới là lớp học của bạn" description="Chụp hoặc chọn một hình ảnh. Khám phá những từ tiếng Anh ngay quanh mình."/>
+    <div className="recognition-grid"><section className="panel image-workspace"><div className="section-heading"><h2>Một hình ảnh, nhiều khám phá</h2><span className="tag"><ScanLine size={15}/>Nhận diện vật thể</span></div>
+      <div className={`image-dropzone ${preview||camera?'has-image':''}`} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();if(!busy)select(e.dataTransfer.files[0]);}}>
+        {camera?<video ref={video} playsInline muted/>:preview?<div className="detection-image"><img src={preview} alt="Ảnh bạn chọn để học từ vựng"/>{result?.detections.map((d,i)=><div key={i} className="detection-box" style={{left:`${d.box.x1/result.image_width*100}%`,top:`${d.box.y1/result.image_height*100}%`,width:`${(d.box.x2-d.box.x1)/result.image_width*100}%`,height:`${(d.box.y2-d.box.y1)/result.image_height*100}%`}}><span>{d.vocabulary.word} {Math.round(d.confidence*100)}%</span></div>)}</div>:<><div className="scan-frame"><ImagePlus size={52}/><span/></div><h3>Bắt đầu từ một điều quen thuộc</h3><p>Kéo thả ảnh vào đây hoặc chọn từ thiết bị.<br/>Ảnh rõ nét giúp nhận diện tốt hơn.</p><span className="muted">Ảnh JPG, PNG hoặc WebP · Tối đa 10 MB</span></>}
+      </div>
+      <input ref={fileInput} type="file" accept="image/*" className="sr-only" aria-label="Chọn ảnh nhận diện" onChange={e=>select(e.target.files?.[0])}/>
+      <div className="image-actions">{camera?<><button className="button primary" onClick={()=>void capture()}><Camera size={18}/>Chụp ảnh này</button><button className="button secondary" onClick={stopCamera}><X size={18}/>Tắt camera</button></>:<><button className="button secondary" disabled={busy} onClick={()=>void openCamera()}><Camera size={18}/>Mở camera</button><button className="button secondary" disabled={busy} onClick={()=>fileInput.current?.click()}><Upload size={18}/>Chọn ảnh</button></>}</div>
+      <label className="confidence-label">Độ tin cậy tối thiểu <strong>{confidence}%</strong><input type="range" min={20} max={90} step={5} disabled={busy} value={confidence} onChange={e=>setConfidence(Number(e.target.value))}/></label>
+      <ErrorNotice message={error} retry={file?()=>void detect():undefined}/><button className="button primary full" disabled={!file||busy||camera} onClick={()=>void detect()}>{busy?<LoaderCircle size={19} className="spin"/>:<ScanLine size={19}/>} {busy?'Đang khám phá hình ảnh…':'Khám phá từ trong ảnh'}</button><p className="image-privacy">Ảnh được gửi đến máy chủ để nhận diện. Luồng xem trước này không lưu ảnh vào lịch sử hay tạo từ mới.</p>
+    </section><section className="panel recognition-results"><div className="section-heading"><h2>Những từ bạn tìm thấy</h2>{result&&<span className="count-pill">{result.count} vật thể</span>}</div>
+      {busy?<Loading text="Đang tìm những điều thú vị trong ảnh…"/>:result?.detections.length?<div className="detection-list">{result.detections.map((d,i)=>{const word=words.find(w=>w.vocabulary_id===d.vocabulary.vocabulary_id);return <div className="detection-card" key={i}><div className="detection-card-heading"><span className="detected-tag">{Math.round(d.confidence*100)}% phù hợp</span><AudioButton text={d.vocabulary.word}/></div><h3>{d.vocabulary.word}</h3><p>{d.vocabulary.meaning_vi||'Chưa có nghĩa trong kho'}</p>{word?<button className="button small secondary full" onClick={()=>detail(word)}>Xem từ & lưu vào bộ sưu tập</button>:<small className="muted">Nhãn nhận diện: {d.label}</small>}</div>;})}</div>:<Empty title={result?'Chưa tìm thấy vật thể phù hợp':'Mỗi bức ảnh là một bài học'} description={result?'Thử ảnh rõ hơn hoặc giảm ngưỡng tin cậy.':'Kết quả nhận diện sẽ xuất hiện tại đây. Bạn có thể nghe phát âm và khám phá từng từ.'}/>}
+      <div className="photo-tip"><span>✦</span><div><strong>Mẹo nhỏ cho bạn</strong><p>Chọn đồ vật rõ ràng, đủ ánh sáng và ít bị che khuất để nhận diện tốt hơn.</p></div></div>
+    </section></div></>;
+}
+
+type Outcome={vocabulary_id:number;outcome:'SOLVED'|'MISSED';answer?:string};
+export function GamePage(){
+  const {user,topics,refreshPrivate}=useApp();
+  const [game,setGame]=useState<Game|null>(null),[source,setSource]=useState('RANDOM'),[topic,setTopic]=useState(''),[results,setResults]=useState<Outcome[]>([]),[input,setInput]=useState(''),[elapsed,setElapsed]=useState(0),[paused,setPaused]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[restoring,setRestoring]=useState(true);
+  const startKey=useRef<string|null>(null),resultsRef=useRef<Outcome[]>([]),gameRef=useRef<Game|null>(null),resolved=useRef(false),inputRef=useRef<HTMLInputElement>(null);
+  const storeKey=`lenslearn-shooter-${user?.user_id}`;const duration=15000;
+  useEffect(()=>{resultsRef.current=results;gameRef.current=game;},[results,game]);
+  useEffect(()=>{
+    let alive=true;
+    const restore=async()=>{
+      try{const s=JSON.parse(localStorage.getItem(storeKey)||'null');if(s?.run_id){const g=await api<Game>(`games/word-shooter/${s.run_id}`);if(alive&&!g.completed){setGame(g);gameRef.current=g;if(g.round.round_id===s.round_id&&g.round.status==='PLAYING'){setResults(s.results||[]);resultsRef.current=s.results||[];setElapsed(Math.min(s.elapsed||0,duration));setInput(s.input||'');setPaused(true);}}else localStorage.removeItem(storeKey);}}
+      catch(e){if(alive)setError((e as Error).message);}finally{if(alive)setRestoring(false);}
+    };void restore();return()=>{alive=false;};
+  },[storeKey]);
+  useEffect(()=>{
+    if(!game)return;
+    if(game.completed){localStorage.removeItem(storeKey);return;}
+    localStorage.setItem(storeKey,JSON.stringify({run_id:game.run_id,round_id:game.round.round_id,results,elapsed,input}));
+  },[game,results,elapsed,input,storeKey]);
+  const misses=results.filter(r=>r.outcome==='MISSED').length;
+  const roundDone=!!game&&(results.length>=game.round.words.length||misses>=4);
+  const target=game?.round.words[results.length];
+  const resolve=useCallback((outcome:'SOLVED'|'MISSED')=>{
+    const g=gameRef.current;const word=g?.round.words[resultsRef.current.length];
+    if(!word||resolved.current)return;resolved.current=true;
+    const next=[...resultsRef.current,{vocabulary_id:word.vocabulary_id,outcome,...(outcome==='SOLVED'?{answer:word.word}: {})}];
+    resultsRef.current=next;setResults(next);setInput('');setElapsed(0);
+  },[]);
+  useEffect(()=>{resolved.current=false;inputRef.current?.focus();},[results.length]);
+  useEffect(()=>{
+    if(!game||game.round.status!=='PLAYING'||roundDone||paused||busy)return;
+    const timer=setInterval(()=>setElapsed(e=>Math.min(e+100,duration)),100);
+    return()=>clearInterval(timer);
+  },[game,roundDone,paused,busy,results.length]);
+  useEffect(()=>{if(elapsed>=duration&&!paused)resolve('MISSED');},[elapsed,paused,resolve]);
+  useEffect(()=>{const change=()=>{if(document.hidden)setPaused(true);};document.addEventListener('visibilitychange',change);return()=>document.removeEventListener('visibilitychange',change);},[]);
+  const start=async()=>{
+    if(busy)return;setBusy(true);setError('');const key=startKey.current??crypto.randomUUID();startKey.current=key;
+    try{const g=await api<Game>('games/word-shooter',{method:'POST',body:JSON.stringify({client_session_id:key,source,...(source==='TOPIC'?{topic_id:Number(topic)}:{})})});setGame(g);gameRef.current=g;setResults([]);resultsRef.current=[];setElapsed(0);setInput('');setPaused(false);startKey.current=null;}
+    catch(e){if(e instanceof ApiError&&e.status<500)startKey.current=null;setError((e as Error).message);}finally{setBusy(false);}
+  };
+  const finish=async()=>{
+    if(!game||busy)return;setBusy(true);setError('');
+    try{const g=await api<Game>(`games/word-shooter/${game.run_id}/rounds/${game.round.round_id}/finish`,{method:'POST',body:JSON.stringify({results})});setGame(g);await refreshPrivate();}
+    catch(e){setError((e as Error).message);}finally{setBusy(false);}
+  };
+  const next=async()=>{
+    if(!game||busy)return;setBusy(true);setError('');
+    try{const g=await api<Game>(`games/word-shooter/${game.run_id}/rounds/${game.round.round_id}/next`,{method:'POST'});setGame(g);gameRef.current=g;setResults([]);resultsRef.current=[];setElapsed(0);setInput('');setPaused(false);}
+    catch(e){setError((e as Error).message);}finally{setBusy(false);}
+  };
+  if(restoring)return <Loading text="Đang khôi phục màn chơi…"/>;
+  return <><PageHeading eyebrow="PLAY. TYPE. REMEMBER." title="Bắn chữ — chạm tới từ mới" description="Gõ đúng từ trước khi nó chạm đáy. Mỗi từ là một cơ hội ghi nhớ." action={game&&game.round.status==='PLAYING'&&!roundDone?<button className="button secondary" onClick={()=>setPaused(p=>!p)}>{paused?<Play size={18}/>:<Pause size={18}/>} {paused?'Tiếp tục':'Tạm dừng'}</button>:undefined}/>
+    <ErrorNotice message={error}/>
+    {!game?<section className="panel game-intro"><div className="game-intro-art"><Keyboard size={64}/><span>Aa</span></div><h2>Một bàn phím. Một thử thách mới.</h2><p>Gõ chính xác từ đang rơi. Từ trả lời đúng và kết quả màn chơi được lưu vào tiến độ học của bạn.</p><div className="game-setup"><label>Nguồn từ<select value={source} disabled={busy||!!startKey.current} onChange={e=>setSource(e.target.value)}><option value="RANDOM">Ngẫu nhiên theo trình độ</option><option value="TOPIC">Theo chủ đề</option><option value="SAVED">Từ đã lưu</option><option value="DIFFICULT">Từ hay sai</option><option value="REVIEW">Ôn tập cá nhân</option></select></label>{source==='TOPIC'&&<label>Chủ đề<select value={topic} disabled={busy||!!startKey.current} onChange={e=>setTopic(e.target.value)}><option value="">Chọn một chủ đề</option>{topics.map(t=><option value={t.topic_id} key={t.topic_id}>{t.symbol} {t.name}</option>)}</select></label>}</div><button className="button primary" disabled={busy||(source==='TOPIC'&&!topic)} onClick={()=>void start()}>{busy?<LoaderCircle className="spin" size={18}/>:<Play size={18}/>}Bắt đầu chơi</button><small className="muted">20 từ mỗi màn · 4 lần bỏ lỡ kết thúc màn · Có thể tạm dừng</small></section>
+    :game.completed?<div className="completion panel"><div className="completion-icon"><Trophy size={48}/></div><h1>Hoàn thành chặng chơi!</h1><div className="quiz-result-score">{game.total_score}<span>điểm</span></div><p>Mỗi từ đã gõ là một bước tiến mới.</p><div className="completion-actions"><button className="button primary" onClick={()=>{setGame(null);localStorage.removeItem(storeKey);}}>Chọn chặng mới</button><Link href="/tien-do" className="button secondary">Xem tiến độ</Link></div></div>
+    :game.round.status!=='PLAYING'?<div className="completion panel"><div className="completion-icon">{game.round.status==='PASSED'?<Trophy size={48}/>:<RotateCcw size={48}/>}</div><h1>{game.round.status==='PASSED'?'Màn chơi hoàn thành!':'Cùng thử lại nhé!'}</h1><div className="quiz-result-score">{game.round.score}<span>điểm</span></div><p>{game.round.correct_count} từ đúng · {game.round.missed_count} từ bỏ lỡ · Combo cao nhất {game.round.max_combo}</p><button className="button primary" disabled={busy} onClick={()=>void next()}>{busy?<LoaderCircle className="spin" size={18}/>:<Play size={18}/>} {game.round.status==='PASSED'?'Tiếp tục chặng chơi':'Chơi lại màn này'}</button></div>
+    :<section className="game-arena"><div className="game-hud"><span>MÀN <strong>{game.round.stage}</strong></span><span>{results.length} / {game.round.words.length} từ</span><span className="game-lives" aria-label={`Còn ${4-misses} lượt bỏ lỡ`}>{[0,1,2,3].map(i=><Heart key={i} size={20} fill={i<4-misses?'currentColor':'none'} className={i<4-misses?'':'lost'}/>)}</span></div>
+      <div className="falling-field">{roundDone?<div className="game-round-ready"><Check size={44}/><h2>{misses>=4?'Màn chơi đã dừng':'Bạn đã đi hết bộ từ!'}</h2><p>Gửi kết quả để lưu điểm và tiến độ.</p><button className="button primary" disabled={busy} onClick={()=>void finish()}>{busy?<LoaderCircle className="spin" size={18}/>:<Trophy size={18}/>}Lưu kết quả màn chơi</button></div>:paused?<div className="game-pause-overlay"><Pause size={42}/><h2>Dừng một chút, nhớ lâu hơn.</h2><button className="button primary" onClick={()=>{setPaused(false);setTimeout(()=>inputRef.current?.focus(),0);}}>Tiếp tục chơi</button></div>:target?<div className="falling-word" style={{top:`${8+elapsed/duration*62}%`}}><strong>{target.word}</strong><span>{meaning(target)}</span></div>:null}<div className="ground-line"/><span className="field-hint">Gõ từ tiếng Anh trước khi chạm vạch</span></div>
+      <div className="game-input-row"><Keyboard size={23}/><input ref={inputRef} autoComplete="off" autoCapitalize="none" spellCheck={false} aria-label="Gõ từ đang rơi" placeholder="Gõ từ đang rơi…" disabled={paused||busy||roundDone} value={input} onChange={e=>{setInput(e.target.value);if(target&&e.target.value.trim().toLowerCase()===target.word.toLowerCase())resolve('SOLVED');}}/><span className={input&&target&&!target.word.toLowerCase().startsWith(input.toLowerCase())?'typing-error':''}>{input&&target&&!target.word.toLowerCase().startsWith(input.toLowerCase())?'Kiểm tra lại chữ vừa gõ':'Gõ đúng để ghi điểm'}</span></div>
+    </section>}
+  </>;
+}

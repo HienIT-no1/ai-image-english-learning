@@ -1,0 +1,118 @@
+{
+  "metadata": {
+    "pack_id": "lenslearn-vocabulary-v1",
+    "prepared_on": "2026-10-22",
+    "word_count": 525,
+    "topic_count": 21,
+    "level_policy": "Editorial teaching bands, not certified CEFR assignments.",
+    "pronunciation": "Broad US IPA automatically converted from pinned CMUdict ARPABET, with documented heteronym/stress selections and stomach+ache compound; not a recording or a certified dictionary.",
+    "content": "Original authored Vietnamese meanings and bilingual examples; no dictionary prose copied.",
+    "audio": "No audio files or invented audio URLs; use existing Android TTS."
+  },
+  "levels": {
+    "BEGINNER": 375,
+    "INTERMEDIATE": 125,
+    "ADVANCED": 25
+  },
+  "topics": {
+    "animals": {
+      "name": "Động vật",
+      "words": 25
+    },
+    "food": {
+      "name": "Đồ ăn",
+      "words": 25
+    },
+    "objects": {
+      "name": "Đồ vật",
+      "words": 25
+    },
+    "places": {
+      "name": "Địa điểm",
+      "words": 25
+    },
+    "nature": {
+      "name": "Thiên nhiên",
+      "words": 25
+    },
+    "adjectives": {
+      "name": "Tính từ",
+      "words": 25
+    },
+    "family": {
+      "name": "Gia đình và quan hệ",
+      "words": 25
+    },
+    "body": {
+      "name": "Cơ thể",
+      "words": 25
+    },
+    "clothes": {
+      "name": "Quần áo và phụ kiện",
+      "words": 25
+    },
+    "home": {
+      "name": "Nhà ở",
+      "words": 25
+    },
+    "school": {
+      "name": "Học tập",
+      "words": 25
+    },
+    "actions": {
+      "name": "Hoạt động hằng ngày",
+      "words": 25
+    },
+    "daily-verbs": {
+      "name": "Động từ thông dụng",
+      "words": 25
+    },
+    "travel": {
+      "name": "Du lịch và giao thông",
+      "words": 25
+    },
+    "jobs": {
+      "name": "Nghề nghiệp",
+      "words": 25
+    },
+    "time": {
+      "name": "Thời gian",
+      "words": 25
+    },
+    "colors-numbers": {
+      "name": "Màu sắc và số đếm",
+      "words": 25
+    },
+    "feelings": {
+      "name": "Cảm xúc và tính cách",
+      "words": 25
+    },
+    "health": {
+      "name": "Sức khỏe",
+      "words": 25
+    },
+    "technology": {
+      "name": "Công nghệ",
+      "words": 25
+    },
+    "academic": {
+      "name": "Học thuật và công việc nâng cao",
+      "words": 25
+    }
+  },
+  "checks": {
+    "unique_words": true,
+    "nonempty_fields": true,
+    "examples_contain_target": true,
+    "schema_limits": true,
+    "game_spellings": true,
+    "source_pronunciations": 525
+  },
+  "sha256": {
+    "content.txt": "66cc9d7c44417f8614e2fc00385f8dbd9170f1b628d87bdf6ff339c7b51f9748",
+    "vocabulary.csv": "300c70d8d3da87bb7f7912a1a0bb5d1d5cf9bd7397ef10a96977ccf0bb880951",
+    "vocabulary.json": "d825867c3075329b5769f6c8a821989aabe15ee659eca752cefd4c077ffc47c6",
+    "import_postgresql.sql": "c9f3d7fefa96d712de489ce97709ea2bed233cf63d08f2085cd32f54177a6d6d",
+    "sources/cmudict.dict": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22"
+  }
+}

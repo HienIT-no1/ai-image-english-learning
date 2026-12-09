@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "origin": "http://127.0.0.1:3000",
+  "read_only": true,
+  "passed": [
+    "API returns 5000 distinct words",
+    "Catalog shows 5000 with working pagination",
+    "New dictionary word and existing TOEIC phrase remain searchable",
+    "Common vocabulary batch filter contains 500 words",
+    "Attribution and per-word sources plus license downloads are accessible",
+    "Mobile layouts fit screen; no uncaught browser errors"
+  ],
+  "uncaught_errors": []
+}

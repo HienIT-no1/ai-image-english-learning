@@ -1,0 +1,43 @@
+{
+  "mode": "rollback_only_schema",
+  "sql_sha256": "24a980c9c7a386a5fdac39189fee950c9f79c24c77d3b2906f0dcd6cfbc02dbd",
+  "database": "english_learning",
+  "baseline_sha256": "0ae103e63b3699bde1ec7067e48c6c75561b5fd3583217a23eaaeca6221852c1",
+  "coverage": {
+    "total_words": 5000,
+    "new_words_verified": 4097,
+    "words_with_ipa": 4922,
+    "words_with_meaning": 5000,
+    "words_with_examples": 460,
+    "batch_sizes": {
+      "01": 500,
+      "02": 500,
+      "03": 500,
+      "04": 500,
+      "05": 500,
+      "06": 500,
+      "07": 500,
+      "08": 500,
+      "09": 97
+    }
+  },
+  "before": {
+    "topics": 17,
+    "vocabularies": 903,
+    "vocabulary_meanings": 902,
+    "vocabulary_examples": 6,
+    "vocabulary_topics": 1704
+  },
+  "after": {
+    "topics": 27,
+    "vocabularies": 5000,
+    "vocabulary_meanings": 11541,
+    "vocabulary_examples": 466,
+    "vocabulary_topics": 9898
+  },
+  "old_rows_preserved": true,
+  "protected_tables_unchanged": true,
+  "repeated_import_identical": true,
+  "status": "passed",
+  "temporary_schema_removed": true
+}

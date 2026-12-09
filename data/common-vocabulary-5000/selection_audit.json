@@ -1,0 +1,62 @@
+{
+  "source_english_entries": 133548,
+  "eligible_new_candidates": 18445,
+  "new_word_count": 4097,
+  "existing_word_count": 903,
+  "target": 5000,
+  "frequency_rank_min": 1,
+  "frequency_rank_max": 7038,
+  "all_new_have_ipa": true,
+  "all_new_have_meanings": true,
+  "new_meanings": 10635,
+  "existing_words_to_backfill": 824,
+  "pronunciation_sources": {
+    "CMUdict ARPABET-to-IPA conversion": 3279,
+    "Vietnamese Wiktionary": 818
+  },
+  "original_bilingual_examples": 325,
+  "existing_bilingual_examples_available": 135,
+  "exclusion_counts": {
+    "proper_name_case": 549,
+    "unsupported_pos": 173,
+    "invalid_gloss": 6341,
+    "sense_register_or_form": 4014,
+    "entry_register_or_form": 9,
+    "non_simple_headword": 816,
+    "unsuitable_starter_register": 52,
+    "no_valid_sense": 6970,
+    "conjugated_or_plural_headword": 123,
+    "no_attested_ipa": 1017,
+    "copied_inflection_definition": 62
+  },
+  "new_primary_pos": {
+    "pronoun": 32,
+    "article": 3,
+    "preposition": 31,
+    "conjunction": 15,
+    "determiner": 16,
+    "verb": 301,
+    "adverb": 193,
+    "adjective": 852,
+    "interjection": 38,
+    "numeral": 16,
+    "noun": 2587,
+    "adj.": 7,
+    "prep.": 1,
+    "n.": 3,
+    "det.": 1,
+    "adv.": 1
+  },
+  "batches": {
+    "1": 500,
+    "2": 500,
+    "3": 500,
+    "4": 500,
+    "5": 500,
+    "6": 500,
+    "7": 500,
+    "8": 500,
+    "9": 97
+  },
+  "selected_data_sha256": "5e8163cc5cb09074e006f9a1102d4338ebf851cee8da0d1912ebc47a68de35f6"
+}

@@ -1,0 +1,2129 @@
+{
+  "database": "english_learning",
+  "saved_at": "2026-12-08 15:59:52.048701+07:00",
+  "tables": {
+    "topics": [
+      {
+        "topic_id": 1,
+        "slug": "animals",
+        "name": "Động vật",
+        "symbol": "🐾",
+        "created_at": "2026-10-08 01:34:18.160731+07:00"
+      },
+      {
+        "topic_id": 2,
+        "slug": "food",
+        "name": "Đồ ăn",
+        "symbol": "🍎",
+        "created_at": "2026-10-08 01:34:18.160731+07:00"
+      },
+      {
+        "topic_id": 3,
+        "slug": "objects",
+        "name": "Đồ vật",
+        "symbol": "📦",
+        "created_at": "2026-10-08 01:34:18.160731+07:00"
+      },
+      {
+        "topic_id": 4,
+        "slug": "places",
+        "name": "Địa điểm",
+        "symbol": "🏙️",
+        "created_at": "2026-10-08 01:34:18.160731+07:00"
+      },
+      {
+        "topic_id": 5,
+        "slug": "nature",
+        "name": "Thiên nhiên",
+        "symbol": "🌿",
+        "created_at": "2026-10-08 01:34:18.160731+07:00"
+      },
+      {
+        "topic_id": 6,
+        "slug": "adjectives",
+        "name": "Tính từ",
+        "symbol": "✨",
+        "created_at": "2026-10-08 01:34:18.160731+07:00"
+      }
+    ],
+    "vocabularies": [
+      {
+        "vocabulary_id": 1,
+        "word": "cat",
+        "ipa": "/kæt/",
+        "part_of_speech": "noun",
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-09-24 17:27:45.575718+07:00"
+      },
+      {
+        "vocabulary_id": 2,
+        "word": "dog",
+        "ipa": "/dɒɡ/",
+        "part_of_speech": "noun",
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-09-24 17:27:45.575718+07:00"
+      },
+      {
+        "vocabulary_id": 3,
+        "word": "apple",
+        "ipa": "/ˈæp.əl/",
+        "part_of_speech": "noun",
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-09-24 17:27:45.575718+07:00"
+      },
+      {
+        "vocabulary_id": 4,
+        "word": "car",
+        "ipa": "/kɑːr/",
+        "part_of_speech": "noun",
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-09-24 17:27:45.575718+07:00"
+      },
+      {
+        "vocabulary_id": 5,
+        "word": "computer",
+        "ipa": "/kəmˈpjuː.tər/",
+        "part_of_speech": "noun",
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-09-24 17:27:45.575718+07:00"
+      },
+      {
+        "vocabulary_id": 6,
+        "word": "bank",
+        "ipa": "/bæŋk/",
+        "part_of_speech": "noun",
+        "level": "INTERMEDIATE",
+        "audio_url": null,
+        "created_at": "2026-09-24 17:33:59.704415+07:00"
+      },
+      {
+        "vocabulary_id": 7,
+        "word": "beautiful",
+        "ipa": "/ˈbjuː.tɪ.fəl/",
+        "part_of_speech": "adjective",
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-09-24 17:42:55.389251+07:00"
+      },
+      {
+        "vocabulary_id": 8,
+        "word": "pretty",
+        "ipa": "/ˈprɪt.i/",
+        "part_of_speech": "adjective",
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-09-24 17:42:55.389251+07:00"
+      },
+      {
+        "vocabulary_id": 9,
+        "word": "ugly",
+        "ipa": "/ˈʌɡ.li/",
+        "part_of_speech": "adjective",
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-09-24 17:42:55.389251+07:00"
+      },
+      {
+        "vocabulary_id": 11,
+        "word": "rain",
+        "ipa": "/reɪn/",
+        "part_of_speech": "noun",
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-09-24 17:45:04.581338+07:00"
+      },
+      {
+        "vocabulary_id": 13,
+        "word": "bird",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 14,
+        "word": "fish",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 15,
+        "word": "horse",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 16,
+        "word": "cow",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 17,
+        "word": "pig",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 18,
+        "word": "duck",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 19,
+        "word": "chicken",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 20,
+        "word": "sheep",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 21,
+        "word": "goat",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 22,
+        "word": "rabbit",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 23,
+        "word": "mouse",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 24,
+        "word": "elephant",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 25,
+        "word": "tiger",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 26,
+        "word": "lion",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 27,
+        "word": "monkey",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 28,
+        "word": "bear",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 29,
+        "word": "snake",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 30,
+        "word": "frog",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 31,
+        "word": "banana",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 32,
+        "word": "orange",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 33,
+        "word": "grape",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 34,
+        "word": "lemon",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 35,
+        "word": "mango",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 36,
+        "word": "bread",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 37,
+        "word": "rice",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 38,
+        "word": "noodle",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 39,
+        "word": "egg",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 40,
+        "word": "milk",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 41,
+        "word": "water",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 42,
+        "word": "juice",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 43,
+        "word": "tea",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 44,
+        "word": "coffee",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 45,
+        "word": "cake",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 46,
+        "word": "cheese",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 47,
+        "word": "potato",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 48,
+        "word": "tomato",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 49,
+        "word": "carrot",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 50,
+        "word": "book",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 51,
+        "word": "pen",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 52,
+        "word": "pencil",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 53,
+        "word": "bag",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 54,
+        "word": "table",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 55,
+        "word": "chair",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 56,
+        "word": "door",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 57,
+        "word": "window",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 58,
+        "word": "bed",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 59,
+        "word": "clock",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 60,
+        "word": "phone",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 61,
+        "word": "bus",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 62,
+        "word": "bike",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 63,
+        "word": "hat",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 64,
+        "word": "shirt",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 65,
+        "word": "shoe",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 66,
+        "word": "key",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 67,
+        "word": "bottle",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 68,
+        "word": "school",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 69,
+        "word": "hospital",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 70,
+        "word": "market",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 71,
+        "word": "park",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 72,
+        "word": "library",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 73,
+        "word": "restaurant",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 74,
+        "word": "hotel",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 75,
+        "word": "airport",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 76,
+        "word": "station",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 77,
+        "word": "beach",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 78,
+        "word": "farm",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 79,
+        "word": "zoo",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 80,
+        "word": "museum",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 81,
+        "word": "cinema",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 82,
+        "word": "shop",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 83,
+        "word": "kitchen",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 84,
+        "word": "bedroom",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 85,
+        "word": "garden",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 86,
+        "word": "street",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 87,
+        "word": "sun",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 88,
+        "word": "moon",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 89,
+        "word": "star",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 90,
+        "word": "sky",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 91,
+        "word": "cloud",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 92,
+        "word": "wind",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 93,
+        "word": "snow",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 94,
+        "word": "tree",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 95,
+        "word": "flower",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 96,
+        "word": "leaf",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 97,
+        "word": "grass",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 98,
+        "word": "river",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 99,
+        "word": "lake",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 100,
+        "word": "sea",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 101,
+        "word": "mountain",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 102,
+        "word": "forest",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 103,
+        "word": "island",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 104,
+        "word": "stone",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 105,
+        "word": "sand",
+        "ipa": null,
+        "part_of_speech": null,
+        "level": "BEGINNER",
+        "audio_url": null,
+        "created_at": "2026-10-21 22:56:22.172116+07:00"
+      },
+      {
+        "vocabulary_id": 111,
+        "word": "computer mouse",
+        "ipa": "/maʊs/",
+        "part_of_speech": "noun",
+        "level": "BEGINNER",
+        "audio_url": "https://dict.youdao.com/dictvoice?audio=computer+mouse&type=2",
+        "created_at": "2026-10-27 12:14:06.599246+07:00"
+      },
+      {
+        "vocabulary_id": 112,
+        "word": "sofa",
+        "ipa": "/ˈsəʊ.fə/",
+        "part_of_speech": "noun",
+        "level": "BEGINNER",
+        "audio_url": "https://dict.youdao.com/dictvoice?audio=sofa&type=2",
+        "created_at": "2026-10-27 15:25:02.927710+07:00"
+      }
+    ],
+    "vocabulary_meanings": [
+      {
+        "meaning_id": 1,
+        "vocabulary_id": 1,
+        "meaning_vi": "con mèo",
+        "definition_en": "a small animal that is often kept as a pet"
+      },
+      {
+        "meaning_id": 2,
+        "vocabulary_id": 2,
+        "meaning_vi": "con chó",
+        "definition_en": "an animal often kept as a pet"
+      },
+      {
+        "meaning_id": 3,
+        "vocabulary_id": 3,
+        "meaning_vi": "quả táo",
+        "definition_en": "a round fruit with red or green skin"
+      },
+      {
+        "meaning_id": 4,
+        "vocabulary_id": 4,
+        "meaning_vi": "xe ô tô",
+        "definition_en": "a road vehicle with four wheels"
+      },
+      {
+        "meaning_id": 5,
+        "vocabulary_id": 5,
+        "meaning_vi": "máy tính",
+        "definition_en": "an electronic machine used to process information"
+      },
+      {
+        "meaning_id": 6,
+        "vocabulary_id": 6,
+        "meaning_vi": "ngân hàng",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 7,
+        "vocabulary_id": 6,
+        "meaning_vi": "bờ sông",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 9,
+        "vocabulary_id": 13,
+        "meaning_vi": "con chim",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 10,
+        "vocabulary_id": 14,
+        "meaning_vi": "con cá",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 11,
+        "vocabulary_id": 15,
+        "meaning_vi": "con ngựa",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 12,
+        "vocabulary_id": 16,
+        "meaning_vi": "con bò",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 13,
+        "vocabulary_id": 17,
+        "meaning_vi": "con lợn",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 14,
+        "vocabulary_id": 18,
+        "meaning_vi": "con vịt",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 15,
+        "vocabulary_id": 19,
+        "meaning_vi": "con gà",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 16,
+        "vocabulary_id": 20,
+        "meaning_vi": "con cừu",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 17,
+        "vocabulary_id": 21,
+        "meaning_vi": "con dê",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 18,
+        "vocabulary_id": 22,
+        "meaning_vi": "con thỏ",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 19,
+        "vocabulary_id": 23,
+        "meaning_vi": "con chuột",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 20,
+        "vocabulary_id": 24,
+        "meaning_vi": "con voi",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 21,
+        "vocabulary_id": 25,
+        "meaning_vi": "con hổ",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 22,
+        "vocabulary_id": 26,
+        "meaning_vi": "con sư tử",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 23,
+        "vocabulary_id": 27,
+        "meaning_vi": "con khỉ",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 24,
+        "vocabulary_id": 28,
+        "meaning_vi": "con gấu",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 25,
+        "vocabulary_id": 29,
+        "meaning_vi": "con rắn",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 26,
+        "vocabulary_id": 30,
+        "meaning_vi": "con ếch",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 27,
+        "vocabulary_id": 31,
+        "meaning_vi": "quả chuối",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 28,
+        "vocabulary_id": 32,
+        "meaning_vi": "quả cam",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 29,
+        "vocabulary_id": 33,
+        "meaning_vi": "quả nho",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 30,
+        "vocabulary_id": 34,
+        "meaning_vi": "quả chanh vàng",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 31,
+        "vocabulary_id": 35,
+        "meaning_vi": "quả xoài",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 32,
+        "vocabulary_id": 36,
+        "meaning_vi": "bánh mì",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 33,
+        "vocabulary_id": 37,
+        "meaning_vi": "cơm",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 34,
+        "vocabulary_id": 38,
+        "meaning_vi": "mì sợi",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 35,
+        "vocabulary_id": 39,
+        "meaning_vi": "quả trứng",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 36,
+        "vocabulary_id": 40,
+        "meaning_vi": "sữa",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 37,
+        "vocabulary_id": 41,
+        "meaning_vi": "nước",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 38,
+        "vocabulary_id": 42,
+        "meaning_vi": "nước ép",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 39,
+        "vocabulary_id": 43,
+        "meaning_vi": "trà",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 40,
+        "vocabulary_id": 44,
+        "meaning_vi": "cà phê",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 41,
+        "vocabulary_id": 45,
+        "meaning_vi": "bánh ngọt",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 42,
+        "vocabulary_id": 46,
+        "meaning_vi": "phô mai",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 43,
+        "vocabulary_id": 47,
+        "meaning_vi": "khoai tây",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 44,
+        "vocabulary_id": 48,
+        "meaning_vi": "cà chua",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 45,
+        "vocabulary_id": 49,
+        "meaning_vi": "cà rốt",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 46,
+        "vocabulary_id": 50,
+        "meaning_vi": "quyển sách",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 47,
+        "vocabulary_id": 51,
+        "meaning_vi": "bút mực",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 48,
+        "vocabulary_id": 52,
+        "meaning_vi": "bút chì",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 49,
+        "vocabulary_id": 53,
+        "meaning_vi": "cái túi",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 50,
+        "vocabulary_id": 54,
+        "meaning_vi": "cái bàn",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 51,
+        "vocabulary_id": 55,
+        "meaning_vi": "cái ghế",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 52,
+        "vocabulary_id": 56,
+        "meaning_vi": "cánh cửa",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 53,
+        "vocabulary_id": 57,
+        "meaning_vi": "cửa sổ",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 54,
+        "vocabulary_id": 58,
+        "meaning_vi": "cái giường",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 55,
+        "vocabulary_id": 59,
+        "meaning_vi": "đồng hồ",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 56,
+        "vocabulary_id": 60,
+        "meaning_vi": "điện thoại",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 57,
+        "vocabulary_id": 61,
+        "meaning_vi": "xe buýt",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 58,
+        "vocabulary_id": 62,
+        "meaning_vi": "xe đạp",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 59,
+        "vocabulary_id": 63,
+        "meaning_vi": "cái mũ",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 60,
+        "vocabulary_id": 64,
+        "meaning_vi": "áo sơ mi",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 61,
+        "vocabulary_id": 65,
+        "meaning_vi": "chiếc giày",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 62,
+        "vocabulary_id": 66,
+        "meaning_vi": "chìa khóa",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 63,
+        "vocabulary_id": 67,
+        "meaning_vi": "cái chai",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 64,
+        "vocabulary_id": 68,
+        "meaning_vi": "trường học",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 65,
+        "vocabulary_id": 69,
+        "meaning_vi": "bệnh viện",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 66,
+        "vocabulary_id": 70,
+        "meaning_vi": "chợ",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 67,
+        "vocabulary_id": 71,
+        "meaning_vi": "công viên",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 68,
+        "vocabulary_id": 72,
+        "meaning_vi": "thư viện",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 69,
+        "vocabulary_id": 73,
+        "meaning_vi": "nhà hàng",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 70,
+        "vocabulary_id": 74,
+        "meaning_vi": "khách sạn",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 71,
+        "vocabulary_id": 75,
+        "meaning_vi": "sân bay",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 72,
+        "vocabulary_id": 76,
+        "meaning_vi": "nhà ga",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 73,
+        "vocabulary_id": 77,
+        "meaning_vi": "bãi biển",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 74,
+        "vocabulary_id": 78,
+        "meaning_vi": "nông trại",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 75,
+        "vocabulary_id": 79,
+        "meaning_vi": "sở thú",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 76,
+        "vocabulary_id": 80,
+        "meaning_vi": "bảo tàng",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 77,
+        "vocabulary_id": 81,
+        "meaning_vi": "rạp chiếu phim",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 78,
+        "vocabulary_id": 82,
+        "meaning_vi": "cửa hàng",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 79,
+        "vocabulary_id": 83,
+        "meaning_vi": "nhà bếp",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 80,
+        "vocabulary_id": 84,
+        "meaning_vi": "phòng ngủ",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 81,
+        "vocabulary_id": 85,
+        "meaning_vi": "khu vườn",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 82,
+        "vocabulary_id": 86,
+        "meaning_vi": "đường phố",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 83,
+        "vocabulary_id": 87,
+        "meaning_vi": "mặt trời",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 84,
+        "vocabulary_id": 88,
+        "meaning_vi": "mặt trăng",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 85,
+        "vocabulary_id": 89,
+        "meaning_vi": "ngôi sao",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 86,
+        "vocabulary_id": 90,
+        "meaning_vi": "bầu trời",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 87,
+        "vocabulary_id": 91,
+        "meaning_vi": "đám mây",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 88,
+        "vocabulary_id": 92,
+        "meaning_vi": "gió",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 89,
+        "vocabulary_id": 93,
+        "meaning_vi": "tuyết",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 90,
+        "vocabulary_id": 94,
+        "meaning_vi": "cây",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 91,
+        "vocabulary_id": 95,
+        "meaning_vi": "bông hoa",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 92,
+        "vocabulary_id": 96,
+        "meaning_vi": "chiếc lá",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 93,
+        "vocabulary_id": 97,
+        "meaning_vi": "cỏ",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 94,
+        "vocabulary_id": 98,
+        "meaning_vi": "dòng sông",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 95,
+        "vocabulary_id": 99,
+        "meaning_vi": "hồ nước",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 96,
+        "vocabulary_id": 100,
+        "meaning_vi": "biển",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 97,
+        "vocabulary_id": 101,
+        "meaning_vi": "ngọn núi",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 98,
+        "vocabulary_id": 102,
+        "meaning_vi": "khu rừng",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 99,
+        "vocabulary_id": 103,
+        "meaning_vi": "hòn đảo",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 100,
+        "vocabulary_id": 104,
+        "meaning_vi": "hòn đá",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 101,
+        "vocabulary_id": 105,
+        "meaning_vi": "cát",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 107,
+        "vocabulary_id": 111,
+        "meaning_vi": "chuột máy tính",
+        "definition_en": null
+      },
+      {
+        "meaning_id": 108,
+        "vocabulary_id": 112,
+        "meaning_vi": "ghế sofa",
+        "definition_en": null
+      }
+    ],
+    "vocabulary_examples": [
+      {
+        "example_id": 1,
+        "vocabulary_id": 1,
+        "sentence_en": "The cat is sleeping on the sofa.",
+        "sentence_vi": "Con mèo đang ngủ trên ghế sofa."
+      },
+      {
+        "example_id": 2,
+        "vocabulary_id": 1,
+        "sentence_en": "I have a black cat.",
+        "sentence_vi": "Tôi có một con mèo đen."
+      },
+      {
+        "example_id": 3,
+        "vocabulary_id": 2,
+        "sentence_en": "The dog is running in the park.",
+        "sentence_vi": "Con chó đang chạy trong công viên."
+      },
+      {
+        "example_id": 4,
+        "vocabulary_id": 3,
+        "sentence_en": "I eat an apple every morning.",
+        "sentence_vi": "Tôi ăn một quả táo mỗi sáng."
+      },
+      {
+        "example_id": 5,
+        "vocabulary_id": 4,
+        "sentence_en": "My father has a new car.",
+        "sentence_vi": "Bố tôi có một chiếc ô tô mới."
+      },
+      {
+        "example_id": 6,
+        "vocabulary_id": 5,
+        "sentence_en": "I use my computer every day.",
+        "sentence_vi": "Tôi sử dụng máy tính mỗi ngày."
+      }
+    ],
+    "vocabulary_topics": [
+      {
+        "topic_id": 1,
+        "vocabulary_id": 1
+      },
+      {
+        "topic_id": 1,
+        "vocabulary_id": 2
+      },
+      {
+        "topic_id": 1,
+        "vocabulary_id": 13
+      },
+      {
+        "topic_id": 1,
+        "vocabulary_id": 14
+      },
+      {
+        "topic_id": 1,
+        "vocabulary_id": 15
+      },
+      {
+        "topic_id": 1,
+        "vocabulary_id": 16
+      },
+      {
+        "topic_id": 1,
+        "vocabulary_id": 17
+      },
+      {
+        "topic_id": 1,
+        "vocabulary_id": 18
+      },
+      {
+        "topic_id": 1,
+        "vocabulary_id": 19
+      },
+      {
+        "topic_id": 1,
+        "vocabulary_id": 20
+      },
+      {
+        "topic_id": 1,
+        "vocabulary_id": 21
+      },
+      {
+        "topic_id": 1,
+        "vocabulary_id": 22
+      },
+      {
+        "topic_id": 1,
+        "vocabulary_id": 23
+      },
+      {
+        "topic_id": 1,
+        "vocabulary_id": 24
+      },
+      {
+        "topic_id": 1,
+        "vocabulary_id": 25
+      },
+      {
+        "topic_id": 1,
+        "vocabulary_id": 26
+      },
+      {
+        "topic_id": 1,
+        "vocabulary_id": 27
+      },
+      {
+        "topic_id": 1,
+        "vocabulary_id": 28
+      },
+      {
+        "topic_id": 1,
+        "vocabulary_id": 29
+      },
+      {
+        "topic_id": 1,
+        "vocabulary_id": 30
+      },
+      {
+        "topic_id": 2,
+        "vocabulary_id": 3
+      },
+      {
+        "topic_id": 2,
+        "vocabulary_id": 31
+      },
+      {
+        "topic_id": 2,
+        "vocabulary_id": 32
+      },
+      {
+        "topic_id": 2,
+        "vocabulary_id": 33
+      },
+      {
+        "topic_id": 2,
+        "vocabulary_id": 34
+      },
+      {
+        "topic_id": 2,
+        "vocabulary_id": 35
+      },
+      {
+        "topic_id": 2,
+        "vocabulary_id": 36
+      },
+      {
+        "topic_id": 2,
+        "vocabulary_id": 37
+      },
+      {
+        "topic_id": 2,
+        "vocabulary_id": 38
+      },
+      {
+        "topic_id": 2,
+        "vocabulary_id": 39
+      },
+      {
+        "topic_id": 2,
+        "vocabulary_id": 40
+      },
+      {
+        "topic_id": 2,
+        "vocabulary_id": 41
+      },
+      {
+        "topic_id": 2,
+        "vocabulary_id": 42
+      },
+      {
+        "topic_id": 2,
+        "vocabulary_id": 43
+      },
+      {
+        "topic_id": 2,
+        "vocabulary_id": 44
+      },
+      {
+        "topic_id": 2,
+        "vocabulary_id": 45
+      },
+      {
+        "topic_id": 2,
+        "vocabulary_id": 46
+      },
+      {
+        "topic_id": 2,
+        "vocabulary_id": 47
+      },
+      {
+        "topic_id": 2,
+        "vocabulary_id": 48
+      },
+      {
+        "topic_id": 2,
+        "vocabulary_id": 49
+      },
+      {
+        "topic_id": 3,
+        "vocabulary_id": 4
+      },
+      {
+        "topic_id": 3,
+        "vocabulary_id": 5
+      },
+      {
+        "topic_id": 3,
+        "vocabulary_id": 50
+      },
+      {
+        "topic_id": 3,
+        "vocabulary_id": 51
+      },
+      {
+        "topic_id": 3,
+        "vocabulary_id": 52
+      },
+      {
+        "topic_id": 3,
+        "vocabulary_id": 53
+      },
+      {
+        "topic_id": 3,
+        "vocabulary_id": 54
+      },
+      {
+        "topic_id": 3,
+        "vocabulary_id": 55
+      },
+      {
+        "topic_id": 3,
+        "vocabulary_id": 56
+      },
+      {
+        "topic_id": 3,
+        "vocabulary_id": 57
+      },
+      {
+        "topic_id": 3,
+        "vocabulary_id": 58
+      },
+      {
+        "topic_id": 3,
+        "vocabulary_id": 59
+      },
+      {
+        "topic_id": 3,
+        "vocabulary_id": 60
+      },
+      {
+        "topic_id": 3,
+        "vocabulary_id": 61
+      },
+      {
+        "topic_id": 3,
+        "vocabulary_id": 62
+      },
+      {
+        "topic_id": 3,
+        "vocabulary_id": 63
+      },
+      {
+        "topic_id": 3,
+        "vocabulary_id": 64
+      },
+      {
+        "topic_id": 3,
+        "vocabulary_id": 65
+      },
+      {
+        "topic_id": 3,
+        "vocabulary_id": 66
+      },
+      {
+        "topic_id": 3,
+        "vocabulary_id": 67
+      },
+      {
+        "topic_id": 3,
+        "vocabulary_id": 111
+      },
+      {
+        "topic_id": 3,
+        "vocabulary_id": 112
+      },
+      {
+        "topic_id": 4,
+        "vocabulary_id": 6
+      },
+      {
+        "topic_id": 4,
+        "vocabulary_id": 68
+      },
+      {
+        "topic_id": 4,
+        "vocabulary_id": 69
+      },
+      {
+        "topic_id": 4,
+        "vocabulary_id": 70
+      },
+      {
+        "topic_id": 4,
+        "vocabulary_id": 71
+      },
+      {
+        "topic_id": 4,
+        "vocabulary_id": 72
+      },
+      {
+        "topic_id": 4,
+        "vocabulary_id": 73
+      },
+      {
+        "topic_id": 4,
+        "vocabulary_id": 74
+      },
+      {
+        "topic_id": 4,
+        "vocabulary_id": 75
+      },
+      {
+        "topic_id": 4,
+        "vocabulary_id": 76
+      },
+      {
+        "topic_id": 4,
+        "vocabulary_id": 77
+      },
+      {
+        "topic_id": 4,
+        "vocabulary_id": 78
+      },
+      {
+        "topic_id": 4,
+        "vocabulary_id": 79
+      },
+      {
+        "topic_id": 4,
+        "vocabulary_id": 80
+      },
+      {
+        "topic_id": 4,
+        "vocabulary_id": 81
+      },
+      {
+        "topic_id": 4,
+        "vocabulary_id": 82
+      },
+      {
+        "topic_id": 4,
+        "vocabulary_id": 83
+      },
+      {
+        "topic_id": 4,
+        "vocabulary_id": 84
+      },
+      {
+        "topic_id": 4,
+        "vocabulary_id": 85
+      },
+      {
+        "topic_id": 4,
+        "vocabulary_id": 86
+      },
+      {
+        "topic_id": 5,
+        "vocabulary_id": 11
+      },
+      {
+        "topic_id": 5,
+        "vocabulary_id": 87
+      },
+      {
+        "topic_id": 5,
+        "vocabulary_id": 88
+      },
+      {
+        "topic_id": 5,
+        "vocabulary_id": 89
+      },
+      {
+        "topic_id": 5,
+        "vocabulary_id": 90
+      },
+      {
+        "topic_id": 5,
+        "vocabulary_id": 91
+      },
+      {
+        "topic_id": 5,
+        "vocabulary_id": 92
+      },
+      {
+        "topic_id": 5,
+        "vocabulary_id": 93
+      },
+      {
+        "topic_id": 5,
+        "vocabulary_id": 94
+      },
+      {
+        "topic_id": 5,
+        "vocabulary_id": 95
+      },
+      {
+        "topic_id": 5,
+        "vocabulary_id": 96
+      },
+      {
+        "topic_id": 5,
+        "vocabulary_id": 97
+      },
+      {
+        "topic_id": 5,
+        "vocabulary_id": 98
+      },
+      {
+        "topic_id": 5,
+        "vocabulary_id": 99
+      },
+      {
+        "topic_id": 5,
+        "vocabulary_id": 100
+      },
+      {
+        "topic_id": 5,
+        "vocabulary_id": 101
+      },
+      {
+        "topic_id": 5,
+        "vocabulary_id": 102
+      },
+      {
+        "topic_id": 5,
+        "vocabulary_id": 103
+      },
+      {
+        "topic_id": 5,
+        "vocabulary_id": 104
+      },
+      {
+        "topic_id": 5,
+        "vocabulary_id": 105
+      },
+      {
+        "topic_id": 6,
+        "vocabulary_id": 7
+      },
+      {
+        "topic_id": 6,
+        "vocabulary_id": 8
+      },
+      {
+        "topic_id": 6,
+        "vocabulary_id": 9
+      }
+    ]
+  },
+  "protected_table_fingerprints": {
+    "alembic_version": {
+      "rows": 1,
+      "checksum": "593f1565ef3c3480014881928ef6efe5"
+    },
+    "collection_words": {
+      "rows": 1,
+      "checksum": "de553432793c48ab8b6d49382be47d47"
+    },
+    "collections": {
+      "rows": 4,
+      "checksum": "37594d3b757ddba17f5980ed39a35d9b"
+    },
+    "game_rounds": {
+      "rows": 3,
+      "checksum": "fcb2f20c4a201f9edec7cc688cd8032d"
+    },
+    "game_runs": {
+      "rows": 3,
+      "checksum": "e001b2bdf66e729ab97675cd112a56fa"
+    },
+    "images": {
+      "rows": 3,
+      "checksum": "7e07c637f401c9ad11cb880a4edfa660"
+    },
+    "learning_events": {
+      "rows": 23,
+      "checksum": "392afbf4048087112fc1e1cc9939132e"
+    },
+    "learning_progress": {
+      "rows": 24,
+      "checksum": "49fc12b0caf47fed9f9c2c439a874e54"
+    },
+    "notifications": {
+      "rows": 0,
+      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "quiz_answers": {
+      "rows": 6,
+      "checksum": "b9a5d4e81d0dc587412ef59c52e42a07"
+    },
+    "quiz_attempts": {
+      "rows": 3,
+      "checksum": "65edcb37376929f94b19e0264b42693e"
+    },
+    "users": {
+      "rows": 3,
+      "checksum": "e5585042220ba7d9c7a1d685c406f86c"
+    },
+    "vocabulary_examples": {
+      "rows": 6,
+      "checksum": "3af4de1ec0bf915c8e8ce1967fb7eae5"
+    },
+    "vocabulary_relations": {
+      "rows": 4,
+      "checksum": "c495a56c98c69b5ecc1c805db16ce721"
+    }
+  }
+}

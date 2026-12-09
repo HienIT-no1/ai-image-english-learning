@@ -1,5 +1,6 @@
 package com.example.englishlearningapp.data.remote
 
+import com.example.englishlearningapp.BuildConfig
 import com.example.englishlearningapp.data.local.LearningStore
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
@@ -9,7 +10,7 @@ import java.util.concurrent.TimeUnit
 
 object RetrofitClient {
     // Dùng adb reverse tcp:8000 tcp:8000 để chuyển kết nối từ thiết bị về máy tính.
-    private const val BASE_URL = "http://127.0.0.1:8000/"
+    private const val BASE_URL = BuildConfig.API_BASE_URL
 
     fun create(store: LearningStore, onExpired: (String) -> Unit = {}): ApiService {
         val client = OkHttpClient.Builder()

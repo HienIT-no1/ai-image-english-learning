@@ -1,0 +1,5371 @@
+{
+  "metadata": {
+    "pack_id": "lenslearn-vocabulary-v1",
+    "prepared_on": "2026-10-22",
+    "word_count": 525,
+    "topic_count": 21,
+    "level_policy": "Editorial teaching bands, not certified CEFR assignments.",
+    "pronunciation": "Broad US IPA automatically converted from pinned CMUdict ARPABET, with documented heteronym/stress selections and stomach+ache compound; not a recording or a certified dictionary.",
+    "content": "Original authored Vietnamese meanings and bilingual examples; no dictionary prose copied.",
+    "audio": "No audio files or invented audio URLs; use existing Android TTS."
+  },
+  "topics": [
+    {
+      "slug": "animals",
+      "name": "Động vật",
+      "symbol": "🐾"
+    },
+    {
+      "slug": "food",
+      "name": "Đồ ăn",
+      "symbol": "🍎"
+    },
+    {
+      "slug": "objects",
+      "name": "Đồ vật",
+      "symbol": "📦"
+    },
+    {
+      "slug": "places",
+      "name": "Địa điểm",
+      "symbol": "🏙️"
+    },
+    {
+      "slug": "nature",
+      "name": "Thiên nhiên",
+      "symbol": "🌿"
+    },
+    {
+      "slug": "adjectives",
+      "name": "Tính từ",
+      "symbol": "✨"
+    },
+    {
+      "slug": "family",
+      "name": "Gia đình và quan hệ",
+      "symbol": "👪"
+    },
+    {
+      "slug": "body",
+      "name": "Cơ thể",
+      "symbol": "🖐️"
+    },
+    {
+      "slug": "clothes",
+      "name": "Quần áo và phụ kiện",
+      "symbol": "👕"
+    },
+    {
+      "slug": "home",
+      "name": "Nhà ở",
+      "symbol": "🏠"
+    },
+    {
+      "slug": "school",
+      "name": "Học tập",
+      "symbol": "📚"
+    },
+    {
+      "slug": "actions",
+      "name": "Hoạt động hằng ngày",
+      "symbol": "🚶"
+    },
+    {
+      "slug": "daily-verbs",
+      "name": "Động từ thông dụng",
+      "symbol": "💬"
+    },
+    {
+      "slug": "travel",
+      "name": "Du lịch và giao thông",
+      "symbol": "✈️"
+    },
+    {
+      "slug": "jobs",
+      "name": "Nghề nghiệp",
+      "symbol": "🧑‍💼"
+    },
+    {
+      "slug": "time",
+      "name": "Thời gian",
+      "symbol": "🕒"
+    },
+    {
+      "slug": "colors-numbers",
+      "name": "Màu sắc và số đếm",
+      "symbol": "🎨"
+    },
+    {
+      "slug": "feelings",
+      "name": "Cảm xúc và tính cách",
+      "symbol": "🙂"
+    },
+    {
+      "slug": "health",
+      "name": "Sức khỏe",
+      "symbol": "🩺"
+    },
+    {
+      "slug": "technology",
+      "name": "Công nghệ",
+      "symbol": "💻"
+    },
+    {
+      "slug": "academic",
+      "name": "Học thuật và công việc nâng cao",
+      "symbol": "🎓"
+    }
+  ],
+  "words": [
+    {
+      "word": "cat",
+      "meaning_vi": "con mèo",
+      "sentence_en": "The cat sleeps on the sofa.",
+      "sentence_vi": "Con mèo ngủ trên ghế sofa.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/kæt/"
+    },
+    {
+      "word": "dog",
+      "meaning_vi": "con chó",
+      "sentence_en": "Our dog likes playing outside.",
+      "sentence_vi": "Chó của chúng tôi thích chơi bên ngoài.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/dɔɡ/"
+    },
+    {
+      "word": "bird",
+      "meaning_vi": "con chim",
+      "sentence_en": "A bird is singing in the tree.",
+      "sentence_vi": "Một con chim đang hót trên cây.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/bɝd/"
+    },
+    {
+      "word": "fish",
+      "meaning_vi": "con cá",
+      "sentence_en": "A small fish swims in the pond.",
+      "sentence_vi": "Một con cá nhỏ bơi trong ao.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/fɪʃ/"
+    },
+    {
+      "word": "horse",
+      "meaning_vi": "con ngựa",
+      "sentence_en": "The horse runs across the field.",
+      "sentence_vi": "Con ngựa chạy qua cánh đồng.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/hɔɹs/"
+    },
+    {
+      "word": "cow",
+      "meaning_vi": "con bò",
+      "sentence_en": "The cow eats grass near the fence.",
+      "sentence_vi": "Con bò ăn cỏ gần hàng rào.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/kaʊ/"
+    },
+    {
+      "word": "pig",
+      "meaning_vi": "con lợn",
+      "sentence_en": "The farmer feeds the pig.",
+      "sentence_vi": "Người nông dân cho con lợn ăn.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/pɪɡ/"
+    },
+    {
+      "word": "duck",
+      "meaning_vi": "con vịt",
+      "sentence_en": "The duck swims on the lake.",
+      "sentence_vi": "Con vịt bơi trên hồ.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/dʌk/"
+    },
+    {
+      "word": "chicken",
+      "meaning_vi": "con gà",
+      "sentence_en": "The chicken lays an egg.",
+      "sentence_vi": "Con gà đẻ một quả trứng.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈtʃɪkən/"
+    },
+    {
+      "word": "sheep",
+      "meaning_vi": "con cừu",
+      "sentence_en": "A sheep is standing by the gate.",
+      "sentence_vi": "Một con cừu đang đứng cạnh cổng.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ʃip/"
+    },
+    {
+      "word": "goat",
+      "meaning_vi": "con dê",
+      "sentence_en": "The goat climbs onto a rock.",
+      "sentence_vi": "Con dê leo lên một tảng đá.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ɡoʊt/"
+    },
+    {
+      "word": "rabbit",
+      "meaning_vi": "con thỏ",
+      "sentence_en": "The rabbit has long ears.",
+      "sentence_vi": "Con thỏ có đôi tai dài.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈɹæbət/"
+    },
+    {
+      "word": "mouse",
+      "meaning_vi": "con chuột",
+      "sentence_en": "A mouse hides behind the box.",
+      "sentence_vi": "Một con chuột trốn sau chiếc hộp.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/maʊs/"
+    },
+    {
+      "word": "elephant",
+      "meaning_vi": "con voi",
+      "sentence_en": "The elephant has a long trunk.",
+      "sentence_vi": "Con voi có chiếc vòi dài.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈɛləfənt/"
+    },
+    {
+      "word": "tiger",
+      "meaning_vi": "con hổ",
+      "sentence_en": "The tiger walks through the forest.",
+      "sentence_vi": "Con hổ đi qua khu rừng.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈtaɪɡɚ/"
+    },
+    {
+      "word": "lion",
+      "meaning_vi": "con sư tử",
+      "sentence_en": "The lion rests under a tree.",
+      "sentence_vi": "Con sư tử nghỉ dưới gốc cây.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈlaɪən/"
+    },
+    {
+      "word": "monkey",
+      "meaning_vi": "con khỉ",
+      "sentence_en": "The monkey climbs a tall tree.",
+      "sentence_vi": "Con khỉ leo lên một cây cao.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈmʌŋki/"
+    },
+    {
+      "word": "bear",
+      "meaning_vi": "con gấu",
+      "sentence_en": "The bear catches a fish.",
+      "sentence_vi": "Con gấu bắt một con cá.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/bɛɹ/"
+    },
+    {
+      "word": "snake",
+      "meaning_vi": "con rắn",
+      "sentence_en": "A snake moves through the grass.",
+      "sentence_vi": "Một con rắn di chuyển qua đám cỏ.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/sneɪk/"
+    },
+    {
+      "word": "frog",
+      "meaning_vi": "con ếch",
+      "sentence_en": "The frog jumps into the pond.",
+      "sentence_vi": "Con ếch nhảy xuống ao.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/fɹɑɡ/"
+    },
+    {
+      "word": "ant",
+      "meaning_vi": "con kiến",
+      "sentence_en": "An ant carries a piece of food.",
+      "sentence_vi": "Một con kiến mang một mẩu thức ăn.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ænt/"
+    },
+    {
+      "word": "bee",
+      "meaning_vi": "con ong",
+      "sentence_en": "A bee lands on the flower.",
+      "sentence_vi": "Một con ong đậu lên bông hoa.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/bi/"
+    },
+    {
+      "word": "butterfly",
+      "meaning_vi": "con bướm",
+      "sentence_en": "A butterfly flies over the garden.",
+      "sentence_vi": "Một con bướm bay qua khu vườn.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈbʌtɚˌflaɪ/"
+    },
+    {
+      "word": "spider",
+      "meaning_vi": "con nhện",
+      "sentence_en": "The spider makes a web.",
+      "sentence_vi": "Con nhện giăng một tấm mạng.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈspaɪdɚ/"
+    },
+    {
+      "word": "turtle",
+      "meaning_vi": "con rùa",
+      "sentence_en": "The turtle moves slowly on the sand.",
+      "sentence_vi": "Con rùa di chuyển chậm trên cát.",
+      "topic_slug": "animals",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈtɝtəl/"
+    },
+    {
+      "word": "apple",
+      "meaning_vi": "quả táo",
+      "sentence_en": "She puts an apple in her bag.",
+      "sentence_vi": "Cô ấy bỏ một quả táo vào túi.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈæpəl/"
+    },
+    {
+      "word": "banana",
+      "meaning_vi": "quả chuối",
+      "sentence_en": "I eat a banana after my run.",
+      "sentence_vi": "Tôi ăn một quả chuối sau khi chạy.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/bəˈnænə/"
+    },
+    {
+      "word": "orange",
+      "meaning_vi": "quả cam",
+      "sentence_en": "He peels an orange for his sister.",
+      "sentence_vi": "Anh ấy bóc một quả cam cho em gái.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈɔɹəndʒ/"
+    },
+    {
+      "word": "grape",
+      "meaning_vi": "quả nho",
+      "sentence_en": "There is one grape left in the bowl.",
+      "sentence_vi": "Trong bát còn lại một quả nho.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ɡɹeɪp/"
+    },
+    {
+      "word": "lemon",
+      "meaning_vi": "quả chanh vàng",
+      "sentence_en": "Add a slice of lemon to the tea.",
+      "sentence_vi": "Hãy thêm một lát chanh vàng vào trà.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈlɛmən/"
+    },
+    {
+      "word": "mango",
+      "meaning_vi": "quả xoài",
+      "sentence_en": "This mango is sweet and juicy.",
+      "sentence_vi": "Quả xoài này ngọt và mọng nước.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈmæŋɡoʊ/"
+    },
+    {
+      "word": "bread",
+      "meaning_vi": "bánh mì",
+      "sentence_en": "We buy fresh bread every morning.",
+      "sentence_vi": "Chúng tôi mua bánh mì mới mỗi sáng.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/bɹɛd/"
+    },
+    {
+      "word": "rice",
+      "meaning_vi": "cơm; gạo",
+      "sentence_en": "We eat rice with vegetables.",
+      "sentence_vi": "Chúng tôi ăn cơm với rau.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ɹaɪs/"
+    },
+    {
+      "word": "noodle",
+      "meaning_vi": "sợi mì",
+      "sentence_en": "A noodle fell onto the table.",
+      "sentence_vi": "Một sợi mì rơi xuống bàn.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈnudəl/"
+    },
+    {
+      "word": "egg",
+      "meaning_vi": "quả trứng",
+      "sentence_en": "I boil an egg for breakfast.",
+      "sentence_vi": "Tôi luộc một quả trứng cho bữa sáng.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ɛɡ/"
+    },
+    {
+      "word": "milk",
+      "meaning_vi": "sữa",
+      "sentence_en": "The child drinks a glass of milk.",
+      "sentence_vi": "Đứa trẻ uống một cốc sữa.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/mɪlk/"
+    },
+    {
+      "word": "water",
+      "meaning_vi": "nước",
+      "sentence_en": "Please drink some water after exercise.",
+      "sentence_vi": "Hãy uống chút nước sau khi tập thể dục.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈwɔtɚ/"
+    },
+    {
+      "word": "juice",
+      "meaning_vi": "nước ép",
+      "sentence_en": "She makes juice from fresh oranges.",
+      "sentence_vi": "Cô ấy làm nước ép từ cam tươi.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/dʒus/"
+    },
+    {
+      "word": "tea",
+      "meaning_vi": "trà",
+      "sentence_en": "My father drinks tea after lunch.",
+      "sentence_vi": "Bố tôi uống trà sau bữa trưa.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ti/"
+    },
+    {
+      "word": "coffee",
+      "meaning_vi": "cà phê",
+      "sentence_en": "I like coffee without sugar.",
+      "sentence_vi": "Tôi thích cà phê không đường.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈkɑfi/"
+    },
+    {
+      "word": "cake",
+      "meaning_vi": "bánh ngọt",
+      "sentence_en": "We share a cake at the party.",
+      "sentence_vi": "Chúng tôi chia nhau một chiếc bánh ngọt ở bữa tiệc.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/keɪk/"
+    },
+    {
+      "word": "cheese",
+      "meaning_vi": "phô mai",
+      "sentence_en": "Put some cheese on the bread.",
+      "sentence_vi": "Hãy đặt chút phô mai lên bánh mì.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/tʃiz/"
+    },
+    {
+      "word": "potato",
+      "meaning_vi": "củ khoai tây",
+      "sentence_en": "She cuts a potato into small pieces.",
+      "sentence_vi": "Cô ấy cắt một củ khoai tây thành những miếng nhỏ.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/pəˈteɪˌtoʊ/"
+    },
+    {
+      "word": "tomato",
+      "meaning_vi": "quả cà chua",
+      "sentence_en": "This tomato is ripe and red.",
+      "sentence_vi": "Quả cà chua này chín và đỏ.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/təˈmeɪˌtoʊ/"
+    },
+    {
+      "word": "carrot",
+      "meaning_vi": "củ cà rốt",
+      "sentence_en": "He adds a carrot to the soup.",
+      "sentence_vi": "Anh ấy thêm một củ cà rốt vào súp.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈkæɹət/"
+    },
+    {
+      "word": "butter",
+      "meaning_vi": "bơ làm từ sữa",
+      "sentence_en": "Spread some butter on the toast.",
+      "sentence_vi": "Hãy phết chút bơ lên bánh mì nướng.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈbʌtɚ/"
+    },
+    {
+      "word": "meat",
+      "meaning_vi": "thịt",
+      "sentence_en": "Keep the meat in the fridge.",
+      "sentence_vi": "Hãy để thịt trong tủ lạnh.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/mit/"
+    },
+    {
+      "word": "soup",
+      "meaning_vi": "súp; canh",
+      "sentence_en": "The soup is too hot to eat.",
+      "sentence_vi": "Món súp quá nóng để ăn.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/sup/"
+    },
+    {
+      "word": "salt",
+      "meaning_vi": "muối",
+      "sentence_en": "This dish needs a little salt.",
+      "sentence_vi": "Món này cần thêm chút muối.",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/sɔlt/"
+    },
+    {
+      "word": "sugar",
+      "meaning_vi": "đường",
+      "sentence_en": "Do you take sugar in your tea?",
+      "sentence_vi": "Bạn có cho đường vào trà không?",
+      "topic_slug": "food",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈʃʊɡɚ/"
+    },
+    {
+      "word": "book",
+      "meaning_vi": "quyển sách",
+      "sentence_en": "I borrow a book from the library.",
+      "sentence_vi": "Tôi mượn một quyển sách ở thư viện.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/bʊk/"
+    },
+    {
+      "word": "pen",
+      "meaning_vi": "bút mực",
+      "sentence_en": "Please sign your name with this pen.",
+      "sentence_vi": "Hãy ký tên bằng chiếc bút này.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/pɛn/"
+    },
+    {
+      "word": "pencil",
+      "meaning_vi": "bút chì",
+      "sentence_en": "She draws a flower with a pencil.",
+      "sentence_vi": "Cô ấy vẽ một bông hoa bằng bút chì.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈpɛnsəl/"
+    },
+    {
+      "word": "bag",
+      "meaning_vi": "cái túi",
+      "sentence_en": "My bag is under the desk.",
+      "sentence_vi": "Túi của tôi ở dưới bàn học.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/bæɡ/"
+    },
+    {
+      "word": "table",
+      "meaning_vi": "cái bàn",
+      "sentence_en": "We have dinner at this table.",
+      "sentence_vi": "Chúng tôi ăn tối tại chiếc bàn này.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈteɪbəl/"
+    },
+    {
+      "word": "chair",
+      "meaning_vi": "cái ghế",
+      "sentence_en": "There is an empty chair beside me.",
+      "sentence_vi": "Có một chiếc ghế trống cạnh tôi.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/tʃɛɹ/"
+    },
+    {
+      "word": "door",
+      "meaning_vi": "cánh cửa",
+      "sentence_en": "Please close the door quietly.",
+      "sentence_vi": "Hãy đóng cửa nhẹ nhàng.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/dɔɹ/"
+    },
+    {
+      "word": "window",
+      "meaning_vi": "cửa sổ",
+      "sentence_en": "Open the window for some fresh air.",
+      "sentence_vi": "Hãy mở cửa sổ để đón chút không khí trong lành.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈwɪndoʊ/"
+    },
+    {
+      "word": "bed",
+      "meaning_vi": "cái giường",
+      "sentence_en": "The child is asleep in bed.",
+      "sentence_vi": "Đứa trẻ đang ngủ trên giường.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/bɛd/"
+    },
+    {
+      "word": "clock",
+      "meaning_vi": "đồng hồ",
+      "sentence_en": "The clock on the wall is slow.",
+      "sentence_vi": "Chiếc đồng hồ trên tường chạy chậm.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/klɑk/"
+    },
+    {
+      "word": "phone",
+      "meaning_vi": "điện thoại",
+      "sentence_en": "My phone is charging on the shelf.",
+      "sentence_vi": "Điện thoại của tôi đang sạc trên kệ.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/foʊn/"
+    },
+    {
+      "word": "computer",
+      "meaning_vi": "máy tính",
+      "sentence_en": "I use a computer to write reports.",
+      "sentence_vi": "Tôi dùng máy tính để viết báo cáo.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/kəmˈpjutɚ/"
+    },
+    {
+      "word": "car",
+      "meaning_vi": "ô tô",
+      "sentence_en": "We wash the car on Sunday.",
+      "sentence_vi": "Chúng tôi rửa ô tô vào Chủ nhật.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/kɑɹ/"
+    },
+    {
+      "word": "bus",
+      "meaning_vi": "xe buýt",
+      "sentence_en": "The bus stops outside our school.",
+      "sentence_vi": "Xe buýt dừng bên ngoài trường chúng tôi.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/bʌs/"
+    },
+    {
+      "word": "bike",
+      "meaning_vi": "xe đạp",
+      "sentence_en": "I ride my bike to the park.",
+      "sentence_vi": "Tôi đạp xe đến công viên.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/baɪk/"
+    },
+    {
+      "word": "hat",
+      "meaning_vi": "mũ",
+      "sentence_en": "Wear a hat in the sun.",
+      "sentence_vi": "Hãy đội mũ khi ra nắng.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/hæt/"
+    },
+    {
+      "word": "shirt",
+      "meaning_vi": "áo sơ mi",
+      "sentence_en": "He wears a white shirt to work.",
+      "sentence_vi": "Anh ấy mặc áo sơ mi trắng đi làm.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ʃɝt/"
+    },
+    {
+      "word": "shoe",
+      "meaning_vi": "chiếc giày",
+      "sentence_en": "There is a stone in my shoe.",
+      "sentence_vi": "Có một viên đá trong giày tôi.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ʃu/"
+    },
+    {
+      "word": "key",
+      "meaning_vi": "chìa khóa",
+      "sentence_en": "I cannot find the key to my room.",
+      "sentence_vi": "Tôi không tìm thấy chìa khóa phòng.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ki/"
+    },
+    {
+      "word": "bottle",
+      "meaning_vi": "cái chai",
+      "sentence_en": "Fill the bottle with clean water.",
+      "sentence_vi": "Hãy đổ đầy nước sạch vào chai.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈbɑtəl/"
+    },
+    {
+      "word": "cup",
+      "meaning_vi": "cái cốc; tách",
+      "sentence_en": "She holds a cup of hot tea.",
+      "sentence_vi": "Cô ấy cầm một tách trà nóng.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/kʌp/"
+    },
+    {
+      "word": "plate",
+      "meaning_vi": "cái đĩa",
+      "sentence_en": "Put the sandwich on a plate.",
+      "sentence_vi": "Hãy đặt bánh mì kẹp lên đĩa.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/pleɪt/"
+    },
+    {
+      "word": "spoon",
+      "meaning_vi": "cái thìa",
+      "sentence_en": "Use a spoon to stir the soup.",
+      "sentence_vi": "Hãy dùng thìa khuấy súp.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/spun/"
+    },
+    {
+      "word": "fork",
+      "meaning_vi": "cái nĩa",
+      "sentence_en": "He eats pasta with a fork.",
+      "sentence_vi": "Anh ấy ăn mì Ý bằng nĩa.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/fɔɹk/"
+    },
+    {
+      "word": "knife",
+      "meaning_vi": "con dao",
+      "sentence_en": "This knife cuts bread easily.",
+      "sentence_vi": "Con dao này cắt bánh mì dễ dàng.",
+      "topic_slug": "objects",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/naɪf/"
+    },
+    {
+      "word": "school",
+      "meaning_vi": "trường học",
+      "sentence_en": "Our school has a large library.",
+      "sentence_vi": "Trường chúng tôi có thư viện lớn.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/skul/"
+    },
+    {
+      "word": "hospital",
+      "meaning_vi": "bệnh viện",
+      "sentence_en": "She works at the city hospital.",
+      "sentence_vi": "Cô ấy làm việc tại bệnh viện thành phố.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈhɑˌspɪtəl/"
+    },
+    {
+      "word": "market",
+      "meaning_vi": "chợ",
+      "sentence_en": "We buy vegetables at the market.",
+      "sentence_vi": "Chúng tôi mua rau ở chợ.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈmɑɹkət/"
+    },
+    {
+      "word": "bank",
+      "meaning_vi": "ngân hàng",
+      "sentence_en": "The bank opens at nine.",
+      "sentence_vi": "Ngân hàng mở cửa lúc chín giờ.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/bæŋk/"
+    },
+    {
+      "word": "park",
+      "meaning_vi": "công viên",
+      "sentence_en": "We walk in the park after dinner.",
+      "sentence_vi": "Chúng tôi đi bộ trong công viên sau bữa tối.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/pɑɹk/"
+    },
+    {
+      "word": "library",
+      "meaning_vi": "thư viện",
+      "sentence_en": "Please speak quietly in the library.",
+      "sentence_vi": "Hãy nói nhỏ trong thư viện.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈlaɪbɹɛˌɹi/"
+    },
+    {
+      "word": "restaurant",
+      "meaning_vi": "nhà hàng",
+      "sentence_en": "This restaurant serves fresh seafood.",
+      "sentence_vi": "Nhà hàng này phục vụ hải sản tươi.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈɹɛstɚˌɑnt/"
+    },
+    {
+      "word": "hotel",
+      "meaning_vi": "khách sạn",
+      "sentence_en": "Our hotel is near the beach.",
+      "sentence_vi": "Khách sạn của chúng tôi gần bãi biển.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/hoʊˈtɛl/"
+    },
+    {
+      "word": "airport",
+      "meaning_vi": "sân bay",
+      "sentence_en": "We arrive at the airport early.",
+      "sentence_vi": "Chúng tôi đến sân bay sớm.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈɛɹˌpɔɹt/"
+    },
+    {
+      "word": "station",
+      "meaning_vi": "nhà ga",
+      "sentence_en": "The train leaves the station at six.",
+      "sentence_vi": "Tàu rời ga lúc sáu giờ.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈsteɪʃən/"
+    },
+    {
+      "word": "beach",
+      "meaning_vi": "bãi biển",
+      "sentence_en": "The children play on the beach.",
+      "sentence_vi": "Bọn trẻ chơi trên bãi biển.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/bitʃ/"
+    },
+    {
+      "word": "farm",
+      "meaning_vi": "nông trại",
+      "sentence_en": "My uncle grows rice on his farm.",
+      "sentence_vi": "Chú tôi trồng lúa ở nông trại.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/fɑɹm/"
+    },
+    {
+      "word": "zoo",
+      "meaning_vi": "sở thú",
+      "sentence_en": "We see a tiger at the zoo.",
+      "sentence_vi": "Chúng tôi thấy một con hổ ở sở thú.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/zu/"
+    },
+    {
+      "word": "museum",
+      "meaning_vi": "bảo tàng",
+      "sentence_en": "The museum displays old photographs.",
+      "sentence_vi": "Bảo tàng trưng bày những bức ảnh cũ.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/mjuˈziəm/"
+    },
+    {
+      "word": "cinema",
+      "meaning_vi": "rạp chiếu phim",
+      "sentence_en": "We meet outside the cinema.",
+      "sentence_vi": "Chúng tôi gặp nhau bên ngoài rạp chiếu phim.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈsɪnəmə/"
+    },
+    {
+      "word": "shop",
+      "meaning_vi": "cửa hàng",
+      "sentence_en": "There is a small shop on this street.",
+      "sentence_vi": "Có một cửa hàng nhỏ trên phố này.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ʃɑp/"
+    },
+    {
+      "word": "kitchen",
+      "meaning_vi": "nhà bếp",
+      "sentence_en": "My mother is cooking in the kitchen.",
+      "sentence_vi": "Mẹ tôi đang nấu ăn trong bếp.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈkɪtʃən/"
+    },
+    {
+      "word": "bedroom",
+      "meaning_vi": "phòng ngủ",
+      "sentence_en": "My bedroom has a small balcony.",
+      "sentence_vi": "Phòng ngủ của tôi có ban công nhỏ.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈbɛˌdɹum/"
+    },
+    {
+      "word": "garden",
+      "meaning_vi": "khu vườn",
+      "sentence_en": "We grow flowers in the garden.",
+      "sentence_vi": "Chúng tôi trồng hoa trong vườn.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈɡɑɹdən/"
+    },
+    {
+      "word": "street",
+      "meaning_vi": "đường phố",
+      "sentence_en": "This street is quiet at night.",
+      "sentence_vi": "Con phố này yên tĩnh vào ban đêm.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/stɹit/"
+    },
+    {
+      "word": "bridge",
+      "meaning_vi": "cây cầu",
+      "sentence_en": "The bridge crosses a wide river.",
+      "sentence_vi": "Cây cầu bắc qua một dòng sông rộng.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/bɹɪdʒ/"
+    },
+    {
+      "word": "factory",
+      "meaning_vi": "nhà máy",
+      "sentence_en": "The factory makes wooden furniture.",
+      "sentence_vi": "Nhà máy sản xuất đồ nội thất bằng gỗ.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈfæktɚi/"
+    },
+    {
+      "word": "office",
+      "meaning_vi": "văn phòng",
+      "sentence_en": "His office is on the second floor.",
+      "sentence_vi": "Văn phòng của anh ấy ở tầng hai.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈɔfɪs/"
+    },
+    {
+      "word": "church",
+      "meaning_vi": "nhà thờ",
+      "sentence_en": "The church stands beside the river.",
+      "sentence_vi": "Nhà thờ nằm cạnh dòng sông.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/tʃɝtʃ/"
+    },
+    {
+      "word": "university",
+      "meaning_vi": "trường đại học",
+      "sentence_en": "She studies engineering at university.",
+      "sentence_vi": "Cô ấy học ngành kỹ thuật ở trường đại học.",
+      "topic_slug": "places",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˌjunəˈvɝsəti/"
+    },
+    {
+      "word": "sun",
+      "meaning_vi": "mặt trời",
+      "sentence_en": "The sun rises in the east.",
+      "sentence_vi": "Mặt trời mọc ở phía đông.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/sʌn/"
+    },
+    {
+      "word": "moon",
+      "meaning_vi": "mặt trăng",
+      "sentence_en": "The moon looks bright tonight.",
+      "sentence_vi": "Đêm nay mặt trăng trông sáng rõ.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/mun/"
+    },
+    {
+      "word": "star",
+      "meaning_vi": "ngôi sao",
+      "sentence_en": "We can see a bright star above us.",
+      "sentence_vi": "Chúng tôi có thể thấy một ngôi sao sáng phía trên.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/stɑɹ/"
+    },
+    {
+      "word": "sky",
+      "meaning_vi": "bầu trời",
+      "sentence_en": "The sky is clear this morning.",
+      "sentence_vi": "Sáng nay bầu trời quang đãng.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/skaɪ/"
+    },
+    {
+      "word": "cloud",
+      "meaning_vi": "đám mây",
+      "sentence_en": "A dark cloud covers the sun.",
+      "sentence_vi": "Một đám mây đen che mặt trời.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/klaʊd/"
+    },
+    {
+      "word": "rain",
+      "meaning_vi": "mưa",
+      "sentence_en": "The rain keeps us inside today.",
+      "sentence_vi": "Hôm nay trời mưa khiến chúng tôi phải ở trong nhà.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ɹeɪn/"
+    },
+    {
+      "word": "wind",
+      "meaning_vi": "gió",
+      "sentence_en": "The wind blows leaves across the road.",
+      "sentence_vi": "Gió thổi lá bay qua đường.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/wɪnd/"
+    },
+    {
+      "word": "snow",
+      "meaning_vi": "tuyết",
+      "sentence_en": "The children are playing in the snow.",
+      "sentence_vi": "Bọn trẻ đang chơi trong tuyết.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/snoʊ/"
+    },
+    {
+      "word": "tree",
+      "meaning_vi": "cây",
+      "sentence_en": "We plant a tree near the gate.",
+      "sentence_vi": "Chúng tôi trồng một cây gần cổng.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/tɹi/"
+    },
+    {
+      "word": "flower",
+      "meaning_vi": "bông hoa",
+      "sentence_en": "She puts a flower in a glass.",
+      "sentence_vi": "Cô ấy cắm một bông hoa vào cốc.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈflaʊɚ/"
+    },
+    {
+      "word": "leaf",
+      "meaning_vi": "chiếc lá",
+      "sentence_en": "A yellow leaf falls to the ground.",
+      "sentence_vi": "Một chiếc lá vàng rơi xuống đất.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/lif/"
+    },
+    {
+      "word": "grass",
+      "meaning_vi": "cỏ",
+      "sentence_en": "The grass is wet after the rain.",
+      "sentence_vi": "Cỏ ướt sau cơn mưa.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ɡɹæs/"
+    },
+    {
+      "word": "river",
+      "meaning_vi": "dòng sông",
+      "sentence_en": "The river flows through the village.",
+      "sentence_vi": "Dòng sông chảy qua ngôi làng.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈɹɪvɚ/"
+    },
+    {
+      "word": "lake",
+      "meaning_vi": "hồ nước",
+      "sentence_en": "We sit beside the lake.",
+      "sentence_vi": "Chúng tôi ngồi bên hồ.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/leɪk/"
+    },
+    {
+      "word": "sea",
+      "meaning_vi": "biển",
+      "sentence_en": "The sea is calm this morning.",
+      "sentence_vi": "Sáng nay biển lặng.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/si/"
+    },
+    {
+      "word": "mountain",
+      "meaning_vi": "ngọn núi",
+      "sentence_en": "There is snow on the mountain.",
+      "sentence_vi": "Trên núi có tuyết.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈmaʊntən/"
+    },
+    {
+      "word": "forest",
+      "meaning_vi": "khu rừng",
+      "sentence_en": "Many animals live in this forest.",
+      "sentence_vi": "Nhiều loài động vật sống trong khu rừng này.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈfɔɹəst/"
+    },
+    {
+      "word": "island",
+      "meaning_vi": "hòn đảo",
+      "sentence_en": "We travel to the island by boat.",
+      "sentence_vi": "Chúng tôi đi thuyền ra đảo.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈaɪlənd/"
+    },
+    {
+      "word": "stone",
+      "meaning_vi": "hòn đá",
+      "sentence_en": "He picks up a small stone.",
+      "sentence_vi": "Anh ấy nhặt một hòn đá nhỏ.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/stoʊn/"
+    },
+    {
+      "word": "sand",
+      "meaning_vi": "cát",
+      "sentence_en": "The sand feels warm under my feet.",
+      "sentence_vi": "Cát dưới chân tôi có cảm giác ấm.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/sænd/"
+    },
+    {
+      "word": "ocean",
+      "meaning_vi": "đại dương",
+      "sentence_en": "The ocean covers much of the earth.",
+      "sentence_vi": "Đại dương bao phủ phần lớn Trái Đất.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈoʊʃən/"
+    },
+    {
+      "word": "rock",
+      "meaning_vi": "tảng đá",
+      "sentence_en": "A large rock blocks the path.",
+      "sentence_vi": "Một tảng đá lớn chắn lối đi.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ɹɑk/"
+    },
+    {
+      "word": "plant",
+      "meaning_vi": "cây; thực vật",
+      "sentence_en": "This plant needs more water.",
+      "sentence_vi": "Cây này cần thêm nước.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/plænt/"
+    },
+    {
+      "word": "root",
+      "meaning_vi": "rễ cây",
+      "sentence_en": "The root grows deep into the soil.",
+      "sentence_vi": "Rễ cây mọc sâu xuống đất.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ɹut/"
+    },
+    {
+      "word": "branch",
+      "meaning_vi": "cành cây",
+      "sentence_en": "A bird lands on the branch.",
+      "sentence_vi": "Một con chim đậu lên cành cây.",
+      "topic_slug": "nature",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/bɹæntʃ/"
+    },
+    {
+      "word": "beautiful",
+      "meaning_vi": "đẹp",
+      "sentence_en": "The garden is beautiful in spring.",
+      "sentence_vi": "Khu vườn rất đẹp vào mùa xuân.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/ˈbjutəfəl/"
+    },
+    {
+      "word": "pretty",
+      "meaning_vi": "xinh xắn",
+      "sentence_en": "She wears a pretty dress.",
+      "sentence_vi": "Cô ấy mặc một chiếc váy xinh xắn.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/ˈpɹɪti/"
+    },
+    {
+      "word": "ugly",
+      "meaning_vi": "xấu xí",
+      "sentence_en": "The old wall has an ugly stain.",
+      "sentence_vi": "Bức tường cũ có một vết bẩn xấu xí.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/ˈʌɡli/"
+    },
+    {
+      "word": "big",
+      "meaning_vi": "to; lớn",
+      "sentence_en": "They live in a big house.",
+      "sentence_vi": "Họ sống trong một ngôi nhà lớn.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/bɪɡ/"
+    },
+    {
+      "word": "small",
+      "meaning_vi": "nhỏ",
+      "sentence_en": "I carry a small bag.",
+      "sentence_vi": "Tôi mang một chiếc túi nhỏ.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/smɔl/"
+    },
+    {
+      "word": "long",
+      "meaning_vi": "dài",
+      "sentence_en": "We take a long walk by the river.",
+      "sentence_vi": "Chúng tôi đi bộ một quãng dài bên sông.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/lɔŋ/"
+    },
+    {
+      "word": "short",
+      "meaning_vi": "ngắn",
+      "sentence_en": "She writes a short message.",
+      "sentence_vi": "Cô ấy viết một tin nhắn ngắn.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/ʃɔɹt/"
+    },
+    {
+      "word": "tall",
+      "meaning_vi": "cao",
+      "sentence_en": "A tall tree stands behind the house.",
+      "sentence_vi": "Một cây cao đứng sau ngôi nhà.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/tɔl/"
+    },
+    {
+      "word": "young",
+      "meaning_vi": "trẻ; non",
+      "sentence_en": "The young bird cannot fly yet.",
+      "sentence_vi": "Con chim non chưa biết bay.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/jʌŋ/"
+    },
+    {
+      "word": "old",
+      "meaning_vi": "cũ; già",
+      "sentence_en": "My grandfather keeps an old clock.",
+      "sentence_vi": "Ông tôi giữ một chiếc đồng hồ cũ.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/oʊld/"
+    },
+    {
+      "word": "new",
+      "meaning_vi": "mới",
+      "sentence_en": "I need a new notebook.",
+      "sentence_vi": "Tôi cần một quyển vở mới.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/nu/"
+    },
+    {
+      "word": "good",
+      "meaning_vi": "tốt; giỏi",
+      "sentence_en": "She is a good teacher.",
+      "sentence_vi": "Cô ấy là một giáo viên giỏi.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/ɡʊd/"
+    },
+    {
+      "word": "bad",
+      "meaning_vi": "xấu; tệ",
+      "sentence_en": "The bad weather delays our flight.",
+      "sentence_vi": "Thời tiết xấu làm chuyến bay của chúng tôi bị hoãn.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/bæd/"
+    },
+    {
+      "word": "happy",
+      "meaning_vi": "vui vẻ; hạnh phúc",
+      "sentence_en": "I am happy to see you.",
+      "sentence_vi": "Tôi rất vui khi gặp bạn.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/ˈhæpi/"
+    },
+    {
+      "word": "sad",
+      "meaning_vi": "buồn",
+      "sentence_en": "The sad story makes her cry.",
+      "sentence_vi": "Câu chuyện buồn khiến cô ấy khóc.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/sæd/"
+    },
+    {
+      "word": "hot",
+      "meaning_vi": "nóng",
+      "sentence_en": "Be careful with the hot soup.",
+      "sentence_vi": "Hãy cẩn thận với món súp nóng.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/hɑt/"
+    },
+    {
+      "word": "cold",
+      "meaning_vi": "lạnh",
+      "sentence_en": "The water is too cold for swimming.",
+      "sentence_vi": "Nước quá lạnh để bơi.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/koʊld/"
+    },
+    {
+      "word": "warm",
+      "meaning_vi": "ấm",
+      "sentence_en": "I wear a warm coat in winter.",
+      "sentence_vi": "Tôi mặc áo khoác ấm vào mùa đông.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/wɔɹm/"
+    },
+    {
+      "word": "cool",
+      "meaning_vi": "mát",
+      "sentence_en": "The evening air feels cool.",
+      "sentence_vi": "Không khí buổi tối có cảm giác mát mẻ.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/kul/"
+    },
+    {
+      "word": "easy",
+      "meaning_vi": "dễ",
+      "sentence_en": "This question is easy to answer.",
+      "sentence_vi": "Câu hỏi này dễ trả lời.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/ˈizi/"
+    },
+    {
+      "word": "difficult",
+      "meaning_vi": "khó",
+      "sentence_en": "The last exercise is difficult.",
+      "sentence_vi": "Bài tập cuối cùng rất khó.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/ˈdɪfəkəlt/"
+    },
+    {
+      "word": "clean",
+      "meaning_vi": "sạch",
+      "sentence_en": "Please use a clean towel.",
+      "sentence_vi": "Hãy dùng một chiếc khăn sạch.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/klin/"
+    },
+    {
+      "word": "dirty",
+      "meaning_vi": "bẩn",
+      "sentence_en": "His shoes are dirty after the walk.",
+      "sentence_vi": "Giày của anh ấy bị bẩn sau buổi đi bộ.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/ˈdɝti/"
+    },
+    {
+      "word": "fast",
+      "meaning_vi": "nhanh",
+      "sentence_en": "That is a fast train.",
+      "sentence_vi": "Đó là một chuyến tàu nhanh.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/fæst/"
+    },
+    {
+      "word": "slow",
+      "meaning_vi": "chậm",
+      "sentence_en": "The slow bus arrives late.",
+      "sentence_vi": "Chiếc xe buýt chạy chậm đến muộn.",
+      "topic_slug": "adjectives",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/sloʊ/"
+    },
+    {
+      "word": "mother",
+      "meaning_vi": "mẹ",
+      "sentence_en": "My mother teaches me to cook.",
+      "sentence_vi": "Mẹ dạy tôi nấu ăn.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈmʌðɚ/"
+    },
+    {
+      "word": "father",
+      "meaning_vi": "bố; cha",
+      "sentence_en": "My father reads the news every morning.",
+      "sentence_vi": "Bố tôi đọc tin tức mỗi sáng.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈfɑðɚ/"
+    },
+    {
+      "word": "sister",
+      "meaning_vi": "chị gái; em gái",
+      "sentence_en": "My sister helps me with homework.",
+      "sentence_vi": "Chị gái giúp tôi làm bài tập.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈsɪstɚ/"
+    },
+    {
+      "word": "brother",
+      "meaning_vi": "anh trai; em trai",
+      "sentence_en": "My brother plays the guitar.",
+      "sentence_vi": "Anh trai tôi chơi đàn ghi ta.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈbɹʌðɚ/"
+    },
+    {
+      "word": "parent",
+      "meaning_vi": "bố hoặc mẹ",
+      "sentence_en": "Every parent wants a safe school.",
+      "sentence_vi": "Mọi bậc phụ huynh đều muốn có một ngôi trường an toàn.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈpɛɹənt/"
+    },
+    {
+      "word": "child",
+      "meaning_vi": "đứa trẻ",
+      "sentence_en": "The child is drawing a house.",
+      "sentence_vi": "Đứa trẻ đang vẽ một ngôi nhà.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/tʃaɪld/"
+    },
+    {
+      "word": "baby",
+      "meaning_vi": "em bé",
+      "sentence_en": "The baby is sleeping quietly.",
+      "sentence_vi": "Em bé đang ngủ yên.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈbeɪbi/"
+    },
+    {
+      "word": "son",
+      "meaning_vi": "con trai",
+      "sentence_en": "Their son is learning to swim.",
+      "sentence_vi": "Con trai họ đang học bơi.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/sʌn/"
+    },
+    {
+      "word": "daughter",
+      "meaning_vi": "con gái",
+      "sentence_en": "Her daughter enjoys reading stories.",
+      "sentence_vi": "Con gái cô ấy thích đọc truyện.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈdɔtɚ/"
+    },
+    {
+      "word": "grandmother",
+      "meaning_vi": "bà",
+      "sentence_en": "My grandmother grows flowers.",
+      "sentence_vi": "Bà tôi trồng hoa.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈɡɹændˌmʌðɚ/"
+    },
+    {
+      "word": "grandfather",
+      "meaning_vi": "ông",
+      "sentence_en": "My grandfather walks in the park.",
+      "sentence_vi": "Ông tôi đi bộ trong công viên.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈɡɹændˌfɑðɚ/"
+    },
+    {
+      "word": "uncle",
+      "meaning_vi": "chú; bác; cậu",
+      "sentence_en": "My uncle lives near the beach.",
+      "sentence_vi": "Chú tôi sống gần bãi biển.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈʌŋkəl/"
+    },
+    {
+      "word": "aunt",
+      "meaning_vi": "cô; dì; bác gái",
+      "sentence_en": "My aunt sends me a birthday card.",
+      "sentence_vi": "Dì gửi cho tôi một tấm thiệp sinh nhật.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ænt/"
+    },
+    {
+      "word": "cousin",
+      "meaning_vi": "anh chị em họ",
+      "sentence_en": "My cousin visits us in summer.",
+      "sentence_vi": "Anh họ đến thăm chúng tôi vào mùa hè.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈkʌzən/"
+    },
+    {
+      "word": "wife",
+      "meaning_vi": "vợ",
+      "sentence_en": "His wife works at a hospital.",
+      "sentence_vi": "Vợ anh ấy làm việc ở bệnh viện.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/waɪf/"
+    },
+    {
+      "word": "husband",
+      "meaning_vi": "chồng",
+      "sentence_en": "Her husband cooks dinner tonight.",
+      "sentence_vi": "Tối nay chồng cô ấy nấu bữa tối.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈhʌzbənd/"
+    },
+    {
+      "word": "family",
+      "meaning_vi": "gia đình",
+      "sentence_en": "Our family eats dinner together.",
+      "sentence_vi": "Gia đình chúng tôi ăn tối cùng nhau.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈfæməli/"
+    },
+    {
+      "word": "friend",
+      "meaning_vi": "bạn bè; người bạn",
+      "sentence_en": "A friend waits for me at the gate.",
+      "sentence_vi": "Một người bạn đợi tôi ở cổng.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/fɹɛnd/"
+    },
+    {
+      "word": "neighbor",
+      "meaning_vi": "hàng xóm",
+      "sentence_en": "Our neighbor has a friendly dog.",
+      "sentence_vi": "Hàng xóm của chúng tôi có một con chó thân thiện.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈneɪbɚ/"
+    },
+    {
+      "word": "adult",
+      "meaning_vi": "người lớn",
+      "sentence_en": "A child must travel with an adult.",
+      "sentence_vi": "Trẻ em phải đi cùng người lớn.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/əˈdʌlt/"
+    },
+    {
+      "word": "teenager",
+      "meaning_vi": "thiếu niên",
+      "sentence_en": "The teenager learns to play the piano.",
+      "sentence_vi": "Bạn thiếu niên học chơi đàn piano.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈtiˌneɪdʒɚ/"
+    },
+    {
+      "word": "relative",
+      "meaning_vi": "người họ hàng",
+      "sentence_en": "We invite a relative to dinner.",
+      "sentence_vi": "Chúng tôi mời một người họ hàng đến ăn tối.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈɹɛlətɪv/"
+    },
+    {
+      "word": "twin",
+      "meaning_vi": "người sinh đôi",
+      "sentence_en": "Her twin has the same blue eyes.",
+      "sentence_vi": "Người chị em sinh đôi của cô ấy cũng có đôi mắt xanh như vậy.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/twɪn/"
+    },
+    {
+      "word": "grandchild",
+      "meaning_vi": "cháu nội; cháu ngoại",
+      "sentence_en": "She reads a story to her grandchild.",
+      "sentence_vi": "Bà ấy đọc truyện cho cháu nghe.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈɡɹændˌtʃaɪld/"
+    },
+    {
+      "word": "partner",
+      "meaning_vi": "người đồng hành; bạn đời",
+      "sentence_en": "My partner and I share the housework.",
+      "sentence_vi": "Tôi và bạn đời chia sẻ việc nhà.",
+      "topic_slug": "family",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈpɑɹtnɚ/"
+    },
+    {
+      "word": "head",
+      "meaning_vi": "đầu",
+      "sentence_en": "Wear a helmet to protect your head.",
+      "sentence_vi": "Hãy đội mũ bảo hiểm để bảo vệ đầu.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/hɛd/"
+    },
+    {
+      "word": "hair",
+      "meaning_vi": "tóc",
+      "sentence_en": "She brushes her hair before school.",
+      "sentence_vi": "Cô ấy chải tóc trước khi đi học.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/hɛɹ/"
+    },
+    {
+      "word": "face",
+      "meaning_vi": "khuôn mặt",
+      "sentence_en": "He washes his face with water.",
+      "sentence_vi": "Anh ấy rửa mặt bằng nước.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/feɪs/"
+    },
+    {
+      "word": "eye",
+      "meaning_vi": "mắt",
+      "sentence_en": "Dust gets into my left eye.",
+      "sentence_vi": "Bụi bay vào mắt trái của tôi.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/aɪ/"
+    },
+    {
+      "word": "ear",
+      "meaning_vi": "tai",
+      "sentence_en": "She holds the phone to her ear.",
+      "sentence_vi": "Cô ấy áp điện thoại vào tai.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/iɹ/"
+    },
+    {
+      "word": "nose",
+      "meaning_vi": "mũi",
+      "sentence_en": "The dog has a wet nose.",
+      "sentence_vi": "Con chó có chiếc mũi ướt.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/noʊz/"
+    },
+    {
+      "word": "mouth",
+      "meaning_vi": "miệng",
+      "sentence_en": "Cover your mouth when you cough.",
+      "sentence_vi": "Hãy che miệng khi ho.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/maʊθ/"
+    },
+    {
+      "word": "tooth",
+      "meaning_vi": "răng",
+      "sentence_en": "The dentist checks my tooth.",
+      "sentence_vi": "Nha sĩ kiểm tra chiếc răng của tôi.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/tuθ/"
+    },
+    {
+      "word": "tongue",
+      "meaning_vi": "lưỡi",
+      "sentence_en": "The soup burns my tongue.",
+      "sentence_vi": "Món súp làm bỏng lưỡi tôi.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/tʌŋ/"
+    },
+    {
+      "word": "neck",
+      "meaning_vi": "cổ",
+      "sentence_en": "He wears a scarf around his neck.",
+      "sentence_vi": "Anh ấy quàng khăn quanh cổ.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/nɛk/"
+    },
+    {
+      "word": "shoulder",
+      "meaning_vi": "vai",
+      "sentence_en": "She carries a bag on her shoulder.",
+      "sentence_vi": "Cô ấy đeo túi trên vai.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈʃoʊldɚ/"
+    },
+    {
+      "word": "arm",
+      "meaning_vi": "cánh tay",
+      "sentence_en": "He raises his arm to ask a question.",
+      "sentence_vi": "Anh ấy giơ tay để hỏi.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ɑɹm/"
+    },
+    {
+      "word": "elbow",
+      "meaning_vi": "khuỷu tay",
+      "sentence_en": "My elbow touches the edge of the desk.",
+      "sentence_vi": "Khuỷu tay tôi chạm vào mép bàn.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈɛlˌboʊ/"
+    },
+    {
+      "word": "hand",
+      "meaning_vi": "bàn tay",
+      "sentence_en": "Please raise your hand to answer.",
+      "sentence_vi": "Hãy giơ tay để trả lời.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/hænd/"
+    },
+    {
+      "word": "finger",
+      "meaning_vi": "ngón tay",
+      "sentence_en": "She points at the map with her finger.",
+      "sentence_vi": "Cô ấy dùng ngón tay chỉ vào bản đồ.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈfɪŋɡɚ/"
+    },
+    {
+      "word": "thumb",
+      "meaning_vi": "ngón tay cái",
+      "sentence_en": "He presses the button with his thumb.",
+      "sentence_vi": "Anh ấy dùng ngón tay cái nhấn nút.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/θʌm/"
+    },
+    {
+      "word": "chest",
+      "meaning_vi": "ngực",
+      "sentence_en": "The doctor listens to his chest.",
+      "sentence_vi": "Bác sĩ nghe lồng ngực của anh ấy.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/tʃɛst/"
+    },
+    {
+      "word": "back",
+      "meaning_vi": "lưng",
+      "sentence_en": "This chair supports my back.",
+      "sentence_vi": "Chiếc ghế này nâng đỡ lưng tôi.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/bæk/"
+    },
+    {
+      "word": "stomach",
+      "meaning_vi": "dạ dày; bụng",
+      "sentence_en": "My stomach hurts after lunch.",
+      "sentence_vi": "Tôi đau bụng sau bữa trưa.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈstʌmək/"
+    },
+    {
+      "word": "leg",
+      "meaning_vi": "chân",
+      "sentence_en": "He hurts his leg during the game.",
+      "sentence_vi": "Anh ấy bị đau chân trong trận đấu.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/lɛɡ/"
+    },
+    {
+      "word": "knee",
+      "meaning_vi": "đầu gối",
+      "sentence_en": "She bends her knee slowly.",
+      "sentence_vi": "Cô ấy từ từ gập đầu gối.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ni/"
+    },
+    {
+      "word": "foot",
+      "meaning_vi": "bàn chân",
+      "sentence_en": "My left foot is wet.",
+      "sentence_vi": "Bàn chân trái của tôi bị ướt.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/fʊt/"
+    },
+    {
+      "word": "toe",
+      "meaning_vi": "ngón chân",
+      "sentence_en": "I hurt my toe on the chair.",
+      "sentence_vi": "Tôi va ngón chân vào ghế và bị đau.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/toʊ/"
+    },
+    {
+      "word": "skin",
+      "meaning_vi": "da",
+      "sentence_en": "This cream keeps my skin soft.",
+      "sentence_vi": "Loại kem này giúp da tôi mềm mại.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/skɪn/"
+    },
+    {
+      "word": "heart",
+      "meaning_vi": "tim",
+      "sentence_en": "My heart beats faster when I run.",
+      "sentence_vi": "Tim tôi đập nhanh hơn khi chạy.",
+      "topic_slug": "body",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/hɑɹt/"
+    },
+    {
+      "word": "coat",
+      "meaning_vi": "áo khoác",
+      "sentence_en": "Take your coat because it is cold.",
+      "sentence_vi": "Hãy mang áo khoác vì trời lạnh.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/koʊt/"
+    },
+    {
+      "word": "jacket",
+      "meaning_vi": "áo khoác ngắn",
+      "sentence_en": "He hangs his jacket by the door.",
+      "sentence_vi": "Anh ấy treo áo khoác cạnh cửa.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈdʒækət/"
+    },
+    {
+      "word": "sweater",
+      "meaning_vi": "áo len",
+      "sentence_en": "This sweater keeps me warm.",
+      "sentence_vi": "Chiếc áo len này giữ ấm cho tôi.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈswɛtɚ/"
+    },
+    {
+      "word": "dress",
+      "meaning_vi": "váy liền",
+      "sentence_en": "She chooses a blue dress.",
+      "sentence_vi": "Cô ấy chọn một chiếc váy liền màu xanh.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/dɹɛs/"
+    },
+    {
+      "word": "skirt",
+      "meaning_vi": "chân váy",
+      "sentence_en": "Her skirt reaches her knees.",
+      "sentence_vi": "Chân váy của cô ấy dài đến đầu gối.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/skɝt/"
+    },
+    {
+      "word": "trousers",
+      "meaning_vi": "quần dài",
+      "sentence_en": "These trousers are too long.",
+      "sentence_vi": "Chiếc quần dài này quá dài.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈtɹaʊzɚz/"
+    },
+    {
+      "word": "jeans",
+      "meaning_vi": "quần bò",
+      "sentence_en": "I wear jeans at the weekend.",
+      "sentence_vi": "Tôi mặc quần bò vào cuối tuần.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/dʒinz/"
+    },
+    {
+      "word": "shorts",
+      "meaning_vi": "quần đùi",
+      "sentence_en": "He wears shorts to play football.",
+      "sentence_vi": "Anh ấy mặc quần đùi để đá bóng.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ʃɔɹts/"
+    },
+    {
+      "word": "sock",
+      "meaning_vi": "chiếc tất",
+      "sentence_en": "I find a sock under the bed.",
+      "sentence_vi": "Tôi tìm thấy một chiếc tất dưới giường.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/sɑk/"
+    },
+    {
+      "word": "boot",
+      "meaning_vi": "chiếc ủng; bốt",
+      "sentence_en": "This boot keeps my foot dry.",
+      "sentence_vi": "Chiếc ủng này giữ bàn chân tôi khô ráo.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/but/"
+    },
+    {
+      "word": "sandal",
+      "meaning_vi": "dép quai hậu; xăng đan",
+      "sentence_en": "The strap on my sandal is loose.",
+      "sentence_vi": "Quai dép của tôi bị lỏng.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈsændəl/"
+    },
+    {
+      "word": "sneaker",
+      "meaning_vi": "giày thể thao",
+      "sentence_en": "One sneaker is missing from the shelf.",
+      "sentence_vi": "Trên kệ thiếu một chiếc giày thể thao.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈsnikɚ/"
+    },
+    {
+      "word": "glove",
+      "meaning_vi": "găng tay",
+      "sentence_en": "She puts a glove on her injured hand.",
+      "sentence_vi": "Cô ấy đeo găng vào bàn tay bị thương.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ɡlʌv/"
+    },
+    {
+      "word": "scarf",
+      "meaning_vi": "khăn quàng",
+      "sentence_en": "He buys a scarf for his mother.",
+      "sentence_vi": "Anh ấy mua khăn quàng cho mẹ.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/skɑɹf/"
+    },
+    {
+      "word": "belt",
+      "meaning_vi": "thắt lưng",
+      "sentence_en": "This belt is made of leather.",
+      "sentence_vi": "Chiếc thắt lưng này làm bằng da.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/bɛlt/"
+    },
+    {
+      "word": "tie",
+      "meaning_vi": "cà vạt",
+      "sentence_en": "He wears a tie to the meeting.",
+      "sentence_vi": "Anh ấy đeo cà vạt đến cuộc họp.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/taɪ/"
+    },
+    {
+      "word": "suit",
+      "meaning_vi": "bộ com lê",
+      "sentence_en": "She wears a dark suit to work.",
+      "sentence_vi": "Cô ấy mặc bộ com lê tối màu đi làm.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/sut/"
+    },
+    {
+      "word": "uniform",
+      "meaning_vi": "đồng phục",
+      "sentence_en": "Our school uniform is blue and white.",
+      "sentence_vi": "Đồng phục trường chúng tôi có màu xanh và trắng.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈjunəˌfɔɹm/"
+    },
+    {
+      "word": "pocket",
+      "meaning_vi": "túi áo; túi quần",
+      "sentence_en": "I keep my keys in this pocket.",
+      "sentence_vi": "Tôi để chìa khóa trong túi này.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈpɑkət/"
+    },
+    {
+      "word": "button",
+      "meaning_vi": "cúc áo; nút bấm",
+      "sentence_en": "A button is missing from my shirt.",
+      "sentence_vi": "Áo sơ mi của tôi bị mất một chiếc cúc.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈbʌtən/"
+    },
+    {
+      "word": "zipper",
+      "meaning_vi": "khóa kéo",
+      "sentence_en": "The zipper on my bag is broken.",
+      "sentence_vi": "Khóa kéo trên túi tôi bị hỏng.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈzɪpɚ/"
+    },
+    {
+      "word": "helmet",
+      "meaning_vi": "mũ bảo hiểm",
+      "sentence_en": "Wear a helmet when riding a bike.",
+      "sentence_vi": "Hãy đội mũ bảo hiểm khi đạp xe.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈhɛlmət/"
+    },
+    {
+      "word": "cap",
+      "meaning_vi": "mũ lưỡi trai",
+      "sentence_en": "His cap protects his eyes from the sun.",
+      "sentence_vi": "Mũ lưỡi trai che nắng cho mắt anh ấy.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/kæp/"
+    },
+    {
+      "word": "pajamas",
+      "meaning_vi": "đồ ngủ",
+      "sentence_en": "The child puts on pajamas before bed.",
+      "sentence_vi": "Đứa trẻ mặc đồ ngủ trước khi lên giường.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/pəˈdʒɑməz/"
+    },
+    {
+      "word": "underwear",
+      "meaning_vi": "đồ lót",
+      "sentence_en": "Pack clean underwear for the trip.",
+      "sentence_vi": "Hãy xếp đồ lót sạch cho chuyến đi.",
+      "topic_slug": "clothes",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈʌndɚˌwɛɹ/"
+    },
+    {
+      "word": "house",
+      "meaning_vi": "ngôi nhà",
+      "sentence_en": "Their house has a red roof.",
+      "sentence_vi": "Nhà của họ có mái đỏ.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/haʊs/"
+    },
+    {
+      "word": "apartment",
+      "meaning_vi": "căn hộ",
+      "sentence_en": "We rent an apartment near the station.",
+      "sentence_vi": "Chúng tôi thuê căn hộ gần nhà ga.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/əˈpɑɹtmənt/"
+    },
+    {
+      "word": "room",
+      "meaning_vi": "căn phòng",
+      "sentence_en": "This room gets plenty of sunlight.",
+      "sentence_vi": "Căn phòng này đón nhiều ánh nắng.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ɹum/"
+    },
+    {
+      "word": "bathroom",
+      "meaning_vi": "phòng tắm",
+      "sentence_en": "The bathroom is next to my bedroom.",
+      "sentence_vi": "Phòng tắm nằm cạnh phòng ngủ của tôi.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈbæˌθɹum/"
+    },
+    {
+      "word": "living room",
+      "meaning_vi": "phòng khách",
+      "sentence_en": "We watch a film in the living room.",
+      "sentence_vi": "Chúng tôi xem phim trong phòng khách.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈlɪvɪŋ ɹum/"
+    },
+    {
+      "word": "ceiling",
+      "meaning_vi": "trần nhà",
+      "sentence_en": "A lamp hangs from the ceiling.",
+      "sentence_vi": "Một chiếc đèn treo trên trần nhà.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈsilɪŋ/"
+    },
+    {
+      "word": "floor",
+      "meaning_vi": "sàn nhà",
+      "sentence_en": "Please keep the floor dry.",
+      "sentence_vi": "Hãy giữ sàn nhà khô ráo.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/flɔɹ/"
+    },
+    {
+      "word": "wall",
+      "meaning_vi": "bức tường",
+      "sentence_en": "There is a picture on the wall.",
+      "sentence_vi": "Có một bức tranh trên tường.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/wɔl/"
+    },
+    {
+      "word": "roof",
+      "meaning_vi": "mái nhà",
+      "sentence_en": "The rain makes a sound on the roof.",
+      "sentence_vi": "Mưa tạo ra tiếng động trên mái nhà.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ɹuf/"
+    },
+    {
+      "word": "stairs",
+      "meaning_vi": "cầu thang",
+      "sentence_en": "Take the stairs to the second floor.",
+      "sentence_vi": "Hãy đi cầu thang lên tầng hai.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/stɛɹz/"
+    },
+    {
+      "word": "balcony",
+      "meaning_vi": "ban công",
+      "sentence_en": "She grows herbs on the balcony.",
+      "sentence_vi": "Cô ấy trồng rau thơm trên ban công.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈbælkəni/"
+    },
+    {
+      "word": "garage",
+      "meaning_vi": "nhà để xe",
+      "sentence_en": "We park the car in the garage.",
+      "sentence_vi": "Chúng tôi đỗ ô tô trong nhà để xe.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ɡɚˈɑʒ/"
+    },
+    {
+      "word": "fence",
+      "meaning_vi": "hàng rào",
+      "sentence_en": "A wooden fence surrounds the garden.",
+      "sentence_vi": "Một hàng rào gỗ bao quanh khu vườn.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/fɛns/"
+    },
+    {
+      "word": "gate",
+      "meaning_vi": "cổng",
+      "sentence_en": "Please lock the gate at night.",
+      "sentence_vi": "Hãy khóa cổng vào ban đêm.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ɡeɪt/"
+    },
+    {
+      "word": "sofa",
+      "meaning_vi": "ghế sofa",
+      "sentence_en": "The cat is asleep on the sofa.",
+      "sentence_vi": "Con mèo đang ngủ trên ghế sofa.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈsoʊfə/"
+    },
+    {
+      "word": "shelf",
+      "meaning_vi": "kệ",
+      "sentence_en": "Put the books on the top shelf.",
+      "sentence_vi": "Hãy đặt sách lên kệ trên cùng.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ʃɛlf/"
+    },
+    {
+      "word": "mirror",
+      "meaning_vi": "gương",
+      "sentence_en": "He looks in the mirror before leaving.",
+      "sentence_vi": "Anh ấy soi gương trước khi đi.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈmɪɹɚ/"
+    },
+    {
+      "word": "carpet",
+      "meaning_vi": "thảm trải sàn",
+      "sentence_en": "There is a soft carpet beside the bed.",
+      "sentence_vi": "Có một tấm thảm mềm cạnh giường.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈkɑɹpət/"
+    },
+    {
+      "word": "curtain",
+      "meaning_vi": "rèm cửa",
+      "sentence_en": "She pulls the curtain across the window.",
+      "sentence_vi": "Cô ấy kéo rèm che cửa sổ.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈkɝtən/"
+    },
+    {
+      "word": "pillow",
+      "meaning_vi": "gối",
+      "sentence_en": "I need a softer pillow.",
+      "sentence_vi": "Tôi cần một chiếc gối mềm hơn.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈpɪloʊ/"
+    },
+    {
+      "word": "blanket",
+      "meaning_vi": "chăn",
+      "sentence_en": "The baby sleeps under a warm blanket.",
+      "sentence_vi": "Em bé ngủ dưới một chiếc chăn ấm.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈblæŋkət/"
+    },
+    {
+      "word": "towel",
+      "meaning_vi": "khăn lau",
+      "sentence_en": "Use this towel to dry your hands.",
+      "sentence_vi": "Hãy dùng khăn này lau khô tay.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈtaʊəl/"
+    },
+    {
+      "word": "shower",
+      "meaning_vi": "vòi sen; việc tắm vòi sen",
+      "sentence_en": "I take a shower after exercise.",
+      "sentence_vi": "Tôi tắm vòi sen sau khi tập thể dục.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈʃaʊɚ/"
+    },
+    {
+      "word": "sink",
+      "meaning_vi": "bồn rửa",
+      "sentence_en": "The dirty plates are in the sink.",
+      "sentence_vi": "Đĩa bẩn ở trong bồn rửa.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/sɪŋk/"
+    },
+    {
+      "word": "toilet",
+      "meaning_vi": "bồn cầu; nhà vệ sinh",
+      "sentence_en": "The toilet is at the end of the hall.",
+      "sentence_vi": "Nhà vệ sinh ở cuối hành lang.",
+      "topic_slug": "home",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈtɔɪlət/"
+    },
+    {
+      "word": "student",
+      "meaning_vi": "học sinh; sinh viên",
+      "sentence_en": "Each student brings a notebook.",
+      "sentence_vi": "Mỗi học sinh mang theo một quyển vở.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈstudənt/"
+    },
+    {
+      "word": "teacher",
+      "meaning_vi": "giáo viên",
+      "sentence_en": "The teacher explains the new words.",
+      "sentence_vi": "Giáo viên giải thích những từ mới.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈtitʃɚ/"
+    },
+    {
+      "word": "classroom",
+      "meaning_vi": "phòng học",
+      "sentence_en": "Our classroom is on the first floor.",
+      "sentence_vi": "Phòng học của chúng tôi ở tầng một.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈklæsˌɹum/"
+    },
+    {
+      "word": "lesson",
+      "meaning_vi": "bài học; tiết học",
+      "sentence_en": "The lesson starts at eight.",
+      "sentence_vi": "Tiết học bắt đầu lúc tám giờ.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈlɛsən/"
+    },
+    {
+      "word": "homework",
+      "meaning_vi": "bài tập về nhà",
+      "sentence_en": "I finish my homework before dinner.",
+      "sentence_vi": "Tôi làm xong bài tập về nhà trước bữa tối.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈhoʊmˌwɝk/"
+    },
+    {
+      "word": "notebook",
+      "meaning_vi": "quyển vở",
+      "sentence_en": "Write the new word in your notebook.",
+      "sentence_vi": "Hãy viết từ mới vào vở.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈnoʊtˌbʊk/"
+    },
+    {
+      "word": "textbook",
+      "meaning_vi": "sách giáo khoa",
+      "sentence_en": "Open your textbook to page ten.",
+      "sentence_vi": "Hãy mở sách giáo khoa đến trang mười.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈtɛkstˌbʊk/"
+    },
+    {
+      "word": "dictionary",
+      "meaning_vi": "từ điển",
+      "sentence_en": "I check the meaning in a dictionary.",
+      "sentence_vi": "Tôi tra nghĩa trong từ điển.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈdɪkʃəˌnɛɹi/"
+    },
+    {
+      "word": "ruler",
+      "meaning_vi": "thước kẻ",
+      "sentence_en": "Use a ruler to draw a straight line.",
+      "sentence_vi": "Hãy dùng thước kẻ để vẽ đường thẳng.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈɹulɚ/"
+    },
+    {
+      "word": "eraser",
+      "meaning_vi": "cục tẩy",
+      "sentence_en": "May I borrow your eraser?",
+      "sentence_vi": "Tôi mượn cục tẩy của bạn được không?",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ɪˈɹeɪsɚ/"
+    },
+    {
+      "word": "board",
+      "meaning_vi": "bảng",
+      "sentence_en": "The teacher writes an example on the board.",
+      "sentence_vi": "Giáo viên viết một ví dụ lên bảng.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/bɔɹd/"
+    },
+    {
+      "word": "chalk",
+      "meaning_vi": "phấn",
+      "sentence_en": "She draws a circle with chalk.",
+      "sentence_vi": "Cô ấy vẽ một hình tròn bằng phấn.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/tʃɑk/"
+    },
+    {
+      "word": "desk",
+      "meaning_vi": "bàn học; bàn làm việc",
+      "sentence_en": "My desk is beside the window.",
+      "sentence_vi": "Bàn học của tôi ở cạnh cửa sổ.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/dɛsk/"
+    },
+    {
+      "word": "paper",
+      "meaning_vi": "giấy",
+      "sentence_en": "Write your answer on this paper.",
+      "sentence_vi": "Hãy viết câu trả lời lên tờ giấy này.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈpeɪpɚ/"
+    },
+    {
+      "word": "exam",
+      "meaning_vi": "kỳ thi; bài thi",
+      "sentence_en": "She prepares for an English exam.",
+      "sentence_vi": "Cô ấy chuẩn bị cho một kỳ thi tiếng Anh.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ɪɡˈzæm/"
+    },
+    {
+      "word": "test",
+      "meaning_vi": "bài kiểm tra",
+      "sentence_en": "We have a spelling test today.",
+      "sentence_vi": "Hôm nay chúng tôi có bài kiểm tra chính tả.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/tɛst/"
+    },
+    {
+      "word": "question",
+      "meaning_vi": "câu hỏi",
+      "sentence_en": "Please read the question carefully.",
+      "sentence_vi": "Hãy đọc kỹ câu hỏi.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈkwɛstʃən/"
+    },
+    {
+      "word": "answer",
+      "meaning_vi": "câu trả lời",
+      "sentence_en": "His answer is correct.",
+      "sentence_vi": "Câu trả lời của anh ấy đúng.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈænsɚ/"
+    },
+    {
+      "word": "subject",
+      "meaning_vi": "môn học; chủ đề",
+      "sentence_en": "English is my favorite subject.",
+      "sentence_vi": "Tiếng Anh là môn học yêu thích của tôi.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/səbˈdʒɛkt/"
+    },
+    {
+      "word": "science",
+      "meaning_vi": "khoa học",
+      "sentence_en": "We learn about plants in science.",
+      "sentence_vi": "Chúng tôi học về thực vật trong môn khoa học.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈsaɪəns/"
+    },
+    {
+      "word": "math",
+      "meaning_vi": "toán học",
+      "sentence_en": "She practices math every evening.",
+      "sentence_vi": "Cô ấy luyện toán mỗi tối.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/mæθ/"
+    },
+    {
+      "word": "history",
+      "meaning_vi": "lịch sử",
+      "sentence_en": "I enjoy reading about local history.",
+      "sentence_vi": "Tôi thích đọc về lịch sử địa phương.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈhɪstɚi/"
+    },
+    {
+      "word": "geography",
+      "meaning_vi": "địa lý",
+      "sentence_en": "We study rivers and mountains in geography.",
+      "sentence_vi": "Chúng tôi học về sông và núi trong môn địa lý.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/dʒiˈɑɡɹəfi/"
+    },
+    {
+      "word": "language",
+      "meaning_vi": "ngôn ngữ",
+      "sentence_en": "Learning a language takes practice.",
+      "sentence_vi": "Học một ngôn ngữ cần sự luyện tập.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈlæŋɡwədʒ/"
+    },
+    {
+      "word": "education",
+      "meaning_vi": "giáo dục",
+      "sentence_en": "Good education helps children grow.",
+      "sentence_vi": "Giáo dục tốt giúp trẻ phát triển.",
+      "topic_slug": "school",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˌɛdʒəˈkeɪʃən/"
+    },
+    {
+      "word": "eat",
+      "meaning_vi": "ăn",
+      "sentence_en": "We eat breakfast at seven.",
+      "sentence_vi": "Chúng tôi ăn sáng lúc bảy giờ.",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/it/"
+    },
+    {
+      "word": "drink",
+      "meaning_vi": "uống",
+      "sentence_en": "I drink water after running.",
+      "sentence_vi": "Tôi uống nước sau khi chạy.",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/dɹɪŋk/"
+    },
+    {
+      "word": "sleep",
+      "meaning_vi": "ngủ",
+      "sentence_en": "The children sleep for eight hours.",
+      "sentence_vi": "Bọn trẻ ngủ tám tiếng.",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/slip/"
+    },
+    {
+      "word": "wake",
+      "meaning_vi": "thức giấc; đánh thức",
+      "sentence_en": "I wake up early on weekdays.",
+      "sentence_vi": "Tôi thức dậy sớm vào các ngày trong tuần.",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/weɪk/"
+    },
+    {
+      "word": "walk",
+      "meaning_vi": "đi bộ",
+      "sentence_en": "We walk to school together.",
+      "sentence_vi": "Chúng tôi cùng đi bộ đến trường.",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/wɔk/"
+    },
+    {
+      "word": "run",
+      "meaning_vi": "chạy",
+      "sentence_en": "They run around the park.",
+      "sentence_vi": "Họ chạy quanh công viên.",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/ɹʌn/"
+    },
+    {
+      "word": "jump",
+      "meaning_vi": "nhảy",
+      "sentence_en": "The children jump over a small stream.",
+      "sentence_vi": "Bọn trẻ nhảy qua một con suối nhỏ.",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/dʒʌmp/"
+    },
+    {
+      "word": "swim",
+      "meaning_vi": "bơi",
+      "sentence_en": "We swim in the pool on Sundays.",
+      "sentence_vi": "Chúng tôi bơi ở hồ bơi vào Chủ nhật.",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/swɪm/"
+    },
+    {
+      "word": "read",
+      "meaning_vi": "đọc",
+      "sentence_en": "I read a story before bed.",
+      "sentence_vi": "Tôi đọc truyện trước khi ngủ.",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/ɹid/"
+    },
+    {
+      "word": "write",
+      "meaning_vi": "viết",
+      "sentence_en": "Please write your name here.",
+      "sentence_vi": "Hãy viết tên của bạn ở đây.",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/ɹaɪt/"
+    },
+    {
+      "word": "speak",
+      "meaning_vi": "nói",
+      "sentence_en": "Can you speak more slowly?",
+      "sentence_vi": "Bạn có thể nói chậm hơn không?",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/spik/"
+    },
+    {
+      "word": "listen",
+      "meaning_vi": "lắng nghe",
+      "sentence_en": "Please listen to the instructions.",
+      "sentence_vi": "Hãy lắng nghe hướng dẫn.",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/ˈlɪsən/"
+    },
+    {
+      "word": "learn",
+      "meaning_vi": "học",
+      "sentence_en": "We learn five new words each day.",
+      "sentence_vi": "Chúng tôi học năm từ mới mỗi ngày.",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/lɝn/"
+    },
+    {
+      "word": "teach",
+      "meaning_vi": "dạy",
+      "sentence_en": "They teach English at this school.",
+      "sentence_vi": "Họ dạy tiếng Anh ở trường này.",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/titʃ/"
+    },
+    {
+      "word": "study",
+      "meaning_vi": "học; nghiên cứu",
+      "sentence_en": "I study in the library after class.",
+      "sentence_vi": "Tôi học trong thư viện sau giờ học.",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/ˈstʌdi/"
+    },
+    {
+      "word": "work",
+      "meaning_vi": "làm việc",
+      "sentence_en": "My parents work in the city.",
+      "sentence_vi": "Bố mẹ tôi làm việc ở thành phố.",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/wɝk/"
+    },
+    {
+      "word": "play",
+      "meaning_vi": "chơi",
+      "sentence_en": "The children play in the garden.",
+      "sentence_vi": "Bọn trẻ chơi trong vườn.",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/pleɪ/"
+    },
+    {
+      "word": "cook",
+      "meaning_vi": "nấu ăn",
+      "sentence_en": "We cook dinner together.",
+      "sentence_vi": "Chúng tôi cùng nấu bữa tối.",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/kʊk/"
+    },
+    {
+      "word": "wash",
+      "meaning_vi": "rửa; giặt",
+      "sentence_en": "Please wash your hands before lunch.",
+      "sentence_vi": "Hãy rửa tay trước bữa trưa.",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/wɑʃ/"
+    },
+    {
+      "word": "open",
+      "meaning_vi": "mở",
+      "sentence_en": "Could you open the window?",
+      "sentence_vi": "Bạn có thể mở cửa sổ không?",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/ˈoʊpən/"
+    },
+    {
+      "word": "close",
+      "meaning_vi": "đóng",
+      "sentence_en": "Please close your book now.",
+      "sentence_vi": "Bây giờ hãy đóng sách lại.",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/kloʊz/"
+    },
+    {
+      "word": "sit",
+      "meaning_vi": "ngồi",
+      "sentence_en": "You can sit beside me.",
+      "sentence_vi": "Bạn có thể ngồi cạnh tôi.",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/sɪt/"
+    },
+    {
+      "word": "stand",
+      "meaning_vi": "đứng",
+      "sentence_en": "Please stand behind the line.",
+      "sentence_vi": "Hãy đứng sau vạch.",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/stænd/"
+    },
+    {
+      "word": "buy",
+      "meaning_vi": "mua",
+      "sentence_en": "We buy fruit at the market.",
+      "sentence_vi": "Chúng tôi mua trái cây ở chợ.",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/baɪ/"
+    },
+    {
+      "word": "sell",
+      "meaning_vi": "bán",
+      "sentence_en": "They sell bread in this shop.",
+      "sentence_vi": "Họ bán bánh mì ở cửa hàng này.",
+      "topic_slug": "actions",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/sɛl/"
+    },
+    {
+      "word": "give",
+      "meaning_vi": "cho; đưa",
+      "sentence_en": "Please give me a glass of water.",
+      "sentence_vi": "Hãy cho tôi một cốc nước.",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/ɡɪv/"
+    },
+    {
+      "word": "take",
+      "meaning_vi": "lấy; mang theo",
+      "sentence_en": "Take an umbrella with you.",
+      "sentence_vi": "Hãy mang theo ô.",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/teɪk/"
+    },
+    {
+      "word": "make",
+      "meaning_vi": "làm; tạo ra",
+      "sentence_en": "We make a cake for her birthday.",
+      "sentence_vi": "Chúng tôi làm bánh cho sinh nhật cô ấy.",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/meɪk/"
+    },
+    {
+      "word": "do",
+      "meaning_vi": "làm",
+      "sentence_en": "I do my homework after school.",
+      "sentence_vi": "Tôi làm bài tập về nhà sau giờ học.",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/du/"
+    },
+    {
+      "word": "go",
+      "meaning_vi": "đi",
+      "sentence_en": "We go to the beach in summer.",
+      "sentence_vi": "Chúng tôi đi biển vào mùa hè.",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/ɡoʊ/"
+    },
+    {
+      "word": "come",
+      "meaning_vi": "đến",
+      "sentence_en": "Please come to my house at six.",
+      "sentence_vi": "Hãy đến nhà tôi lúc sáu giờ.",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/kʌm/"
+    },
+    {
+      "word": "get",
+      "meaning_vi": "nhận; lấy",
+      "sentence_en": "I get a message from my friend.",
+      "sentence_vi": "Tôi nhận được tin nhắn từ bạn.",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/ɡɛt/"
+    },
+    {
+      "word": "put",
+      "meaning_vi": "đặt; để",
+      "sentence_en": "Put your bag under the chair.",
+      "sentence_vi": "Hãy đặt túi dưới ghế.",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/pʊt/"
+    },
+    {
+      "word": "bring",
+      "meaning_vi": "mang đến",
+      "sentence_en": "Please bring your notebook tomorrow.",
+      "sentence_vi": "Ngày mai hãy mang theo vở.",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/bɹɪŋ/"
+    },
+    {
+      "word": "leave",
+      "meaning_vi": "rời đi; để lại",
+      "sentence_en": "We leave home at seven.",
+      "sentence_vi": "Chúng tôi rời nhà lúc bảy giờ.",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/liv/"
+    },
+    {
+      "word": "find",
+      "meaning_vi": "tìm thấy",
+      "sentence_en": "I cannot find my glasses.",
+      "sentence_vi": "Tôi không tìm thấy kính.",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/faɪnd/"
+    },
+    {
+      "word": "lose",
+      "meaning_vi": "làm mất; thua",
+      "sentence_en": "Be careful not to lose your ticket.",
+      "sentence_vi": "Hãy cẩn thận đừng làm mất vé.",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/luz/"
+    },
+    {
+      "word": "help",
+      "meaning_vi": "giúp đỡ",
+      "sentence_en": "Can you help me carry this box?",
+      "sentence_vi": "Bạn có thể giúp tôi mang chiếc hộp này không?",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/hɛlp/"
+    },
+    {
+      "word": "need",
+      "meaning_vi": "cần",
+      "sentence_en": "I need more time to finish.",
+      "sentence_vi": "Tôi cần thêm thời gian để hoàn thành.",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/nid/"
+    },
+    {
+      "word": "want",
+      "meaning_vi": "muốn",
+      "sentence_en": "They want to visit the museum.",
+      "sentence_vi": "Họ muốn đến thăm bảo tàng.",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/wɑnt/"
+    },
+    {
+      "word": "like",
+      "meaning_vi": "thích",
+      "sentence_en": "I like reading in the evening.",
+      "sentence_vi": "Tôi thích đọc sách vào buổi tối.",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/laɪk/"
+    },
+    {
+      "word": "love",
+      "meaning_vi": "yêu; rất thích",
+      "sentence_en": "We love spending time with our family.",
+      "sentence_vi": "Chúng tôi rất thích dành thời gian cho gia đình.",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/lʌv/"
+    },
+    {
+      "word": "know",
+      "meaning_vi": "biết",
+      "sentence_en": "Do you know the way to the station?",
+      "sentence_vi": "Bạn có biết đường đến nhà ga không?",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/noʊ/"
+    },
+    {
+      "word": "think",
+      "meaning_vi": "nghĩ",
+      "sentence_en": "I think this answer is correct.",
+      "sentence_vi": "Tôi nghĩ câu trả lời này đúng.",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/θɪŋk/"
+    },
+    {
+      "word": "understand",
+      "meaning_vi": "hiểu",
+      "sentence_en": "I understand the first question.",
+      "sentence_vi": "Tôi hiểu câu hỏi đầu tiên.",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/ˌʌndɚˈstænd/"
+    },
+    {
+      "word": "remember",
+      "meaning_vi": "nhớ",
+      "sentence_en": "Please remember to lock the door.",
+      "sentence_vi": "Hãy nhớ khóa cửa.",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/ɹɪˈmɛmbɚ/"
+    },
+    {
+      "word": "forget",
+      "meaning_vi": "quên",
+      "sentence_en": "Do not forget your lunch.",
+      "sentence_vi": "Đừng quên bữa trưa của bạn.",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/fɚˈɡɛt/"
+    },
+    {
+      "word": "ask",
+      "meaning_vi": "hỏi; yêu cầu",
+      "sentence_en": "You can ask the teacher for help.",
+      "sentence_vi": "Bạn có thể nhờ giáo viên giúp đỡ.",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/æsk/"
+    },
+    {
+      "word": "tell",
+      "meaning_vi": "kể; nói cho biết",
+      "sentence_en": "Please tell me about your trip.",
+      "sentence_vi": "Hãy kể cho tôi nghe về chuyến đi của bạn.",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/tɛl/"
+    },
+    {
+      "word": "say",
+      "meaning_vi": "nói",
+      "sentence_en": "What do you want to say?",
+      "sentence_vi": "Bạn muốn nói điều gì?",
+      "topic_slug": "daily-verbs",
+      "level": "BEGINNER",
+      "part_of_speech": "verb",
+      "ipa": "/seɪ/"
+    },
+    {
+      "word": "travel",
+      "meaning_vi": "việc đi lại; du lịch",
+      "sentence_en": "Air travel can save time.",
+      "sentence_vi": "Đi lại bằng đường hàng không có thể tiết kiệm thời gian.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈtɹævəl/"
+    },
+    {
+      "word": "journey",
+      "meaning_vi": "hành trình",
+      "sentence_en": "The journey takes three hours.",
+      "sentence_vi": "Hành trình mất ba giờ.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈdʒɝni/"
+    },
+    {
+      "word": "trip",
+      "meaning_vi": "chuyến đi",
+      "sentence_en": "We plan a short trip to the coast.",
+      "sentence_vi": "Chúng tôi lên kế hoạch cho chuyến đi ngắn đến bờ biển.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/tɹɪp/"
+    },
+    {
+      "word": "ticket",
+      "meaning_vi": "vé",
+      "sentence_en": "Keep your ticket until you arrive.",
+      "sentence_vi": "Hãy giữ vé cho đến khi đến nơi.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈtɪkət/"
+    },
+    {
+      "word": "passport",
+      "meaning_vi": "hộ chiếu",
+      "sentence_en": "Check your passport before leaving home.",
+      "sentence_vi": "Hãy kiểm tra hộ chiếu trước khi rời nhà.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈpæˌspɔɹt/"
+    },
+    {
+      "word": "luggage",
+      "meaning_vi": "hành lý",
+      "sentence_en": "Our luggage is still at the airport.",
+      "sentence_vi": "Hành lý của chúng tôi vẫn ở sân bay.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈlʌɡədʒ/"
+    },
+    {
+      "word": "suitcase",
+      "meaning_vi": "va li",
+      "sentence_en": "She packs a suitcase for the holiday.",
+      "sentence_vi": "Cô ấy xếp va li cho kỳ nghỉ.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈsutˌkeɪs/"
+    },
+    {
+      "word": "flight",
+      "meaning_vi": "chuyến bay",
+      "sentence_en": "Our flight leaves at noon.",
+      "sentence_vi": "Chuyến bay của chúng tôi khởi hành vào buổi trưa.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/flaɪt/"
+    },
+    {
+      "word": "train",
+      "meaning_vi": "tàu hỏa",
+      "sentence_en": "We take the train to the capital.",
+      "sentence_vi": "Chúng tôi đi tàu hỏa đến thủ đô.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/tɹeɪn/"
+    },
+    {
+      "word": "airplane",
+      "meaning_vi": "máy bay",
+      "sentence_en": "The airplane flies above the clouds.",
+      "sentence_vi": "Máy bay bay phía trên những đám mây.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈɛɹˌpleɪn/"
+    },
+    {
+      "word": "boat",
+      "meaning_vi": "thuyền",
+      "sentence_en": "They cross the river in a small boat.",
+      "sentence_vi": "Họ qua sông bằng một chiếc thuyền nhỏ.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/boʊt/"
+    },
+    {
+      "word": "ship",
+      "meaning_vi": "tàu thủy",
+      "sentence_en": "The ship carries goods across the ocean.",
+      "sentence_vi": "Con tàu chở hàng hóa qua đại dương.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ʃɪp/"
+    },
+    {
+      "word": "taxi",
+      "meaning_vi": "xe taxi",
+      "sentence_en": "We take a taxi to the hotel.",
+      "sentence_vi": "Chúng tôi đi taxi đến khách sạn.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈtæksi/"
+    },
+    {
+      "word": "truck",
+      "meaning_vi": "xe tải",
+      "sentence_en": "The truck delivers food to the market.",
+      "sentence_vi": "Xe tải giao thực phẩm đến chợ.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/tɹʌk/"
+    },
+    {
+      "word": "bicycle",
+      "meaning_vi": "xe đạp",
+      "sentence_en": "He repairs his bicycle on Saturday.",
+      "sentence_vi": "Anh ấy sửa xe đạp vào thứ Bảy.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈbaɪsɪkəl/"
+    },
+    {
+      "word": "motorcycle",
+      "meaning_vi": "xe máy; mô tô",
+      "sentence_en": "She rides a motorcycle to work.",
+      "sentence_vi": "Cô ấy đi xe máy đến chỗ làm.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈmoʊtɚˌsaɪkəl/"
+    },
+    {
+      "word": "subway",
+      "meaning_vi": "tàu điện ngầm",
+      "sentence_en": "The subway is busy during rush hour.",
+      "sentence_vi": "Tàu điện ngầm đông đúc vào giờ cao điểm.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈsʌbˌweɪ/"
+    },
+    {
+      "word": "traffic",
+      "meaning_vi": "giao thông; xe cộ",
+      "sentence_en": "Heavy traffic makes us late.",
+      "sentence_vi": "Giao thông đông đúc khiến chúng tôi đến muộn.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈtɹæfɪk/"
+    },
+    {
+      "word": "road",
+      "meaning_vi": "con đường",
+      "sentence_en": "This road leads to the village.",
+      "sentence_vi": "Con đường này dẫn đến ngôi làng.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ɹoʊd/"
+    },
+    {
+      "word": "map",
+      "meaning_vi": "bản đồ",
+      "sentence_en": "Check the map before you turn.",
+      "sentence_vi": "Hãy xem bản đồ trước khi rẽ.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/mæp/"
+    },
+    {
+      "word": "tourist",
+      "meaning_vi": "khách du lịch",
+      "sentence_en": "A tourist asks for directions.",
+      "sentence_vi": "Một khách du lịch hỏi đường.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈtʊɹəst/"
+    },
+    {
+      "word": "driver",
+      "meaning_vi": "người lái xe",
+      "sentence_en": "The driver stops at a red light.",
+      "sentence_vi": "Người lái xe dừng ở đèn đỏ.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈdɹaɪvɚ/"
+    },
+    {
+      "word": "passenger",
+      "meaning_vi": "hành khách",
+      "sentence_en": "Each passenger needs a ticket.",
+      "sentence_vi": "Mỗi hành khách cần một chiếc vé.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈpæsəndʒɚ/"
+    },
+    {
+      "word": "destination",
+      "meaning_vi": "điểm đến",
+      "sentence_en": "Our final destination is a small island.",
+      "sentence_vi": "Điểm đến cuối cùng của chúng tôi là một hòn đảo nhỏ.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˌdɛstəˈneɪʃən/"
+    },
+    {
+      "word": "reservation",
+      "meaning_vi": "việc đặt chỗ",
+      "sentence_en": "I confirm my hotel reservation.",
+      "sentence_vi": "Tôi xác nhận việc đặt phòng khách sạn.",
+      "topic_slug": "travel",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˌɹɛzɚˈveɪʃən/"
+    },
+    {
+      "word": "doctor",
+      "meaning_vi": "bác sĩ",
+      "sentence_en": "The doctor examines the patient.",
+      "sentence_vi": "Bác sĩ khám cho bệnh nhân.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈdɑktɚ/"
+    },
+    {
+      "word": "nurse",
+      "meaning_vi": "y tá; điều dưỡng",
+      "sentence_en": "The nurse checks my temperature.",
+      "sentence_vi": "Điều dưỡng đo nhiệt độ cho tôi.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/nɝs/"
+    },
+    {
+      "word": "dentist",
+      "meaning_vi": "nha sĩ",
+      "sentence_en": "I visit the dentist twice a year.",
+      "sentence_vi": "Tôi đến nha sĩ hai lần một năm.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈdɛntəst/"
+    },
+    {
+      "word": "farmer",
+      "meaning_vi": "nông dân",
+      "sentence_en": "The farmer grows rice and vegetables.",
+      "sentence_vi": "Người nông dân trồng lúa và rau.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈfɑɹmɚ/"
+    },
+    {
+      "word": "worker",
+      "meaning_vi": "công nhân; người lao động",
+      "sentence_en": "The worker wears a safety helmet.",
+      "sentence_vi": "Người công nhân đội mũ bảo hộ.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈwɝkɚ/"
+    },
+    {
+      "word": "engineer",
+      "meaning_vi": "kỹ sư",
+      "sentence_en": "The engineer designs a new bridge.",
+      "sentence_vi": "Kỹ sư thiết kế một cây cầu mới.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈɛndʒəˈnɪɹ/"
+    },
+    {
+      "word": "programmer",
+      "meaning_vi": "lập trình viên",
+      "sentence_en": "The programmer fixes a software error.",
+      "sentence_vi": "Lập trình viên sửa lỗi phần mềm.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈpɹoʊˌɡɹæmɚ/"
+    },
+    {
+      "word": "artist",
+      "meaning_vi": "họa sĩ; nghệ sĩ",
+      "sentence_en": "The artist paints a mountain scene.",
+      "sentence_vi": "Họa sĩ vẽ phong cảnh núi non.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈɑɹtəst/"
+    },
+    {
+      "word": "musician",
+      "meaning_vi": "nhạc sĩ; người chơi nhạc",
+      "sentence_en": "The musician plays the violin.",
+      "sentence_vi": "Người nhạc công chơi đàn vi ô lông.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/mjuˈzɪʃən/"
+    },
+    {
+      "word": "singer",
+      "meaning_vi": "ca sĩ",
+      "sentence_en": "The singer performs a new song.",
+      "sentence_vi": "Ca sĩ trình bày một bài hát mới.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈsɪŋɚ/"
+    },
+    {
+      "word": "actor",
+      "meaning_vi": "diễn viên",
+      "sentence_en": "The actor appears in a television series.",
+      "sentence_vi": "Diễn viên xuất hiện trong một bộ phim truyền hình.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈæktɚ/"
+    },
+    {
+      "word": "writer",
+      "meaning_vi": "nhà văn; người viết",
+      "sentence_en": "The writer works on a new story.",
+      "sentence_vi": "Nhà văn đang viết một câu chuyện mới.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈɹaɪtɚ/"
+    },
+    {
+      "word": "chef",
+      "meaning_vi": "đầu bếp chuyên nghiệp",
+      "sentence_en": "The chef prepares fresh soup.",
+      "sentence_vi": "Đầu bếp chuẩn bị món súp tươi ngon.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ʃɛf/"
+    },
+    {
+      "word": "waiter",
+      "meaning_vi": "nhân viên phục vụ bàn nam",
+      "sentence_en": "The waiter brings us the menu.",
+      "sentence_vi": "Nam phục vụ mang thực đơn đến cho chúng tôi.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈweɪtɚ/"
+    },
+    {
+      "word": "firefighter",
+      "meaning_vi": "lính cứu hỏa",
+      "sentence_en": "The firefighter rescues a cat.",
+      "sentence_vi": "Lính cứu hỏa cứu một con mèo.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈfaɪɹˌfaɪtɚ/"
+    },
+    {
+      "word": "pilot",
+      "meaning_vi": "phi công",
+      "sentence_en": "The pilot checks the weather before takeoff.",
+      "sentence_vi": "Phi công kiểm tra thời tiết trước khi cất cánh.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈpaɪlət/"
+    },
+    {
+      "word": "scientist",
+      "meaning_vi": "nhà khoa học",
+      "sentence_en": "The scientist studies ocean life.",
+      "sentence_vi": "Nhà khoa học nghiên cứu sự sống ở đại dương.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈsaɪəntɪst/"
+    },
+    {
+      "word": "lawyer",
+      "meaning_vi": "luật sư",
+      "sentence_en": "The lawyer explains the agreement.",
+      "sentence_vi": "Luật sư giải thích thỏa thuận.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈlɔjɚ/"
+    },
+    {
+      "word": "manager",
+      "meaning_vi": "người quản lý",
+      "sentence_en": "The manager organizes a team meeting.",
+      "sentence_vi": "Người quản lý tổ chức cuộc họp nhóm.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈmænədʒɚ/"
+    },
+    {
+      "word": "accountant",
+      "meaning_vi": "kế toán viên",
+      "sentence_en": "The accountant checks the company expenses.",
+      "sentence_vi": "Kế toán viên kiểm tra chi phí của công ty.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/əˈkaʊntənt/"
+    },
+    {
+      "word": "mechanic",
+      "meaning_vi": "thợ máy",
+      "sentence_en": "The mechanic repairs our car.",
+      "sentence_vi": "Thợ máy sửa ô tô của chúng tôi.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/məˈkænɪk/"
+    },
+    {
+      "word": "cashier",
+      "meaning_vi": "thu ngân",
+      "sentence_en": "The cashier gives me a receipt.",
+      "sentence_vi": "Thu ngân đưa hóa đơn cho tôi.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/kæˈʃɪɹ/"
+    },
+    {
+      "word": "builder",
+      "meaning_vi": "thợ xây; người xây dựng",
+      "sentence_en": "The builder checks the wall carefully.",
+      "sentence_vi": "Thợ xây kiểm tra bức tường cẩn thận.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈbɪldɚ/"
+    },
+    {
+      "word": "soldier",
+      "meaning_vi": "người lính",
+      "sentence_en": "The soldier helps people after the storm.",
+      "sentence_vi": "Người lính giúp người dân sau cơn bão.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈsoʊldʒɚ/"
+    },
+    {
+      "word": "photographer",
+      "meaning_vi": "nhiếp ảnh gia",
+      "sentence_en": "The photographer takes pictures of birds.",
+      "sentence_vi": "Nhiếp ảnh gia chụp ảnh các loài chim.",
+      "topic_slug": "jobs",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/fəˈtɑɡɹəfɚ/"
+    },
+    {
+      "word": "day",
+      "meaning_vi": "ngày",
+      "sentence_en": "We spend a day at the beach.",
+      "sentence_vi": "Chúng tôi dành một ngày ở bãi biển.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/deɪ/"
+    },
+    {
+      "word": "week",
+      "meaning_vi": "tuần",
+      "sentence_en": "I visit my grandparents every week.",
+      "sentence_vi": "Tôi đến thăm ông bà mỗi tuần.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/wik/"
+    },
+    {
+      "word": "month",
+      "meaning_vi": "tháng",
+      "sentence_en": "The course lasts one month.",
+      "sentence_vi": "Khóa học kéo dài một tháng.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/mʌnθ/"
+    },
+    {
+      "word": "year",
+      "meaning_vi": "năm",
+      "sentence_en": "They move to a new house next year.",
+      "sentence_vi": "Họ sẽ chuyển đến nhà mới vào năm sau.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/jɪɹ/"
+    },
+    {
+      "word": "morning",
+      "meaning_vi": "buổi sáng",
+      "sentence_en": "I exercise in the morning.",
+      "sentence_vi": "Tôi tập thể dục vào buổi sáng.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈmɔɹnɪŋ/"
+    },
+    {
+      "word": "afternoon",
+      "meaning_vi": "buổi chiều",
+      "sentence_en": "We have a meeting this afternoon.",
+      "sentence_vi": "Chiều nay chúng tôi có một cuộc họp.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˌæftɚˈnun/"
+    },
+    {
+      "word": "evening",
+      "meaning_vi": "buổi tối",
+      "sentence_en": "She reads in the evening.",
+      "sentence_vi": "Cô ấy đọc sách vào buổi tối.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈivnɪŋ/"
+    },
+    {
+      "word": "night",
+      "meaning_vi": "ban đêm; đêm",
+      "sentence_en": "The street is quiet at night.",
+      "sentence_vi": "Con phố yên tĩnh vào ban đêm.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/naɪt/"
+    },
+    {
+      "word": "today",
+      "meaning_vi": "hôm nay",
+      "sentence_en": "We are learning new words today.",
+      "sentence_vi": "Hôm nay chúng tôi đang học từ mới.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "adverb",
+      "ipa": "/təˈdeɪ/"
+    },
+    {
+      "word": "yesterday",
+      "meaning_vi": "hôm qua",
+      "sentence_en": "I finished the book yesterday.",
+      "sentence_vi": "Tôi đã đọc xong quyển sách hôm qua.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "adverb",
+      "ipa": "/ˈjɛstɚˌdeɪ/"
+    },
+    {
+      "word": "tomorrow",
+      "meaning_vi": "ngày mai",
+      "sentence_en": "We will visit the museum tomorrow.",
+      "sentence_vi": "Ngày mai chúng tôi sẽ đến thăm bảo tàng.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "adverb",
+      "ipa": "/təˈmɑˌɹoʊ/"
+    },
+    {
+      "word": "hour",
+      "meaning_vi": "giờ; tiếng đồng hồ",
+      "sentence_en": "The journey takes an hour.",
+      "sentence_vi": "Hành trình mất một giờ.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈaʊɚ/"
+    },
+    {
+      "word": "minute",
+      "meaning_vi": "phút",
+      "sentence_en": "Please wait here for a minute.",
+      "sentence_vi": "Hãy đợi ở đây một phút.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈmɪnət/"
+    },
+    {
+      "word": "second",
+      "meaning_vi": "giây",
+      "sentence_en": "The light flashes once every second.",
+      "sentence_vi": "Đèn nháy mỗi giây một lần.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈsɛkənd/"
+    },
+    {
+      "word": "monday",
+      "meaning_vi": "thứ Hai",
+      "sentence_en": "Our English class is on Monday.",
+      "sentence_vi": "Lớp tiếng Anh của chúng tôi học vào thứ Hai.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈmʌndi/"
+    },
+    {
+      "word": "tuesday",
+      "meaning_vi": "thứ Ba",
+      "sentence_en": "She visits the library on Tuesday.",
+      "sentence_vi": "Cô ấy đến thư viện vào thứ Ba.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈtuzdi/"
+    },
+    {
+      "word": "wednesday",
+      "meaning_vi": "thứ Tư",
+      "sentence_en": "The shop closes early on Wednesday.",
+      "sentence_vi": "Cửa hàng đóng cửa sớm vào thứ Tư.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈwɛnzdi/"
+    },
+    {
+      "word": "thursday",
+      "meaning_vi": "thứ Năm",
+      "sentence_en": "We have a test on Thursday.",
+      "sentence_vi": "Chúng tôi có bài kiểm tra vào thứ Năm.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈθɝzˌdeɪ/"
+    },
+    {
+      "word": "friday",
+      "meaning_vi": "thứ Sáu",
+      "sentence_en": "I meet my friends on Friday.",
+      "sentence_vi": "Tôi gặp bạn bè vào thứ Sáu.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈfɹaɪdi/"
+    },
+    {
+      "word": "saturday",
+      "meaning_vi": "thứ Bảy",
+      "sentence_en": "We clean the house on Saturday.",
+      "sentence_vi": "Chúng tôi dọn nhà vào thứ Bảy.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈsætɚdi/"
+    },
+    {
+      "word": "sunday",
+      "meaning_vi": "Chủ nhật",
+      "sentence_en": "My family cooks together on Sunday.",
+      "sentence_vi": "Gia đình tôi cùng nấu ăn vào Chủ nhật.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈsʌnˌdeɪ/"
+    },
+    {
+      "word": "weekend",
+      "meaning_vi": "cuối tuần",
+      "sentence_en": "We go hiking at the weekend.",
+      "sentence_vi": "Chúng tôi đi bộ đường dài vào cuối tuần.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈwiˌkɛnd/"
+    },
+    {
+      "word": "calendar",
+      "meaning_vi": "lịch",
+      "sentence_en": "Mark the date on your calendar.",
+      "sentence_vi": "Hãy đánh dấu ngày đó trên lịch.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈkæləndɚ/"
+    },
+    {
+      "word": "birthday",
+      "meaning_vi": "sinh nhật",
+      "sentence_en": "Her birthday is in June.",
+      "sentence_vi": "Sinh nhật cô ấy vào tháng Sáu.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/ˈbɝθˌdeɪ/"
+    },
+    {
+      "word": "date",
+      "meaning_vi": "ngày tháng",
+      "sentence_en": "Write the date at the top of the page.",
+      "sentence_vi": "Hãy viết ngày tháng ở đầu trang.",
+      "topic_slug": "time",
+      "level": "BEGINNER",
+      "part_of_speech": "noun",
+      "ipa": "/deɪt/"
+    },
+    {
+      "word": "red",
+      "meaning_vi": "đỏ",
+      "sentence_en": "She carries a red umbrella.",
+      "sentence_vi": "Cô ấy cầm một chiếc ô đỏ.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/ɹɛd/"
+    },
+    {
+      "word": "blue",
+      "meaning_vi": "xanh dương",
+      "sentence_en": "The blue bag belongs to my brother.",
+      "sentence_vi": "Chiếc túi xanh dương thuộc về anh trai tôi.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/blu/"
+    },
+    {
+      "word": "green",
+      "meaning_vi": "xanh lá cây",
+      "sentence_en": "He wears a green shirt.",
+      "sentence_vi": "Anh ấy mặc áo sơ mi xanh lá cây.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/ɡɹin/"
+    },
+    {
+      "word": "yellow",
+      "meaning_vi": "vàng",
+      "sentence_en": "There is a yellow flower by the gate.",
+      "sentence_vi": "Có một bông hoa vàng cạnh cổng.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/ˈjɛloʊ/"
+    },
+    {
+      "word": "black",
+      "meaning_vi": "đen",
+      "sentence_en": "The black cat sits on the wall.",
+      "sentence_vi": "Con mèo đen ngồi trên tường.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/blæk/"
+    },
+    {
+      "word": "white",
+      "meaning_vi": "trắng",
+      "sentence_en": "We paint the bedroom white.",
+      "sentence_vi": "Chúng tôi sơn phòng ngủ màu trắng.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/waɪt/"
+    },
+    {
+      "word": "pink",
+      "meaning_vi": "hồng",
+      "sentence_en": "She chooses a pink notebook.",
+      "sentence_vi": "Cô ấy chọn một quyển vở màu hồng.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/pɪŋk/"
+    },
+    {
+      "word": "purple",
+      "meaning_vi": "tím",
+      "sentence_en": "The purple scarf is on the shelf.",
+      "sentence_vi": "Chiếc khăn tím ở trên kệ.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/ˈpɝpəl/"
+    },
+    {
+      "word": "brown",
+      "meaning_vi": "nâu",
+      "sentence_en": "He has brown eyes.",
+      "sentence_vi": "Anh ấy có đôi mắt nâu.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/bɹaʊn/"
+    },
+    {
+      "word": "gray",
+      "meaning_vi": "xám",
+      "sentence_en": "A gray cloud covers the sky.",
+      "sentence_vi": "Một đám mây xám che bầu trời.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "adjective",
+      "ipa": "/ɡɹeɪ/"
+    },
+    {
+      "word": "one",
+      "meaning_vi": "một",
+      "sentence_en": "There is one book on the desk.",
+      "sentence_vi": "Có một quyển sách trên bàn.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "number",
+      "ipa": "/wʌn/"
+    },
+    {
+      "word": "two",
+      "meaning_vi": "hai",
+      "sentence_en": "I need two tickets, please.",
+      "sentence_vi": "Cho tôi hai vé.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "number",
+      "ipa": "/tu/"
+    },
+    {
+      "word": "three",
+      "meaning_vi": "ba",
+      "sentence_en": "She has three pencils.",
+      "sentence_vi": "Cô ấy có ba chiếc bút chì.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "number",
+      "ipa": "/θɹi/"
+    },
+    {
+      "word": "four",
+      "meaning_vi": "bốn",
+      "sentence_en": "We buy four apples.",
+      "sentence_vi": "Chúng tôi mua bốn quả táo.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "number",
+      "ipa": "/fɔɹ/"
+    },
+    {
+      "word": "five",
+      "meaning_vi": "năm",
+      "sentence_en": "The lesson starts in five minutes.",
+      "sentence_vi": "Tiết học bắt đầu sau năm phút nữa.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "number",
+      "ipa": "/faɪv/"
+    },
+    {
+      "word": "six",
+      "meaning_vi": "sáu",
+      "sentence_en": "There are six chairs in the room.",
+      "sentence_vi": "Có sáu chiếc ghế trong phòng.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "number",
+      "ipa": "/sɪks/"
+    },
+    {
+      "word": "seven",
+      "meaning_vi": "bảy",
+      "sentence_en": "He is seven years old.",
+      "sentence_vi": "Cậu bé bảy tuổi.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "number",
+      "ipa": "/ˈsɛvən/"
+    },
+    {
+      "word": "eight",
+      "meaning_vi": "tám",
+      "sentence_en": "The bus arrives at eight.",
+      "sentence_vi": "Xe buýt đến lúc tám giờ.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "number",
+      "ipa": "/eɪt/"
+    },
+    {
+      "word": "nine",
+      "meaning_vi": "chín",
+      "sentence_en": "There are nine students in our group.",
+      "sentence_vi": "Nhóm chúng tôi có chín học sinh.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "number",
+      "ipa": "/naɪn/"
+    },
+    {
+      "word": "ten",
+      "meaning_vi": "mười",
+      "sentence_en": "Count from one to ten.",
+      "sentence_vi": "Hãy đếm từ một đến mười.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "number",
+      "ipa": "/tɛn/"
+    },
+    {
+      "word": "eleven",
+      "meaning_vi": "mười một",
+      "sentence_en": "The shop closes at eleven.",
+      "sentence_vi": "Cửa hàng đóng cửa lúc mười một giờ.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "number",
+      "ipa": "/ɪˈlɛvən/"
+    },
+    {
+      "word": "twelve",
+      "meaning_vi": "mười hai",
+      "sentence_en": "A year has twelve months.",
+      "sentence_vi": "Một năm có mười hai tháng.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "number",
+      "ipa": "/twɛlv/"
+    },
+    {
+      "word": "twenty",
+      "meaning_vi": "hai mươi",
+      "sentence_en": "We learn twenty words this week.",
+      "sentence_vi": "Tuần này chúng tôi học hai mươi từ.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "number",
+      "ipa": "/ˈtwɛnti/"
+    },
+    {
+      "word": "hundred",
+      "meaning_vi": "trăm",
+      "sentence_en": "The book has a hundred pages.",
+      "sentence_vi": "Quyển sách có một trăm trang.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "number",
+      "ipa": "/ˈhʌndɹəd/"
+    },
+    {
+      "word": "thousand",
+      "meaning_vi": "nghìn",
+      "sentence_en": "A thousand people visit the museum.",
+      "sentence_vi": "Một nghìn người đến thăm bảo tàng.",
+      "topic_slug": "colors-numbers",
+      "level": "BEGINNER",
+      "part_of_speech": "number",
+      "ipa": "/ˈθaʊzənd/"
+    },
+    {
+      "word": "angry",
+      "meaning_vi": "tức giận",
+      "sentence_en": "He feels angry about the broken window.",
+      "sentence_vi": "Anh ấy tức giận vì cửa sổ bị vỡ.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/ˈæŋɡɹi/"
+    },
+    {
+      "word": "afraid",
+      "meaning_vi": "sợ hãi",
+      "sentence_en": "The child is afraid of the dark.",
+      "sentence_vi": "Đứa trẻ sợ bóng tối.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/əˈfɹeɪd/"
+    },
+    {
+      "word": "nervous",
+      "meaning_vi": "lo lắng; hồi hộp",
+      "sentence_en": "I feel nervous before the exam.",
+      "sentence_vi": "Tôi thấy hồi hộp trước kỳ thi.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/ˈnɝvəs/"
+    },
+    {
+      "word": "excited",
+      "meaning_vi": "hào hứng",
+      "sentence_en": "We are excited about the trip.",
+      "sentence_vi": "Chúng tôi hào hứng về chuyến đi.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/ɪkˈsaɪtəd/"
+    },
+    {
+      "word": "tired",
+      "meaning_vi": "mệt mỏi",
+      "sentence_en": "She feels tired after work.",
+      "sentence_vi": "Cô ấy thấy mệt sau giờ làm.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/ˈtaɪɚd/"
+    },
+    {
+      "word": "bored",
+      "meaning_vi": "chán",
+      "sentence_en": "He gets bored on long journeys.",
+      "sentence_vi": "Anh ấy thấy chán trong những hành trình dài.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/bɔɹd/"
+    },
+    {
+      "word": "worried",
+      "meaning_vi": "lo lắng",
+      "sentence_en": "I am worried about my missing bag.",
+      "sentence_vi": "Tôi lo lắng về chiếc túi bị mất.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/ˈwɝid/"
+    },
+    {
+      "word": "lonely",
+      "meaning_vi": "cô đơn",
+      "sentence_en": "She feels lonely in the new city.",
+      "sentence_vi": "Cô ấy thấy cô đơn ở thành phố mới.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/ˈloʊnli/"
+    },
+    {
+      "word": "proud",
+      "meaning_vi": "tự hào",
+      "sentence_en": "His parents are proud of his progress.",
+      "sentence_vi": "Bố mẹ tự hào về sự tiến bộ của anh ấy.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/pɹaʊd/"
+    },
+    {
+      "word": "surprised",
+      "meaning_vi": "ngạc nhiên",
+      "sentence_en": "We are surprised by the good news.",
+      "sentence_vi": "Chúng tôi ngạc nhiên trước tin tốt.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/sɚˈpɹaɪzd/"
+    },
+    {
+      "word": "calm",
+      "meaning_vi": "bình tĩnh",
+      "sentence_en": "Try to stay calm during the interview.",
+      "sentence_vi": "Hãy cố giữ bình tĩnh trong buổi phỏng vấn.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/kɑm/"
+    },
+    {
+      "word": "kind",
+      "meaning_vi": "tử tế",
+      "sentence_en": "Our kind neighbor helps us move.",
+      "sentence_vi": "Người hàng xóm tử tế giúp chúng tôi chuyển nhà.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/kaɪnd/"
+    },
+    {
+      "word": "friendly",
+      "meaning_vi": "thân thiện",
+      "sentence_en": "The staff are friendly and helpful.",
+      "sentence_vi": "Nhân viên thân thiện và nhiệt tình.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/ˈfɹɛndli/"
+    },
+    {
+      "word": "polite",
+      "meaning_vi": "lịch sự",
+      "sentence_en": "It is polite to say thank you.",
+      "sentence_vi": "Nói lời cảm ơn là lịch sự.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/pəˈlaɪt/"
+    },
+    {
+      "word": "rude",
+      "meaning_vi": "thô lỗ",
+      "sentence_en": "It is rude to interrupt someone.",
+      "sentence_vi": "Ngắt lời người khác là thô lỗ.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/ɹud/"
+    },
+    {
+      "word": "brave",
+      "meaning_vi": "dũng cảm",
+      "sentence_en": "The brave firefighter enters the building.",
+      "sentence_vi": "Người lính cứu hỏa dũng cảm bước vào tòa nhà.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/bɹeɪv/"
+    },
+    {
+      "word": "shy",
+      "meaning_vi": "nhút nhát",
+      "sentence_en": "The shy child speaks very softly.",
+      "sentence_vi": "Đứa trẻ nhút nhát nói rất nhỏ.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/ʃaɪ/"
+    },
+    {
+      "word": "honest",
+      "meaning_vi": "trung thực",
+      "sentence_en": "Please give me an honest answer.",
+      "sentence_vi": "Hãy cho tôi một câu trả lời trung thực.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/ˈɑnəst/"
+    },
+    {
+      "word": "patient",
+      "meaning_vi": "kiên nhẫn",
+      "sentence_en": "Our teacher is patient with beginners.",
+      "sentence_vi": "Giáo viên của chúng tôi kiên nhẫn với người mới học.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/ˈpeɪʃənt/"
+    },
+    {
+      "word": "generous",
+      "meaning_vi": "hào phóng",
+      "sentence_en": "My generous uncle shares his books.",
+      "sentence_vi": "Người chú hào phóng chia sẻ sách của mình.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/ˈdʒɛnɚəs/"
+    },
+    {
+      "word": "curious",
+      "meaning_vi": "tò mò; ham tìm hiểu",
+      "sentence_en": "The curious student asks many questions.",
+      "sentence_vi": "Học sinh ham tìm hiểu đặt nhiều câu hỏi.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/ˈkjʊɹiəs/"
+    },
+    {
+      "word": "confident",
+      "meaning_vi": "tự tin",
+      "sentence_en": "She feels confident when speaking English.",
+      "sentence_vi": "Cô ấy thấy tự tin khi nói tiếng Anh.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/ˈkɑnfədənt/"
+    },
+    {
+      "word": "careful",
+      "meaning_vi": "cẩn thận",
+      "sentence_en": "Be careful when crossing the road.",
+      "sentence_vi": "Hãy cẩn thận khi qua đường.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/ˈkɛɹfəl/"
+    },
+    {
+      "word": "careless",
+      "meaning_vi": "bất cẩn",
+      "sentence_en": "A careless mistake changes the result.",
+      "sentence_vi": "Một lỗi bất cẩn làm thay đổi kết quả.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/ˈkɛɹləs/"
+    },
+    {
+      "word": "relaxed",
+      "meaning_vi": "thư thái",
+      "sentence_en": "I feel relaxed after a walk.",
+      "sentence_vi": "Tôi thấy thư thái sau khi đi bộ.",
+      "topic_slug": "feelings",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "adjective",
+      "ipa": "/ɹɪˈlækst/"
+    },
+    {
+      "word": "health",
+      "meaning_vi": "sức khỏe",
+      "sentence_en": "Good sleep supports your health.",
+      "sentence_vi": "Giấc ngủ tốt hỗ trợ sức khỏe.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/hɛlθ/"
+    },
+    {
+      "word": "medicine",
+      "meaning_vi": "thuốc; y học",
+      "sentence_en": "The pharmacist explains the medicine label.",
+      "sentence_vi": "Dược sĩ giải thích nhãn thuốc.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈmɛdəsən/"
+    },
+    {
+      "word": "fever",
+      "meaning_vi": "cơn sốt; tình trạng sốt",
+      "sentence_en": "The nurse checks whether he has a fever.",
+      "sentence_vi": "Điều dưỡng kiểm tra xem anh ấy có sốt không.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈfivɚ/"
+    },
+    {
+      "word": "cough",
+      "meaning_vi": "cơn ho; chứng ho",
+      "sentence_en": "Her cough keeps her awake.",
+      "sentence_vi": "Cơn ho khiến cô ấy không ngủ được.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/kɑf/"
+    },
+    {
+      "word": "pain",
+      "meaning_vi": "cơn đau; sự đau đớn",
+      "sentence_en": "He describes the pain to the doctor.",
+      "sentence_vi": "Anh ấy mô tả cơn đau với bác sĩ.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/peɪn/"
+    },
+    {
+      "word": "headache",
+      "meaning_vi": "cơn đau đầu",
+      "sentence_en": "She has a headache this morning.",
+      "sentence_vi": "Sáng nay cô ấy bị đau đầu.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈhɛˌdeɪk/"
+    },
+    {
+      "word": "stomachache",
+      "meaning_vi": "cơn đau bụng",
+      "sentence_en": "The child tells his mother about a stomachache.",
+      "sentence_vi": "Đứa trẻ nói với mẹ về cơn đau bụng.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈstʌməkˌeɪk/"
+    },
+    {
+      "word": "flu",
+      "meaning_vi": "bệnh cúm",
+      "sentence_en": "He stays home because he has the flu.",
+      "sentence_vi": "Anh ấy ở nhà vì bị cúm.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/flu/"
+    },
+    {
+      "word": "allergy",
+      "meaning_vi": "dị ứng",
+      "sentence_en": "She tells the doctor about her food allergy.",
+      "sentence_vi": "Cô ấy nói với bác sĩ về chứng dị ứng thức ăn.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈælɚdʒi/"
+    },
+    {
+      "word": "injury",
+      "meaning_vi": "chấn thương",
+      "sentence_en": "The player recovers from a leg injury.",
+      "sentence_vi": "Cầu thủ hồi phục sau chấn thương chân.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈɪndʒɚi/"
+    },
+    {
+      "word": "wound",
+      "meaning_vi": "vết thương",
+      "sentence_en": "The nurse examines the wound.",
+      "sentence_vi": "Điều dưỡng kiểm tra vết thương.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/wund/"
+    },
+    {
+      "word": "bandage",
+      "meaning_vi": "băng y tế",
+      "sentence_en": "The nurse puts a bandage on his hand.",
+      "sentence_vi": "Điều dưỡng băng bàn tay cho anh ấy.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈbændɪdʒ/"
+    },
+    {
+      "word": "treatment",
+      "meaning_vi": "sự điều trị; phương pháp điều trị",
+      "sentence_en": "The doctor explains the treatment.",
+      "sentence_vi": "Bác sĩ giải thích phương pháp điều trị.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈtɹitmənt/"
+    },
+    {
+      "word": "exercise",
+      "meaning_vi": "việc tập thể dục; bài tập",
+      "sentence_en": "Walking is my favorite exercise.",
+      "sentence_vi": "Đi bộ là hình thức tập thể dục yêu thích của tôi.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈɛksɚˌsaɪz/"
+    },
+    {
+      "word": "diet",
+      "meaning_vi": "chế độ ăn",
+      "sentence_en": "The doctor asks about her diet.",
+      "sentence_vi": "Bác sĩ hỏi về chế độ ăn của cô ấy.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈdaɪət/"
+    },
+    {
+      "word": "rest",
+      "meaning_vi": "sự nghỉ ngơi",
+      "sentence_en": "After the journey, we need some rest.",
+      "sentence_vi": "Sau hành trình, chúng tôi cần nghỉ ngơi.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ɹɛst/"
+    },
+    {
+      "word": "appointment",
+      "meaning_vi": "cuộc hẹn",
+      "sentence_en": "I have an appointment with the dentist.",
+      "sentence_vi": "Tôi có lịch hẹn với nha sĩ.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/əˈpɔɪntmənt/"
+    },
+    {
+      "word": "symptom",
+      "meaning_vi": "triệu chứng",
+      "sentence_en": "He describes each symptom clearly.",
+      "sentence_vi": "Anh ấy mô tả rõ từng triệu chứng.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈsɪmptəm/"
+    },
+    {
+      "word": "infection",
+      "meaning_vi": "sự nhiễm trùng",
+      "sentence_en": "The doctor checks for an infection.",
+      "sentence_vi": "Bác sĩ kiểm tra tình trạng nhiễm trùng.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˌɪnˈfɛkʃən/"
+    },
+    {
+      "word": "recovery",
+      "meaning_vi": "sự hồi phục",
+      "sentence_en": "Her recovery takes several weeks.",
+      "sentence_vi": "Quá trình hồi phục của cô ấy kéo dài vài tuần.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ɹɪˈkʌvɹi/"
+    },
+    {
+      "word": "vitamin",
+      "meaning_vi": "vitamin",
+      "sentence_en": "The lesson explains the role of each vitamin.",
+      "sentence_vi": "Bài học giải thích vai trò của từng loại vitamin.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈvaɪtəmən/"
+    },
+    {
+      "word": "pharmacy",
+      "meaning_vi": "nhà thuốc",
+      "sentence_en": "There is a pharmacy near the hospital.",
+      "sentence_vi": "Có một nhà thuốc gần bệnh viện.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈfɑɹməsi/"
+    },
+    {
+      "word": "ambulance",
+      "meaning_vi": "xe cứu thương",
+      "sentence_en": "An ambulance arrives at the scene.",
+      "sentence_vi": "Một xe cứu thương đến hiện trường.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈæmbjələns/"
+    },
+    {
+      "word": "emergency",
+      "meaning_vi": "tình huống khẩn cấp",
+      "sentence_en": "Keep this number for an emergency.",
+      "sentence_vi": "Hãy giữ số này để dùng trong tình huống khẩn cấp.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ɪˈmɝdʒənsi/"
+    },
+    {
+      "word": "vaccine",
+      "meaning_vi": "vắc xin",
+      "sentence_en": "The nurse records the vaccine name.",
+      "sentence_vi": "Điều dưỡng ghi lại tên vắc xin.",
+      "topic_slug": "health",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˌvækˈsin/"
+    },
+    {
+      "word": "technology",
+      "meaning_vi": "công nghệ",
+      "sentence_en": "Technology changes the way we learn.",
+      "sentence_vi": "Công nghệ thay đổi cách chúng ta học.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/tɛkˈnɑlədʒi/"
+    },
+    {
+      "word": "internet",
+      "meaning_vi": "mạng Internet",
+      "sentence_en": "The internet connection is slow today.",
+      "sentence_vi": "Hôm nay kết nối Internet chậm.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈɪntɚˌnɛt/"
+    },
+    {
+      "word": "website",
+      "meaning_vi": "trang web",
+      "sentence_en": "This website offers language lessons.",
+      "sentence_vi": "Trang web này cung cấp các bài học ngôn ngữ.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈwɛbˌsaɪt/"
+    },
+    {
+      "word": "browser",
+      "meaning_vi": "trình duyệt",
+      "sentence_en": "Open the link in your browser.",
+      "sentence_vi": "Hãy mở liên kết trong trình duyệt.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈbɹaʊzɚ/"
+    },
+    {
+      "word": "email",
+      "meaning_vi": "thư điện tử",
+      "sentence_en": "I send an email to my teacher.",
+      "sentence_vi": "Tôi gửi thư điện tử cho giáo viên.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/iˈmeɪl/"
+    },
+    {
+      "word": "message",
+      "meaning_vi": "tin nhắn",
+      "sentence_en": "She leaves a message for her friend.",
+      "sentence_vi": "Cô ấy để lại tin nhắn cho bạn.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈmɛsədʒ/"
+    },
+    {
+      "word": "password",
+      "meaning_vi": "mật khẩu",
+      "sentence_en": "Do not share your password.",
+      "sentence_vi": "Đừng chia sẻ mật khẩu của bạn.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈpæˌswɝd/"
+    },
+    {
+      "word": "account",
+      "meaning_vi": "tài khoản",
+      "sentence_en": "I create an account to save my progress.",
+      "sentence_vi": "Tôi tạo tài khoản để lưu tiến độ.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/əˈkaʊnt/"
+    },
+    {
+      "word": "screen",
+      "meaning_vi": "màn hình",
+      "sentence_en": "The words appear on the screen.",
+      "sentence_vi": "Các từ xuất hiện trên màn hình.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/skɹin/"
+    },
+    {
+      "word": "keyboard",
+      "meaning_vi": "bàn phím",
+      "sentence_en": "My keyboard has a broken key.",
+      "sentence_vi": "Bàn phím của tôi có một phím bị hỏng.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈkiˌbɔɹd/"
+    },
+    {
+      "word": "laptop",
+      "meaning_vi": "máy tính xách tay",
+      "sentence_en": "She brings her laptop to class.",
+      "sentence_vi": "Cô ấy mang máy tính xách tay đến lớp.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈlæpˌtɑp/"
+    },
+    {
+      "word": "tablet",
+      "meaning_vi": "máy tính bảng",
+      "sentence_en": "He reads a book on his tablet.",
+      "sentence_vi": "Anh ấy đọc sách trên máy tính bảng.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈtæblət/"
+    },
+    {
+      "word": "camera",
+      "meaning_vi": "máy ảnh; camera",
+      "sentence_en": "The camera captures a clear picture.",
+      "sentence_vi": "Máy ảnh chụp được một bức ảnh rõ nét.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈkæmɚə/"
+    },
+    {
+      "word": "photo",
+      "meaning_vi": "bức ảnh",
+      "sentence_en": "This photo shows our old school.",
+      "sentence_vi": "Bức ảnh này cho thấy ngôi trường cũ của chúng tôi.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈfoʊˌtoʊ/"
+    },
+    {
+      "word": "video",
+      "meaning_vi": "đoạn phim; video",
+      "sentence_en": "We watch a short video about animals.",
+      "sentence_vi": "Chúng tôi xem một video ngắn về động vật.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈvɪdioʊ/"
+    },
+    {
+      "word": "file",
+      "meaning_vi": "tệp tin",
+      "sentence_en": "Save the file before closing the program.",
+      "sentence_vi": "Hãy lưu tệp trước khi đóng chương trình.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/faɪl/"
+    },
+    {
+      "word": "folder",
+      "meaning_vi": "thư mục",
+      "sentence_en": "Put the photos in a new folder.",
+      "sentence_vi": "Hãy đặt ảnh vào một thư mục mới.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈfoʊldɚ/"
+    },
+    {
+      "word": "software",
+      "meaning_vi": "phần mềm",
+      "sentence_en": "The software helps us learn vocabulary.",
+      "sentence_vi": "Phần mềm giúp chúng tôi học từ vựng.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈsɔfˌtwɛɹ/"
+    },
+    {
+      "word": "hardware",
+      "meaning_vi": "phần cứng",
+      "sentence_en": "The technician checks the computer hardware.",
+      "sentence_vi": "Kỹ thuật viên kiểm tra phần cứng máy tính.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈhɑɹˌdwɛɹ/"
+    },
+    {
+      "word": "application",
+      "meaning_vi": "ứng dụng",
+      "sentence_en": "This application works without the internet.",
+      "sentence_vi": "Ứng dụng này hoạt động khi không có Internet.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˌæpləˈkeɪʃən/"
+    },
+    {
+      "word": "download",
+      "meaning_vi": "việc tải xuống; bản tải xuống",
+      "sentence_en": "The download takes two minutes.",
+      "sentence_vi": "Việc tải xuống mất hai phút.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈdaʊnˌloʊd/"
+    },
+    {
+      "word": "upload",
+      "meaning_vi": "việc tải lên",
+      "sentence_en": "The upload stops when the connection fails.",
+      "sentence_vi": "Việc tải lên dừng khi kết nối bị lỗi.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈʌˌploʊd/"
+    },
+    {
+      "word": "network",
+      "meaning_vi": "mạng lưới; mạng máy tính",
+      "sentence_en": "Our school has a wireless network.",
+      "sentence_vi": "Trường chúng tôi có mạng không dây.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈnɛˌtwɝk/"
+    },
+    {
+      "word": "robot",
+      "meaning_vi": "rô bốt",
+      "sentence_en": "The robot moves a box across the room.",
+      "sentence_vi": "Rô bốt di chuyển chiếc hộp qua căn phòng.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈɹoʊˌbɑt/"
+    },
+    {
+      "word": "battery",
+      "meaning_vi": "pin; ắc quy",
+      "sentence_en": "My phone battery is almost empty.",
+      "sentence_vi": "Pin điện thoại của tôi gần hết.",
+      "topic_slug": "technology",
+      "level": "INTERMEDIATE",
+      "part_of_speech": "noun",
+      "ipa": "/ˈbætɚi/"
+    },
+    {
+      "word": "analysis",
+      "meaning_vi": "sự phân tích",
+      "sentence_en": "The report includes an analysis of the results.",
+      "sentence_vi": "Báo cáo bao gồm phần phân tích kết quả.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/əˈnæləsəs/"
+    },
+    {
+      "word": "evidence",
+      "meaning_vi": "bằng chứng",
+      "sentence_en": "We need evidence to support this claim.",
+      "sentence_vi": "Chúng ta cần bằng chứng để hỗ trợ nhận định này.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/ˈɛvədəns/"
+    },
+    {
+      "word": "hypothesis",
+      "meaning_vi": "giả thuyết",
+      "sentence_en": "The team tests a new hypothesis.",
+      "sentence_vi": "Nhóm kiểm tra một giả thuyết mới.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/haɪˈpɑθəsəs/"
+    },
+    {
+      "word": "methodology",
+      "meaning_vi": "phương pháp nghiên cứu",
+      "sentence_en": "The paper explains its methodology clearly.",
+      "sentence_vi": "Bài báo giải thích rõ phương pháp nghiên cứu.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/ˌmɛθəˈdɑlədʒi/"
+    },
+    {
+      "word": "assessment",
+      "meaning_vi": "sự đánh giá",
+      "sentence_en": "The assessment measures reading skills.",
+      "sentence_vi": "Bài đánh giá đo lường kỹ năng đọc.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/əˈsɛsmənt/"
+    },
+    {
+      "word": "evaluation",
+      "meaning_vi": "sự đánh giá; quá trình đánh giá",
+      "sentence_en": "The evaluation compares three learning methods.",
+      "sentence_vi": "Quá trình đánh giá so sánh ba phương pháp học.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/ɪˌvæljuˈeɪʃən/"
+    },
+    {
+      "word": "implementation",
+      "meaning_vi": "sự triển khai",
+      "sentence_en": "The implementation requires careful planning.",
+      "sentence_vi": "Việc triển khai đòi hỏi lập kế hoạch cẩn thận.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/ˌɪmpləmɛnˈteɪʃən/"
+    },
+    {
+      "word": "innovation",
+      "meaning_vi": "sự đổi mới",
+      "sentence_en": "Innovation can improve public services.",
+      "sentence_vi": "Sự đổi mới có thể cải thiện dịch vụ công.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/ˌɪnəˈveɪʃən/"
+    },
+    {
+      "word": "sustainability",
+      "meaning_vi": "tính bền vững",
+      "sentence_en": "The project focuses on environmental sustainability.",
+      "sentence_vi": "Dự án tập trung vào tính bền vững về môi trường.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/səˌsteɪnəˈbɪlɪti/"
+    },
+    {
+      "word": "biodiversity",
+      "meaning_vi": "đa dạng sinh học",
+      "sentence_en": "The forest is important for biodiversity.",
+      "sentence_vi": "Khu rừng có vai trò quan trọng đối với đa dạng sinh học.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/ˌbaɪoʊdaɪˈvɝsəti/"
+    },
+    {
+      "word": "conservation",
+      "meaning_vi": "sự bảo tồn",
+      "sentence_en": "The group supports wildlife conservation.",
+      "sentence_vi": "Nhóm ủng hộ việc bảo tồn động vật hoang dã.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/ˌkɑnsɚˈveɪʃən/"
+    },
+    {
+      "word": "infrastructure",
+      "meaning_vi": "cơ sở hạ tầng",
+      "sentence_en": "The city invests in transport infrastructure.",
+      "sentence_vi": "Thành phố đầu tư vào cơ sở hạ tầng giao thông.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/ˌɪnfɹəˈstɹʌktʃɚ/"
+    },
+    {
+      "word": "entrepreneurship",
+      "meaning_vi": "hoạt động khởi nghiệp",
+      "sentence_en": "The course introduces students to entrepreneurship.",
+      "sentence_vi": "Khóa học giới thiệu hoạt động khởi nghiệp cho sinh viên.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/ˌɑntɹəpɹəˈnɝʃɪp/"
+    },
+    {
+      "word": "productivity",
+      "meaning_vi": "năng suất",
+      "sentence_en": "Better tools can increase productivity.",
+      "sentence_vi": "Công cụ tốt hơn có thể nâng cao năng suất.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/ˌpɹoʊdəkˈtɪvəti/"
+    },
+    {
+      "word": "collaboration",
+      "meaning_vi": "sự hợp tác",
+      "sentence_en": "Collaboration helps the team solve problems.",
+      "sentence_vi": "Sự hợp tác giúp nhóm giải quyết vấn đề.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/kəˌlæbɚˈeɪʃən/"
+    },
+    {
+      "word": "negotiation",
+      "meaning_vi": "sự đàm phán",
+      "sentence_en": "The negotiation continues into the afternoon.",
+      "sentence_vi": "Cuộc đàm phán tiếp tục đến buổi chiều.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/nɪˌɡoʊʃiˈeɪʃən/"
+    },
+    {
+      "word": "accountability",
+      "meaning_vi": "trách nhiệm giải trình",
+      "sentence_en": "Clear records improve accountability.",
+      "sentence_vi": "Hồ sơ rõ ràng nâng cao trách nhiệm giải trình.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/əˌkaʊntəˈbɪlɪti/"
+    },
+    {
+      "word": "transparency",
+      "meaning_vi": "tính minh bạch",
+      "sentence_en": "The organization values financial transparency.",
+      "sentence_vi": "Tổ chức coi trọng tính minh bạch tài chính.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/tɹænˈspɛɹənsi/"
+    },
+    {
+      "word": "efficiency",
+      "meaning_vi": "hiệu suất; tính hiệu quả",
+      "sentence_en": "The new system improves energy efficiency.",
+      "sentence_vi": "Hệ thống mới cải thiện hiệu quả sử dụng năng lượng.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/ɪˈfɪʃənsi/"
+    },
+    {
+      "word": "reliability",
+      "meaning_vi": "độ tin cậy",
+      "sentence_en": "We test the reliability of the service.",
+      "sentence_vi": "Chúng tôi kiểm tra độ tin cậy của dịch vụ.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/ɹiˌlaɪəˈbɪləti/"
+    },
+    {
+      "word": "accessibility",
+      "meaning_vi": "khả năng tiếp cận",
+      "sentence_en": "The design improves accessibility for all users.",
+      "sentence_vi": "Thiết kế cải thiện khả năng tiếp cận cho mọi người dùng.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/ˌæksɛsəˈbɪlɪti/"
+    },
+    {
+      "word": "confidentiality",
+      "meaning_vi": "tính bảo mật",
+      "sentence_en": "The policy protects the confidentiality of records.",
+      "sentence_vi": "Chính sách bảo vệ tính bảo mật của hồ sơ.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/ˌkɑnfəˌdɛnʃiˈæləti/"
+    },
+    {
+      "word": "algorithm",
+      "meaning_vi": "thuật toán",
+      "sentence_en": "The algorithm sorts words by difficulty.",
+      "sentence_vi": "Thuật toán sắp xếp từ theo độ khó.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/ˈælɡɚˌɪðəm/"
+    },
+    {
+      "word": "encryption",
+      "meaning_vi": "sự mã hóa",
+      "sentence_en": "Encryption protects data during transmission.",
+      "sentence_vi": "Mã hóa bảo vệ dữ liệu trong quá trình truyền.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/ɛnˈkɹɪpʃən/"
+    },
+    {
+      "word": "optimization",
+      "meaning_vi": "sự tối ưu hóa",
+      "sentence_en": "The optimization reduces the time needed.",
+      "sentence_vi": "Việc tối ưu hóa giảm thời gian cần thiết.",
+      "topic_slug": "academic",
+      "level": "ADVANCED",
+      "part_of_speech": "noun",
+      "ipa": "/ɑptəməˈzeɪʃən/"
+    }
+  ]
+}

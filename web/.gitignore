@@ -1,0 +1,12 @@
+node_modules/
+.pnpm-store/
+.next/
+.next-test/
+.runtime/
+.env*
+!.env.example
+*.tsbuildinfo
+test-results/
+*.log
+
+.next-*/

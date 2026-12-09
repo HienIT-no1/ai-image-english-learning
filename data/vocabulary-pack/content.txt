@@ -1,0 +1,569 @@
+# Original English examples and Vietnamese learning content, authored for LensLearn.
+# Section: slug|Vietnamese title|symbol|database level|part of speech
+# Entry: word|Vietnamese meaning|English example|Vietnamese translation
+[animals|Động vật|🐾|BEGINNER|noun]
+cat|con mèo|The cat sleeps on the sofa.|Con mèo ngủ trên ghế sofa.
+dog|con chó|Our dog likes playing outside.|Chó của chúng tôi thích chơi bên ngoài.
+bird|con chim|A bird is singing in the tree.|Một con chim đang hót trên cây.
+fish|con cá|A small fish swims in the pond.|Một con cá nhỏ bơi trong ao.
+horse|con ngựa|The horse runs across the field.|Con ngựa chạy qua cánh đồng.
+cow|con bò|The cow eats grass near the fence.|Con bò ăn cỏ gần hàng rào.
+pig|con lợn|The farmer feeds the pig.|Người nông dân cho con lợn ăn.
+duck|con vịt|The duck swims on the lake.|Con vịt bơi trên hồ.
+chicken|con gà|The chicken lays an egg.|Con gà đẻ một quả trứng.
+sheep|con cừu|A sheep is standing by the gate.|Một con cừu đang đứng cạnh cổng.
+goat|con dê|The goat climbs onto a rock.|Con dê leo lên một tảng đá.
+rabbit|con thỏ|The rabbit has long ears.|Con thỏ có đôi tai dài.
+mouse|con chuột|A mouse hides behind the box.|Một con chuột trốn sau chiếc hộp.
+elephant|con voi|The elephant has a long trunk.|Con voi có chiếc vòi dài.
+tiger|con hổ|The tiger walks through the forest.|Con hổ đi qua khu rừng.
+lion|con sư tử|The lion rests under a tree.|Con sư tử nghỉ dưới gốc cây.
+monkey|con khỉ|The monkey climbs a tall tree.|Con khỉ leo lên một cây cao.
+bear|con gấu|The bear catches a fish.|Con gấu bắt một con cá.
+snake|con rắn|A snake moves through the grass.|Một con rắn di chuyển qua đám cỏ.
+frog|con ếch|The frog jumps into the pond.|Con ếch nhảy xuống ao.
+ant|con kiến|An ant carries a piece of food.|Một con kiến mang một mẩu thức ăn.
+bee|con ong|A bee lands on the flower.|Một con ong đậu lên bông hoa.
+butterfly|con bướm|A butterfly flies over the garden.|Một con bướm bay qua khu vườn.
+spider|con nhện|The spider makes a web.|Con nhện giăng một tấm mạng.
+turtle|con rùa|The turtle moves slowly on the sand.|Con rùa di chuyển chậm trên cát.
+
+[food|Đồ ăn|🍎|BEGINNER|noun]
+apple|quả táo|She puts an apple in her bag.|Cô ấy bỏ một quả táo vào túi.
+banana|quả chuối|I eat a banana after my run.|Tôi ăn một quả chuối sau khi chạy.
+orange|quả cam|He peels an orange for his sister.|Anh ấy bóc một quả cam cho em gái.
+grape|quả nho|There is one grape left in the bowl.|Trong bát còn lại một quả nho.
+lemon|quả chanh vàng|Add a slice of lemon to the tea.|Hãy thêm một lát chanh vàng vào trà.
+mango|quả xoài|This mango is sweet and juicy.|Quả xoài này ngọt và mọng nước.
+bread|bánh mì|We buy fresh bread every morning.|Chúng tôi mua bánh mì mới mỗi sáng.
+rice|cơm; gạo|We eat rice with vegetables.|Chúng tôi ăn cơm với rau.
+noodle|sợi mì|A noodle fell onto the table.|Một sợi mì rơi xuống bàn.
+egg|quả trứng|I boil an egg for breakfast.|Tôi luộc một quả trứng cho bữa sáng.
+milk|sữa|The child drinks a glass of milk.|Đứa trẻ uống một cốc sữa.
+water|nước|Please drink some water after exercise.|Hãy uống chút nước sau khi tập thể dục.
+juice|nước ép|She makes juice from fresh oranges.|Cô ấy làm nước ép từ cam tươi.
+tea|trà|My father drinks tea after lunch.|Bố tôi uống trà sau bữa trưa.
+coffee|cà phê|I like coffee without sugar.|Tôi thích cà phê không đường.
+cake|bánh ngọt|We share a cake at the party.|Chúng tôi chia nhau một chiếc bánh ngọt ở bữa tiệc.
+cheese|phô mai|Put some cheese on the bread.|Hãy đặt chút phô mai lên bánh mì.
+potato|củ khoai tây|She cuts a potato into small pieces.|Cô ấy cắt một củ khoai tây thành những miếng nhỏ.
+tomato|quả cà chua|This tomato is ripe and red.|Quả cà chua này chín và đỏ.
+carrot|củ cà rốt|He adds a carrot to the soup.|Anh ấy thêm một củ cà rốt vào súp.
+butter|bơ làm từ sữa|Spread some butter on the toast.|Hãy phết chút bơ lên bánh mì nướng.
+meat|thịt|Keep the meat in the fridge.|Hãy để thịt trong tủ lạnh.
+soup|súp; canh|The soup is too hot to eat.|Món súp quá nóng để ăn.
+salt|muối|This dish needs a little salt.|Món này cần thêm chút muối.
+sugar|đường|Do you take sugar in your tea?|Bạn có cho đường vào trà không?
+
+[objects|Đồ vật|📦|BEGINNER|noun]
+book|quyển sách|I borrow a book from the library.|Tôi mượn một quyển sách ở thư viện.
+pen|bút mực|Please sign your name with this pen.|Hãy ký tên bằng chiếc bút này.
+pencil|bút chì|She draws a flower with a pencil.|Cô ấy vẽ một bông hoa bằng bút chì.
+bag|cái túi|My bag is under the desk.|Túi của tôi ở dưới bàn học.
+table|cái bàn|We have dinner at this table.|Chúng tôi ăn tối tại chiếc bàn này.
+chair|cái ghế|There is an empty chair beside me.|Có một chiếc ghế trống cạnh tôi.
+door|cánh cửa|Please close the door quietly.|Hãy đóng cửa nhẹ nhàng.
+window|cửa sổ|Open the window for some fresh air.|Hãy mở cửa sổ để đón chút không khí trong lành.
+bed|cái giường|The child is asleep in bed.|Đứa trẻ đang ngủ trên giường.
+clock|đồng hồ|The clock on the wall is slow.|Chiếc đồng hồ trên tường chạy chậm.
+phone|điện thoại|My phone is charging on the shelf.|Điện thoại của tôi đang sạc trên kệ.
+computer|máy tính|I use a computer to write reports.|Tôi dùng máy tính để viết báo cáo.
+car|ô tô|We wash the car on Sunday.|Chúng tôi rửa ô tô vào Chủ nhật.
+bus|xe buýt|The bus stops outside our school.|Xe buýt dừng bên ngoài trường chúng tôi.
+bike|xe đạp|I ride my bike to the park.|Tôi đạp xe đến công viên.
+hat|mũ|Wear a hat in the sun.|Hãy đội mũ khi ra nắng.
+shirt|áo sơ mi|He wears a white shirt to work.|Anh ấy mặc áo sơ mi trắng đi làm.
+shoe|chiếc giày|There is a stone in my shoe.|Có một viên đá trong giày tôi.
+key|chìa khóa|I cannot find the key to my room.|Tôi không tìm thấy chìa khóa phòng.
+bottle|cái chai|Fill the bottle with clean water.|Hãy đổ đầy nước sạch vào chai.
+cup|cái cốc; tách|She holds a cup of hot tea.|Cô ấy cầm một tách trà nóng.
+plate|cái đĩa|Put the sandwich on a plate.|Hãy đặt bánh mì kẹp lên đĩa.
+spoon|cái thìa|Use a spoon to stir the soup.|Hãy dùng thìa khuấy súp.
+fork|cái nĩa|He eats pasta with a fork.|Anh ấy ăn mì Ý bằng nĩa.
+knife|con dao|This knife cuts bread easily.|Con dao này cắt bánh mì dễ dàng.
+
+[places|Địa điểm|🏙️|BEGINNER|noun]
+school|trường học|Our school has a large library.|Trường chúng tôi có thư viện lớn.
+hospital|bệnh viện|She works at the city hospital.|Cô ấy làm việc tại bệnh viện thành phố.
+market|chợ|We buy vegetables at the market.|Chúng tôi mua rau ở chợ.
+bank|ngân hàng|The bank opens at nine.|Ngân hàng mở cửa lúc chín giờ.
+park|công viên|We walk in the park after dinner.|Chúng tôi đi bộ trong công viên sau bữa tối.
+library|thư viện|Please speak quietly in the library.|Hãy nói nhỏ trong thư viện.
+restaurant|nhà hàng|This restaurant serves fresh seafood.|Nhà hàng này phục vụ hải sản tươi.
+hotel|khách sạn|Our hotel is near the beach.|Khách sạn của chúng tôi gần bãi biển.
+airport|sân bay|We arrive at the airport early.|Chúng tôi đến sân bay sớm.
+station|nhà ga|The train leaves the station at six.|Tàu rời ga lúc sáu giờ.
+beach|bãi biển|The children play on the beach.|Bọn trẻ chơi trên bãi biển.
+farm|nông trại|My uncle grows rice on his farm.|Chú tôi trồng lúa ở nông trại.
+zoo|sở thú|We see a tiger at the zoo.|Chúng tôi thấy một con hổ ở sở thú.
+museum|bảo tàng|The museum displays old photographs.|Bảo tàng trưng bày những bức ảnh cũ.
+cinema|rạp chiếu phim|We meet outside the cinema.|Chúng tôi gặp nhau bên ngoài rạp chiếu phim.
+shop|cửa hàng|There is a small shop on this street.|Có một cửa hàng nhỏ trên phố này.
+kitchen|nhà bếp|My mother is cooking in the kitchen.|Mẹ tôi đang nấu ăn trong bếp.
+bedroom|phòng ngủ|My bedroom has a small balcony.|Phòng ngủ của tôi có ban công nhỏ.
+garden|khu vườn|We grow flowers in the garden.|Chúng tôi trồng hoa trong vườn.
+street|đường phố|This street is quiet at night.|Con phố này yên tĩnh vào ban đêm.
+bridge|cây cầu|The bridge crosses a wide river.|Cây cầu bắc qua một dòng sông rộng.
+factory|nhà máy|The factory makes wooden furniture.|Nhà máy sản xuất đồ nội thất bằng gỗ.
+office|văn phòng|His office is on the second floor.|Văn phòng của anh ấy ở tầng hai.
+church|nhà thờ|The church stands beside the river.|Nhà thờ nằm cạnh dòng sông.
+university|trường đại học|She studies engineering at university.|Cô ấy học ngành kỹ thuật ở trường đại học.
+
+[nature|Thiên nhiên|🌿|BEGINNER|noun]
+sun|mặt trời|The sun rises in the east.|Mặt trời mọc ở phía đông.
+moon|mặt trăng|The moon looks bright tonight.|Đêm nay mặt trăng trông sáng rõ.
+star|ngôi sao|We can see a bright star above us.|Chúng tôi có thể thấy một ngôi sao sáng phía trên.
+sky|bầu trời|The sky is clear this morning.|Sáng nay bầu trời quang đãng.
+cloud|đám mây|A dark cloud covers the sun.|Một đám mây đen che mặt trời.
+rain|mưa|The rain keeps us inside today.|Hôm nay trời mưa khiến chúng tôi phải ở trong nhà.
+wind|gió|The wind blows leaves across the road.|Gió thổi lá bay qua đường.
+snow|tuyết|The children are playing in the snow.|Bọn trẻ đang chơi trong tuyết.
+tree|cây|We plant a tree near the gate.|Chúng tôi trồng một cây gần cổng.
+flower|bông hoa|She puts a flower in a glass.|Cô ấy cắm một bông hoa vào cốc.
+leaf|chiếc lá|A yellow leaf falls to the ground.|Một chiếc lá vàng rơi xuống đất.
+grass|cỏ|The grass is wet after the rain.|Cỏ ướt sau cơn mưa.
+river|dòng sông|The river flows through the village.|Dòng sông chảy qua ngôi làng.
+lake|hồ nước|We sit beside the lake.|Chúng tôi ngồi bên hồ.
+sea|biển|The sea is calm this morning.|Sáng nay biển lặng.
+mountain|ngọn núi|There is snow on the mountain.|Trên núi có tuyết.
+forest|khu rừng|Many animals live in this forest.|Nhiều loài động vật sống trong khu rừng này.
+island|hòn đảo|We travel to the island by boat.|Chúng tôi đi thuyền ra đảo.
+stone|hòn đá|He picks up a small stone.|Anh ấy nhặt một hòn đá nhỏ.
+sand|cát|The sand feels warm under my feet.|Cát dưới chân tôi có cảm giác ấm.
+ocean|đại dương|The ocean covers much of the earth.|Đại dương bao phủ phần lớn Trái Đất.
+rock|tảng đá|A large rock blocks the path.|Một tảng đá lớn chắn lối đi.
+plant|cây; thực vật|This plant needs more water.|Cây này cần thêm nước.
+root|rễ cây|The root grows deep into the soil.|Rễ cây mọc sâu xuống đất.
+branch|cành cây|A bird lands on the branch.|Một con chim đậu lên cành cây.
+
+[adjectives|Tính từ|✨|BEGINNER|adjective]
+beautiful|đẹp|The garden is beautiful in spring.|Khu vườn rất đẹp vào mùa xuân.
+pretty|xinh xắn|She wears a pretty dress.|Cô ấy mặc một chiếc váy xinh xắn.
+ugly|xấu xí|The old wall has an ugly stain.|Bức tường cũ có một vết bẩn xấu xí.
+big|to; lớn|They live in a big house.|Họ sống trong một ngôi nhà lớn.
+small|nhỏ|I carry a small bag.|Tôi mang một chiếc túi nhỏ.
+long|dài|We take a long walk by the river.|Chúng tôi đi bộ một quãng dài bên sông.
+short|ngắn|She writes a short message.|Cô ấy viết một tin nhắn ngắn.
+tall|cao|A tall tree stands behind the house.|Một cây cao đứng sau ngôi nhà.
+young|trẻ; non|The young bird cannot fly yet.|Con chim non chưa biết bay.
+old|cũ; già|My grandfather keeps an old clock.|Ông tôi giữ một chiếc đồng hồ cũ.
+new|mới|I need a new notebook.|Tôi cần một quyển vở mới.
+good|tốt; giỏi|She is a good teacher.|Cô ấy là một giáo viên giỏi.
+bad|xấu; tệ|The bad weather delays our flight.|Thời tiết xấu làm chuyến bay của chúng tôi bị hoãn.
+happy|vui vẻ; hạnh phúc|I am happy to see you.|Tôi rất vui khi gặp bạn.
+sad|buồn|The sad story makes her cry.|Câu chuyện buồn khiến cô ấy khóc.
+hot|nóng|Be careful with the hot soup.|Hãy cẩn thận với món súp nóng.
+cold|lạnh|The water is too cold for swimming.|Nước quá lạnh để bơi.
+warm|ấm|I wear a warm coat in winter.|Tôi mặc áo khoác ấm vào mùa đông.
+cool|mát|The evening air feels cool.|Không khí buổi tối có cảm giác mát mẻ.
+easy|dễ|This question is easy to answer.|Câu hỏi này dễ trả lời.
+difficult|khó|The last exercise is difficult.|Bài tập cuối cùng rất khó.
+clean|sạch|Please use a clean towel.|Hãy dùng một chiếc khăn sạch.
+dirty|bẩn|His shoes are dirty after the walk.|Giày của anh ấy bị bẩn sau buổi đi bộ.
+fast|nhanh|That is a fast train.|Đó là một chuyến tàu nhanh.
+slow|chậm|The slow bus arrives late.|Chiếc xe buýt chạy chậm đến muộn.
+
+[family|Gia đình và quan hệ|👪|BEGINNER|noun]
+mother|mẹ|My mother teaches me to cook.|Mẹ dạy tôi nấu ăn.
+father|bố; cha|My father reads the news every morning.|Bố tôi đọc tin tức mỗi sáng.
+sister|chị gái; em gái|My sister helps me with homework.|Chị gái giúp tôi làm bài tập.
+brother|anh trai; em trai|My brother plays the guitar.|Anh trai tôi chơi đàn ghi ta.
+parent|bố hoặc mẹ|Every parent wants a safe school.|Mọi bậc phụ huynh đều muốn có một ngôi trường an toàn.
+child|đứa trẻ|The child is drawing a house.|Đứa trẻ đang vẽ một ngôi nhà.
+baby|em bé|The baby is sleeping quietly.|Em bé đang ngủ yên.
+son|con trai|Their son is learning to swim.|Con trai họ đang học bơi.
+daughter|con gái|Her daughter enjoys reading stories.|Con gái cô ấy thích đọc truyện.
+grandmother|bà|My grandmother grows flowers.|Bà tôi trồng hoa.
+grandfather|ông|My grandfather walks in the park.|Ông tôi đi bộ trong công viên.
+uncle|chú; bác; cậu|My uncle lives near the beach.|Chú tôi sống gần bãi biển.
+aunt|cô; dì; bác gái|My aunt sends me a birthday card.|Dì gửi cho tôi một tấm thiệp sinh nhật.
+cousin|anh chị em họ|My cousin visits us in summer.|Anh họ đến thăm chúng tôi vào mùa hè.
+wife|vợ|His wife works at a hospital.|Vợ anh ấy làm việc ở bệnh viện.
+husband|chồng|Her husband cooks dinner tonight.|Tối nay chồng cô ấy nấu bữa tối.
+family|gia đình|Our family eats dinner together.|Gia đình chúng tôi ăn tối cùng nhau.
+friend|bạn bè; người bạn|A friend waits for me at the gate.|Một người bạn đợi tôi ở cổng.
+neighbor|hàng xóm|Our neighbor has a friendly dog.|Hàng xóm của chúng tôi có một con chó thân thiện.
+adult|người lớn|A child must travel with an adult.|Trẻ em phải đi cùng người lớn.
+teenager|thiếu niên|The teenager learns to play the piano.|Bạn thiếu niên học chơi đàn piano.
+relative|người họ hàng|We invite a relative to dinner.|Chúng tôi mời một người họ hàng đến ăn tối.
+twin|người sinh đôi|Her twin has the same blue eyes.|Người chị em sinh đôi của cô ấy cũng có đôi mắt xanh như vậy.
+grandchild|cháu nội; cháu ngoại|She reads a story to her grandchild.|Bà ấy đọc truyện cho cháu nghe.
+partner|người đồng hành; bạn đời|My partner and I share the housework.|Tôi và bạn đời chia sẻ việc nhà.
+
+[body|Cơ thể|🖐️|BEGINNER|noun]
+head|đầu|Wear a helmet to protect your head.|Hãy đội mũ bảo hiểm để bảo vệ đầu.
+hair|tóc|She brushes her hair before school.|Cô ấy chải tóc trước khi đi học.
+face|khuôn mặt|He washes his face with water.|Anh ấy rửa mặt bằng nước.
+eye|mắt|Dust gets into my left eye.|Bụi bay vào mắt trái của tôi.
+ear|tai|She holds the phone to her ear.|Cô ấy áp điện thoại vào tai.
+nose|mũi|The dog has a wet nose.|Con chó có chiếc mũi ướt.
+mouth|miệng|Cover your mouth when you cough.|Hãy che miệng khi ho.
+tooth|răng|The dentist checks my tooth.|Nha sĩ kiểm tra chiếc răng của tôi.
+tongue|lưỡi|The soup burns my tongue.|Món súp làm bỏng lưỡi tôi.
+neck|cổ|He wears a scarf around his neck.|Anh ấy quàng khăn quanh cổ.
+shoulder|vai|She carries a bag on her shoulder.|Cô ấy đeo túi trên vai.
+arm|cánh tay|He raises his arm to ask a question.|Anh ấy giơ tay để hỏi.
+elbow|khuỷu tay|My elbow touches the edge of the desk.|Khuỷu tay tôi chạm vào mép bàn.
+hand|bàn tay|Please raise your hand to answer.|Hãy giơ tay để trả lời.
+finger|ngón tay|She points at the map with her finger.|Cô ấy dùng ngón tay chỉ vào bản đồ.
+thumb|ngón tay cái|He presses the button with his thumb.|Anh ấy dùng ngón tay cái nhấn nút.
+chest|ngực|The doctor listens to his chest.|Bác sĩ nghe lồng ngực của anh ấy.
+back|lưng|This chair supports my back.|Chiếc ghế này nâng đỡ lưng tôi.
+stomach|dạ dày; bụng|My stomach hurts after lunch.|Tôi đau bụng sau bữa trưa.
+leg|chân|He hurts his leg during the game.|Anh ấy bị đau chân trong trận đấu.
+knee|đầu gối|She bends her knee slowly.|Cô ấy từ từ gập đầu gối.
+foot|bàn chân|My left foot is wet.|Bàn chân trái của tôi bị ướt.
+toe|ngón chân|I hurt my toe on the chair.|Tôi va ngón chân vào ghế và bị đau.
+skin|da|This cream keeps my skin soft.|Loại kem này giúp da tôi mềm mại.
+heart|tim|My heart beats faster when I run.|Tim tôi đập nhanh hơn khi chạy.
+
+[clothes|Quần áo và phụ kiện|👕|BEGINNER|noun]
+coat|áo khoác|Take your coat because it is cold.|Hãy mang áo khoác vì trời lạnh.
+jacket|áo khoác ngắn|He hangs his jacket by the door.|Anh ấy treo áo khoác cạnh cửa.
+sweater|áo len|This sweater keeps me warm.|Chiếc áo len này giữ ấm cho tôi.
+dress|váy liền|She chooses a blue dress.|Cô ấy chọn một chiếc váy liền màu xanh.
+skirt|chân váy|Her skirt reaches her knees.|Chân váy của cô ấy dài đến đầu gối.
+trousers|quần dài|These trousers are too long.|Chiếc quần dài này quá dài.
+jeans|quần bò|I wear jeans at the weekend.|Tôi mặc quần bò vào cuối tuần.
+shorts|quần đùi|He wears shorts to play football.|Anh ấy mặc quần đùi để đá bóng.
+sock|chiếc tất|I find a sock under the bed.|Tôi tìm thấy một chiếc tất dưới giường.
+boot|chiếc ủng; bốt|This boot keeps my foot dry.|Chiếc ủng này giữ bàn chân tôi khô ráo.
+sandal|dép quai hậu; xăng đan|The strap on my sandal is loose.|Quai dép của tôi bị lỏng.
+sneaker|giày thể thao|One sneaker is missing from the shelf.|Trên kệ thiếu một chiếc giày thể thao.
+glove|găng tay|She puts a glove on her injured hand.|Cô ấy đeo găng vào bàn tay bị thương.
+scarf|khăn quàng|He buys a scarf for his mother.|Anh ấy mua khăn quàng cho mẹ.
+belt|thắt lưng|This belt is made of leather.|Chiếc thắt lưng này làm bằng da.
+tie|cà vạt|He wears a tie to the meeting.|Anh ấy đeo cà vạt đến cuộc họp.
+suit|bộ com lê|She wears a dark suit to work.|Cô ấy mặc bộ com lê tối màu đi làm.
+uniform|đồng phục|Our school uniform is blue and white.|Đồng phục trường chúng tôi có màu xanh và trắng.
+pocket|túi áo; túi quần|I keep my keys in this pocket.|Tôi để chìa khóa trong túi này.
+button|cúc áo; nút bấm|A button is missing from my shirt.|Áo sơ mi của tôi bị mất một chiếc cúc.
+zipper|khóa kéo|The zipper on my bag is broken.|Khóa kéo trên túi tôi bị hỏng.
+helmet|mũ bảo hiểm|Wear a helmet when riding a bike.|Hãy đội mũ bảo hiểm khi đạp xe.
+cap|mũ lưỡi trai|His cap protects his eyes from the sun.|Mũ lưỡi trai che nắng cho mắt anh ấy.
+pajamas|đồ ngủ|The child puts on pajamas before bed.|Đứa trẻ mặc đồ ngủ trước khi lên giường.
+underwear|đồ lót|Pack clean underwear for the trip.|Hãy xếp đồ lót sạch cho chuyến đi.
+
+[home|Nhà ở|🏠|BEGINNER|noun]
+house|ngôi nhà|Their house has a red roof.|Nhà của họ có mái đỏ.
+apartment|căn hộ|We rent an apartment near the station.|Chúng tôi thuê căn hộ gần nhà ga.
+room|căn phòng|This room gets plenty of sunlight.|Căn phòng này đón nhiều ánh nắng.
+bathroom|phòng tắm|The bathroom is next to my bedroom.|Phòng tắm nằm cạnh phòng ngủ của tôi.
+living room|phòng khách|We watch a film in the living room.|Chúng tôi xem phim trong phòng khách.
+ceiling|trần nhà|A lamp hangs from the ceiling.|Một chiếc đèn treo trên trần nhà.
+floor|sàn nhà|Please keep the floor dry.|Hãy giữ sàn nhà khô ráo.
+wall|bức tường|There is a picture on the wall.|Có một bức tranh trên tường.
+roof|mái nhà|The rain makes a sound on the roof.|Mưa tạo ra tiếng động trên mái nhà.
+stairs|cầu thang|Take the stairs to the second floor.|Hãy đi cầu thang lên tầng hai.
+balcony|ban công|She grows herbs on the balcony.|Cô ấy trồng rau thơm trên ban công.
+garage|nhà để xe|We park the car in the garage.|Chúng tôi đỗ ô tô trong nhà để xe.
+fence|hàng rào|A wooden fence surrounds the garden.|Một hàng rào gỗ bao quanh khu vườn.
+gate|cổng|Please lock the gate at night.|Hãy khóa cổng vào ban đêm.
+sofa|ghế sofa|The cat is asleep on the sofa.|Con mèo đang ngủ trên ghế sofa.
+shelf|kệ|Put the books on the top shelf.|Hãy đặt sách lên kệ trên cùng.
+mirror|gương|He looks in the mirror before leaving.|Anh ấy soi gương trước khi đi.
+carpet|thảm trải sàn|There is a soft carpet beside the bed.|Có một tấm thảm mềm cạnh giường.
+curtain|rèm cửa|She pulls the curtain across the window.|Cô ấy kéo rèm che cửa sổ.
+pillow|gối|I need a softer pillow.|Tôi cần một chiếc gối mềm hơn.
+blanket|chăn|The baby sleeps under a warm blanket.|Em bé ngủ dưới một chiếc chăn ấm.
+towel|khăn lau|Use this towel to dry your hands.|Hãy dùng khăn này lau khô tay.
+shower|vòi sen; việc tắm vòi sen|I take a shower after exercise.|Tôi tắm vòi sen sau khi tập thể dục.
+sink|bồn rửa|The dirty plates are in the sink.|Đĩa bẩn ở trong bồn rửa.
+toilet|bồn cầu; nhà vệ sinh|The toilet is at the end of the hall.|Nhà vệ sinh ở cuối hành lang.
+
+[school|Học tập|📚|BEGINNER|noun]
+student|học sinh; sinh viên|Each student brings a notebook.|Mỗi học sinh mang theo một quyển vở.
+teacher|giáo viên|The teacher explains the new words.|Giáo viên giải thích những từ mới.
+classroom|phòng học|Our classroom is on the first floor.|Phòng học của chúng tôi ở tầng một.
+lesson|bài học; tiết học|The lesson starts at eight.|Tiết học bắt đầu lúc tám giờ.
+homework|bài tập về nhà|I finish my homework before dinner.|Tôi làm xong bài tập về nhà trước bữa tối.
+notebook|quyển vở|Write the new word in your notebook.|Hãy viết từ mới vào vở.
+textbook|sách giáo khoa|Open your textbook to page ten.|Hãy mở sách giáo khoa đến trang mười.
+dictionary|từ điển|I check the meaning in a dictionary.|Tôi tra nghĩa trong từ điển.
+ruler|thước kẻ|Use a ruler to draw a straight line.|Hãy dùng thước kẻ để vẽ đường thẳng.
+eraser|cục tẩy|May I borrow your eraser?|Tôi mượn cục tẩy của bạn được không?
+board|bảng|The teacher writes an example on the board.|Giáo viên viết một ví dụ lên bảng.
+chalk|phấn|She draws a circle with chalk.|Cô ấy vẽ một hình tròn bằng phấn.
+desk|bàn học; bàn làm việc|My desk is beside the window.|Bàn học của tôi ở cạnh cửa sổ.
+paper|giấy|Write your answer on this paper.|Hãy viết câu trả lời lên tờ giấy này.
+exam|kỳ thi; bài thi|She prepares for an English exam.|Cô ấy chuẩn bị cho một kỳ thi tiếng Anh.
+test|bài kiểm tra|We have a spelling test today.|Hôm nay chúng tôi có bài kiểm tra chính tả.
+question|câu hỏi|Please read the question carefully.|Hãy đọc kỹ câu hỏi.
+answer|câu trả lời|His answer is correct.|Câu trả lời của anh ấy đúng.
+subject|môn học; chủ đề|English is my favorite subject.|Tiếng Anh là môn học yêu thích của tôi.
+science|khoa học|We learn about plants in science.|Chúng tôi học về thực vật trong môn khoa học.
+math|toán học|She practices math every evening.|Cô ấy luyện toán mỗi tối.
+history|lịch sử|I enjoy reading about local history.|Tôi thích đọc về lịch sử địa phương.
+geography|địa lý|We study rivers and mountains in geography.|Chúng tôi học về sông và núi trong môn địa lý.
+language|ngôn ngữ|Learning a language takes practice.|Học một ngôn ngữ cần sự luyện tập.
+education|giáo dục|Good education helps children grow.|Giáo dục tốt giúp trẻ phát triển.
+
+[actions|Hoạt động hằng ngày|🚶|BEGINNER|verb]
+eat|ăn|We eat breakfast at seven.|Chúng tôi ăn sáng lúc bảy giờ.
+drink|uống|I drink water after running.|Tôi uống nước sau khi chạy.
+sleep|ngủ|The children sleep for eight hours.|Bọn trẻ ngủ tám tiếng.
+wake|thức giấc; đánh thức|I wake up early on weekdays.|Tôi thức dậy sớm vào các ngày trong tuần.
+walk|đi bộ|We walk to school together.|Chúng tôi cùng đi bộ đến trường.
+run|chạy|They run around the park.|Họ chạy quanh công viên.
+jump|nhảy|The children jump over a small stream.|Bọn trẻ nhảy qua một con suối nhỏ.
+swim|bơi|We swim in the pool on Sundays.|Chúng tôi bơi ở hồ bơi vào Chủ nhật.
+read|đọc|I read a story before bed.|Tôi đọc truyện trước khi ngủ.
+write|viết|Please write your name here.|Hãy viết tên của bạn ở đây.
+speak|nói|Can you speak more slowly?|Bạn có thể nói chậm hơn không?
+listen|lắng nghe|Please listen to the instructions.|Hãy lắng nghe hướng dẫn.
+learn|học|We learn five new words each day.|Chúng tôi học năm từ mới mỗi ngày.
+teach|dạy|They teach English at this school.|Họ dạy tiếng Anh ở trường này.
+study|học; nghiên cứu|I study in the library after class.|Tôi học trong thư viện sau giờ học.
+work|làm việc|My parents work in the city.|Bố mẹ tôi làm việc ở thành phố.
+play|chơi|The children play in the garden.|Bọn trẻ chơi trong vườn.
+cook|nấu ăn|We cook dinner together.|Chúng tôi cùng nấu bữa tối.
+wash|rửa; giặt|Please wash your hands before lunch.|Hãy rửa tay trước bữa trưa.
+open|mở|Could you open the window?|Bạn có thể mở cửa sổ không?
+close|đóng|Please close your book now.|Bây giờ hãy đóng sách lại.
+sit|ngồi|You can sit beside me.|Bạn có thể ngồi cạnh tôi.
+stand|đứng|Please stand behind the line.|Hãy đứng sau vạch.
+buy|mua|We buy fruit at the market.|Chúng tôi mua trái cây ở chợ.
+sell|bán|They sell bread in this shop.|Họ bán bánh mì ở cửa hàng này.
+
+[daily-verbs|Động từ thông dụng|💬|BEGINNER|verb]
+give|cho; đưa|Please give me a glass of water.|Hãy cho tôi một cốc nước.
+take|lấy; mang theo|Take an umbrella with you.|Hãy mang theo ô.
+make|làm; tạo ra|We make a cake for her birthday.|Chúng tôi làm bánh cho sinh nhật cô ấy.
+do|làm|I do my homework after school.|Tôi làm bài tập về nhà sau giờ học.
+go|đi|We go to the beach in summer.|Chúng tôi đi biển vào mùa hè.
+come|đến|Please come to my house at six.|Hãy đến nhà tôi lúc sáu giờ.
+get|nhận; lấy|I get a message from my friend.|Tôi nhận được tin nhắn từ bạn.
+put|đặt; để|Put your bag under the chair.|Hãy đặt túi dưới ghế.
+bring|mang đến|Please bring your notebook tomorrow.|Ngày mai hãy mang theo vở.
+leave|rời đi; để lại|We leave home at seven.|Chúng tôi rời nhà lúc bảy giờ.
+find|tìm thấy|I cannot find my glasses.|Tôi không tìm thấy kính.
+lose|làm mất; thua|Be careful not to lose your ticket.|Hãy cẩn thận đừng làm mất vé.
+help|giúp đỡ|Can you help me carry this box?|Bạn có thể giúp tôi mang chiếc hộp này không?
+need|cần|I need more time to finish.|Tôi cần thêm thời gian để hoàn thành.
+want|muốn|They want to visit the museum.|Họ muốn đến thăm bảo tàng.
+like|thích|I like reading in the evening.|Tôi thích đọc sách vào buổi tối.
+love|yêu; rất thích|We love spending time with our family.|Chúng tôi rất thích dành thời gian cho gia đình.
+know|biết|Do you know the way to the station?|Bạn có biết đường đến nhà ga không?
+think|nghĩ|I think this answer is correct.|Tôi nghĩ câu trả lời này đúng.
+understand|hiểu|I understand the first question.|Tôi hiểu câu hỏi đầu tiên.
+remember|nhớ|Please remember to lock the door.|Hãy nhớ khóa cửa.
+forget|quên|Do not forget your lunch.|Đừng quên bữa trưa của bạn.
+ask|hỏi; yêu cầu|You can ask the teacher for help.|Bạn có thể nhờ giáo viên giúp đỡ.
+tell|kể; nói cho biết|Please tell me about your trip.|Hãy kể cho tôi nghe về chuyến đi của bạn.
+say|nói|What do you want to say?|Bạn muốn nói điều gì?
+
+[travel|Du lịch và giao thông|✈️|INTERMEDIATE|noun]
+travel|việc đi lại; du lịch|Air travel can save time.|Đi lại bằng đường hàng không có thể tiết kiệm thời gian.
+journey|hành trình|The journey takes three hours.|Hành trình mất ba giờ.
+trip|chuyến đi|We plan a short trip to the coast.|Chúng tôi lên kế hoạch cho chuyến đi ngắn đến bờ biển.
+ticket|vé|Keep your ticket until you arrive.|Hãy giữ vé cho đến khi đến nơi.
+passport|hộ chiếu|Check your passport before leaving home.|Hãy kiểm tra hộ chiếu trước khi rời nhà.
+luggage|hành lý|Our luggage is still at the airport.|Hành lý của chúng tôi vẫn ở sân bay.
+suitcase|va li|She packs a suitcase for the holiday.|Cô ấy xếp va li cho kỳ nghỉ.
+flight|chuyến bay|Our flight leaves at noon.|Chuyến bay của chúng tôi khởi hành vào buổi trưa.
+train|tàu hỏa|We take the train to the capital.|Chúng tôi đi tàu hỏa đến thủ đô.
+airplane|máy bay|The airplane flies above the clouds.|Máy bay bay phía trên những đám mây.
+boat|thuyền|They cross the river in a small boat.|Họ qua sông bằng một chiếc thuyền nhỏ.
+ship|tàu thủy|The ship carries goods across the ocean.|Con tàu chở hàng hóa qua đại dương.
+taxi|xe taxi|We take a taxi to the hotel.|Chúng tôi đi taxi đến khách sạn.
+truck|xe tải|The truck delivers food to the market.|Xe tải giao thực phẩm đến chợ.
+bicycle|xe đạp|He repairs his bicycle on Saturday.|Anh ấy sửa xe đạp vào thứ Bảy.
+motorcycle|xe máy; mô tô|She rides a motorcycle to work.|Cô ấy đi xe máy đến chỗ làm.
+subway|tàu điện ngầm|The subway is busy during rush hour.|Tàu điện ngầm đông đúc vào giờ cao điểm.
+traffic|giao thông; xe cộ|Heavy traffic makes us late.|Giao thông đông đúc khiến chúng tôi đến muộn.
+road|con đường|This road leads to the village.|Con đường này dẫn đến ngôi làng.
+map|bản đồ|Check the map before you turn.|Hãy xem bản đồ trước khi rẽ.
+tourist|khách du lịch|A tourist asks for directions.|Một khách du lịch hỏi đường.
+driver|người lái xe|The driver stops at a red light.|Người lái xe dừng ở đèn đỏ.
+passenger|hành khách|Each passenger needs a ticket.|Mỗi hành khách cần một chiếc vé.
+destination|điểm đến|Our final destination is a small island.|Điểm đến cuối cùng của chúng tôi là một hòn đảo nhỏ.
+reservation|việc đặt chỗ|I confirm my hotel reservation.|Tôi xác nhận việc đặt phòng khách sạn.
+
+[jobs|Nghề nghiệp|🧑‍💼|INTERMEDIATE|noun]
+doctor|bác sĩ|The doctor examines the patient.|Bác sĩ khám cho bệnh nhân.
+nurse|y tá; điều dưỡng|The nurse checks my temperature.|Điều dưỡng đo nhiệt độ cho tôi.
+dentist|nha sĩ|I visit the dentist twice a year.|Tôi đến nha sĩ hai lần một năm.
+farmer|nông dân|The farmer grows rice and vegetables.|Người nông dân trồng lúa và rau.
+worker|công nhân; người lao động|The worker wears a safety helmet.|Người công nhân đội mũ bảo hộ.
+engineer|kỹ sư|The engineer designs a new bridge.|Kỹ sư thiết kế một cây cầu mới.
+programmer|lập trình viên|The programmer fixes a software error.|Lập trình viên sửa lỗi phần mềm.
+artist|họa sĩ; nghệ sĩ|The artist paints a mountain scene.|Họa sĩ vẽ phong cảnh núi non.
+musician|nhạc sĩ; người chơi nhạc|The musician plays the violin.|Người nhạc công chơi đàn vi ô lông.
+singer|ca sĩ|The singer performs a new song.|Ca sĩ trình bày một bài hát mới.
+actor|diễn viên|The actor appears in a television series.|Diễn viên xuất hiện trong một bộ phim truyền hình.
+writer|nhà văn; người viết|The writer works on a new story.|Nhà văn đang viết một câu chuyện mới.
+chef|đầu bếp chuyên nghiệp|The chef prepares fresh soup.|Đầu bếp chuẩn bị món súp tươi ngon.
+waiter|nhân viên phục vụ bàn nam|The waiter brings us the menu.|Nam phục vụ mang thực đơn đến cho chúng tôi.
+firefighter|lính cứu hỏa|The firefighter rescues a cat.|Lính cứu hỏa cứu một con mèo.
+pilot|phi công|The pilot checks the weather before takeoff.|Phi công kiểm tra thời tiết trước khi cất cánh.
+scientist|nhà khoa học|The scientist studies ocean life.|Nhà khoa học nghiên cứu sự sống ở đại dương.
+lawyer|luật sư|The lawyer explains the agreement.|Luật sư giải thích thỏa thuận.
+manager|người quản lý|The manager organizes a team meeting.|Người quản lý tổ chức cuộc họp nhóm.
+accountant|kế toán viên|The accountant checks the company expenses.|Kế toán viên kiểm tra chi phí của công ty.
+mechanic|thợ máy|The mechanic repairs our car.|Thợ máy sửa ô tô của chúng tôi.
+cashier|thu ngân|The cashier gives me a receipt.|Thu ngân đưa hóa đơn cho tôi.
+builder|thợ xây; người xây dựng|The builder checks the wall carefully.|Thợ xây kiểm tra bức tường cẩn thận.
+soldier|người lính|The soldier helps people after the storm.|Người lính giúp người dân sau cơn bão.
+photographer|nhiếp ảnh gia|The photographer takes pictures of birds.|Nhiếp ảnh gia chụp ảnh các loài chim.
+
+[time|Thời gian|🕒|BEGINNER|noun]
+day|ngày|We spend a day at the beach.|Chúng tôi dành một ngày ở bãi biển.
+week|tuần|I visit my grandparents every week.|Tôi đến thăm ông bà mỗi tuần.
+month|tháng|The course lasts one month.|Khóa học kéo dài một tháng.
+year|năm|They move to a new house next year.|Họ sẽ chuyển đến nhà mới vào năm sau.
+morning|buổi sáng|I exercise in the morning.|Tôi tập thể dục vào buổi sáng.
+afternoon|buổi chiều|We have a meeting this afternoon.|Chiều nay chúng tôi có một cuộc họp.
+evening|buổi tối|She reads in the evening.|Cô ấy đọc sách vào buổi tối.
+night|ban đêm; đêm|The street is quiet at night.|Con phố yên tĩnh vào ban đêm.
+today|hôm nay|We are learning new words today.|Hôm nay chúng tôi đang học từ mới.
+yesterday|hôm qua|I finished the book yesterday.|Tôi đã đọc xong quyển sách hôm qua.
+tomorrow|ngày mai|We will visit the museum tomorrow.|Ngày mai chúng tôi sẽ đến thăm bảo tàng.
+hour|giờ; tiếng đồng hồ|The journey takes an hour.|Hành trình mất một giờ.
+minute|phút|Please wait here for a minute.|Hãy đợi ở đây một phút.
+second|giây|The light flashes once every second.|Đèn nháy mỗi giây một lần.
+monday|thứ Hai|Our English class is on Monday.|Lớp tiếng Anh của chúng tôi học vào thứ Hai.
+tuesday|thứ Ba|She visits the library on Tuesday.|Cô ấy đến thư viện vào thứ Ba.
+wednesday|thứ Tư|The shop closes early on Wednesday.|Cửa hàng đóng cửa sớm vào thứ Tư.
+thursday|thứ Năm|We have a test on Thursday.|Chúng tôi có bài kiểm tra vào thứ Năm.
+friday|thứ Sáu|I meet my friends on Friday.|Tôi gặp bạn bè vào thứ Sáu.
+saturday|thứ Bảy|We clean the house on Saturday.|Chúng tôi dọn nhà vào thứ Bảy.
+sunday|Chủ nhật|My family cooks together on Sunday.|Gia đình tôi cùng nấu ăn vào Chủ nhật.
+weekend|cuối tuần|We go hiking at the weekend.|Chúng tôi đi bộ đường dài vào cuối tuần.
+calendar|lịch|Mark the date on your calendar.|Hãy đánh dấu ngày đó trên lịch.
+birthday|sinh nhật|Her birthday is in June.|Sinh nhật cô ấy vào tháng Sáu.
+date|ngày tháng|Write the date at the top of the page.|Hãy viết ngày tháng ở đầu trang.
+
+[colors-numbers|Màu sắc và số đếm|🎨|BEGINNER|adjective]
+red|đỏ|She carries a red umbrella.|Cô ấy cầm một chiếc ô đỏ.
+blue|xanh dương|The blue bag belongs to my brother.|Chiếc túi xanh dương thuộc về anh trai tôi.
+green|xanh lá cây|He wears a green shirt.|Anh ấy mặc áo sơ mi xanh lá cây.
+yellow|vàng|There is a yellow flower by the gate.|Có một bông hoa vàng cạnh cổng.
+black|đen|The black cat sits on the wall.|Con mèo đen ngồi trên tường.
+white|trắng|We paint the bedroom white.|Chúng tôi sơn phòng ngủ màu trắng.
+pink|hồng|She chooses a pink notebook.|Cô ấy chọn một quyển vở màu hồng.
+purple|tím|The purple scarf is on the shelf.|Chiếc khăn tím ở trên kệ.
+brown|nâu|He has brown eyes.|Anh ấy có đôi mắt nâu.
+gray|xám|A gray cloud covers the sky.|Một đám mây xám che bầu trời.
+one|một|There is one book on the desk.|Có một quyển sách trên bàn.
+two|hai|I need two tickets, please.|Cho tôi hai vé.
+three|ba|She has three pencils.|Cô ấy có ba chiếc bút chì.
+four|bốn|We buy four apples.|Chúng tôi mua bốn quả táo.
+five|năm|The lesson starts in five minutes.|Tiết học bắt đầu sau năm phút nữa.
+six|sáu|There are six chairs in the room.|Có sáu chiếc ghế trong phòng.
+seven|bảy|He is seven years old.|Cậu bé bảy tuổi.
+eight|tám|The bus arrives at eight.|Xe buýt đến lúc tám giờ.
+nine|chín|There are nine students in our group.|Nhóm chúng tôi có chín học sinh.
+ten|mười|Count from one to ten.|Hãy đếm từ một đến mười.
+eleven|mười một|The shop closes at eleven.|Cửa hàng đóng cửa lúc mười một giờ.
+twelve|mười hai|A year has twelve months.|Một năm có mười hai tháng.
+twenty|hai mươi|We learn twenty words this week.|Tuần này chúng tôi học hai mươi từ.
+hundred|trăm|The book has a hundred pages.|Quyển sách có một trăm trang.
+thousand|nghìn|A thousand people visit the museum.|Một nghìn người đến thăm bảo tàng.
+
+[feelings|Cảm xúc và tính cách|🙂|INTERMEDIATE|adjective]
+angry|tức giận|He feels angry about the broken window.|Anh ấy tức giận vì cửa sổ bị vỡ.
+afraid|sợ hãi|The child is afraid of the dark.|Đứa trẻ sợ bóng tối.
+nervous|lo lắng; hồi hộp|I feel nervous before the exam.|Tôi thấy hồi hộp trước kỳ thi.
+excited|hào hứng|We are excited about the trip.|Chúng tôi hào hứng về chuyến đi.
+tired|mệt mỏi|She feels tired after work.|Cô ấy thấy mệt sau giờ làm.
+bored|chán|He gets bored on long journeys.|Anh ấy thấy chán trong những hành trình dài.
+worried|lo lắng|I am worried about my missing bag.|Tôi lo lắng về chiếc túi bị mất.
+lonely|cô đơn|She feels lonely in the new city.|Cô ấy thấy cô đơn ở thành phố mới.
+proud|tự hào|His parents are proud of his progress.|Bố mẹ tự hào về sự tiến bộ của anh ấy.
+surprised|ngạc nhiên|We are surprised by the good news.|Chúng tôi ngạc nhiên trước tin tốt.
+calm|bình tĩnh|Try to stay calm during the interview.|Hãy cố giữ bình tĩnh trong buổi phỏng vấn.
+kind|tử tế|Our kind neighbor helps us move.|Người hàng xóm tử tế giúp chúng tôi chuyển nhà.
+friendly|thân thiện|The staff are friendly and helpful.|Nhân viên thân thiện và nhiệt tình.
+polite|lịch sự|It is polite to say thank you.|Nói lời cảm ơn là lịch sự.
+rude|thô lỗ|It is rude to interrupt someone.|Ngắt lời người khác là thô lỗ.
+brave|dũng cảm|The brave firefighter enters the building.|Người lính cứu hỏa dũng cảm bước vào tòa nhà.
+shy|nhút nhát|The shy child speaks very softly.|Đứa trẻ nhút nhát nói rất nhỏ.
+honest|trung thực|Please give me an honest answer.|Hãy cho tôi một câu trả lời trung thực.
+patient|kiên nhẫn|Our teacher is patient with beginners.|Giáo viên của chúng tôi kiên nhẫn với người mới học.
+generous|hào phóng|My generous uncle shares his books.|Người chú hào phóng chia sẻ sách của mình.
+curious|tò mò; ham tìm hiểu|The curious student asks many questions.|Học sinh ham tìm hiểu đặt nhiều câu hỏi.
+confident|tự tin|She feels confident when speaking English.|Cô ấy thấy tự tin khi nói tiếng Anh.
+careful|cẩn thận|Be careful when crossing the road.|Hãy cẩn thận khi qua đường.
+careless|bất cẩn|A careless mistake changes the result.|Một lỗi bất cẩn làm thay đổi kết quả.
+relaxed|thư thái|I feel relaxed after a walk.|Tôi thấy thư thái sau khi đi bộ.
+
+[health|Sức khỏe|🩺|INTERMEDIATE|noun]
+health|sức khỏe|Good sleep supports your health.|Giấc ngủ tốt hỗ trợ sức khỏe.
+medicine|thuốc; y học|The pharmacist explains the medicine label.|Dược sĩ giải thích nhãn thuốc.
+fever|cơn sốt; tình trạng sốt|The nurse checks whether he has a fever.|Điều dưỡng kiểm tra xem anh ấy có sốt không.
+cough|cơn ho; chứng ho|Her cough keeps her awake.|Cơn ho khiến cô ấy không ngủ được.
+pain|cơn đau; sự đau đớn|He describes the pain to the doctor.|Anh ấy mô tả cơn đau với bác sĩ.
+headache|cơn đau đầu|She has a headache this morning.|Sáng nay cô ấy bị đau đầu.
+stomachache|cơn đau bụng|The child tells his mother about a stomachache.|Đứa trẻ nói với mẹ về cơn đau bụng.
+flu|bệnh cúm|He stays home because he has the flu.|Anh ấy ở nhà vì bị cúm.
+allergy|dị ứng|She tells the doctor about her food allergy.|Cô ấy nói với bác sĩ về chứng dị ứng thức ăn.
+injury|chấn thương|The player recovers from a leg injury.|Cầu thủ hồi phục sau chấn thương chân.
+wound|vết thương|The nurse examines the wound.|Điều dưỡng kiểm tra vết thương.
+bandage|băng y tế|The nurse puts a bandage on his hand.|Điều dưỡng băng bàn tay cho anh ấy.
+treatment|sự điều trị; phương pháp điều trị|The doctor explains the treatment.|Bác sĩ giải thích phương pháp điều trị.
+exercise|việc tập thể dục; bài tập|Walking is my favorite exercise.|Đi bộ là hình thức tập thể dục yêu thích của tôi.
+diet|chế độ ăn|The doctor asks about her diet.|Bác sĩ hỏi về chế độ ăn của cô ấy.
+rest|sự nghỉ ngơi|After the journey, we need some rest.|Sau hành trình, chúng tôi cần nghỉ ngơi.
+appointment|cuộc hẹn|I have an appointment with the dentist.|Tôi có lịch hẹn với nha sĩ.
+symptom|triệu chứng|He describes each symptom clearly.|Anh ấy mô tả rõ từng triệu chứng.
+infection|sự nhiễm trùng|The doctor checks for an infection.|Bác sĩ kiểm tra tình trạng nhiễm trùng.
+recovery|sự hồi phục|Her recovery takes several weeks.|Quá trình hồi phục của cô ấy kéo dài vài tuần.
+vitamin|vitamin|The lesson explains the role of each vitamin.|Bài học giải thích vai trò của từng loại vitamin.
+pharmacy|nhà thuốc|There is a pharmacy near the hospital.|Có một nhà thuốc gần bệnh viện.
+ambulance|xe cứu thương|An ambulance arrives at the scene.|Một xe cứu thương đến hiện trường.
+emergency|tình huống khẩn cấp|Keep this number for an emergency.|Hãy giữ số này để dùng trong tình huống khẩn cấp.
+vaccine|vắc xin|The nurse records the vaccine name.|Điều dưỡng ghi lại tên vắc xin.
+
+[technology|Công nghệ|💻|INTERMEDIATE|noun]
+technology|công nghệ|Technology changes the way we learn.|Công nghệ thay đổi cách chúng ta học.
+internet|mạng Internet|The internet connection is slow today.|Hôm nay kết nối Internet chậm.
+website|trang web|This website offers language lessons.|Trang web này cung cấp các bài học ngôn ngữ.
+browser|trình duyệt|Open the link in your browser.|Hãy mở liên kết trong trình duyệt.
+email|thư điện tử|I send an email to my teacher.|Tôi gửi thư điện tử cho giáo viên.
+message|tin nhắn|She leaves a message for her friend.|Cô ấy để lại tin nhắn cho bạn.
+password|mật khẩu|Do not share your password.|Đừng chia sẻ mật khẩu của bạn.
+account|tài khoản|I create an account to save my progress.|Tôi tạo tài khoản để lưu tiến độ.
+screen|màn hình|The words appear on the screen.|Các từ xuất hiện trên màn hình.
+keyboard|bàn phím|My keyboard has a broken key.|Bàn phím của tôi có một phím bị hỏng.
+laptop|máy tính xách tay|She brings her laptop to class.|Cô ấy mang máy tính xách tay đến lớp.
+tablet|máy tính bảng|He reads a book on his tablet.|Anh ấy đọc sách trên máy tính bảng.
+camera|máy ảnh; camera|The camera captures a clear picture.|Máy ảnh chụp được một bức ảnh rõ nét.
+photo|bức ảnh|This photo shows our old school.|Bức ảnh này cho thấy ngôi trường cũ của chúng tôi.
+video|đoạn phim; video|We watch a short video about animals.|Chúng tôi xem một video ngắn về động vật.
+file|tệp tin|Save the file before closing the program.|Hãy lưu tệp trước khi đóng chương trình.
+folder|thư mục|Put the photos in a new folder.|Hãy đặt ảnh vào một thư mục mới.
+software|phần mềm|The software helps us learn vocabulary.|Phần mềm giúp chúng tôi học từ vựng.
+hardware|phần cứng|The technician checks the computer hardware.|Kỹ thuật viên kiểm tra phần cứng máy tính.
+application|ứng dụng|This application works without the internet.|Ứng dụng này hoạt động khi không có Internet.
+download|việc tải xuống; bản tải xuống|The download takes two minutes.|Việc tải xuống mất hai phút.
+upload|việc tải lên|The upload stops when the connection fails.|Việc tải lên dừng khi kết nối bị lỗi.
+network|mạng lưới; mạng máy tính|Our school has a wireless network.|Trường chúng tôi có mạng không dây.
+robot|rô bốt|The robot moves a box across the room.|Rô bốt di chuyển chiếc hộp qua căn phòng.
+battery|pin; ắc quy|My phone battery is almost empty.|Pin điện thoại của tôi gần hết.
+
+[academic|Học thuật và công việc nâng cao|🎓|ADVANCED|noun]
+analysis|sự phân tích|The report includes an analysis of the results.|Báo cáo bao gồm phần phân tích kết quả.
+evidence|bằng chứng|We need evidence to support this claim.|Chúng ta cần bằng chứng để hỗ trợ nhận định này.
+hypothesis|giả thuyết|The team tests a new hypothesis.|Nhóm kiểm tra một giả thuyết mới.
+methodology|phương pháp nghiên cứu|The paper explains its methodology clearly.|Bài báo giải thích rõ phương pháp nghiên cứu.
+assessment|sự đánh giá|The assessment measures reading skills.|Bài đánh giá đo lường kỹ năng đọc.
+evaluation|sự đánh giá; quá trình đánh giá|The evaluation compares three learning methods.|Quá trình đánh giá so sánh ba phương pháp học.
+implementation|sự triển khai|The implementation requires careful planning.|Việc triển khai đòi hỏi lập kế hoạch cẩn thận.
+innovation|sự đổi mới|Innovation can improve public services.|Sự đổi mới có thể cải thiện dịch vụ công.
+sustainability|tính bền vững|The project focuses on environmental sustainability.|Dự án tập trung vào tính bền vững về môi trường.
+biodiversity|đa dạng sinh học|The forest is important for biodiversity.|Khu rừng có vai trò quan trọng đối với đa dạng sinh học.
+conservation|sự bảo tồn|The group supports wildlife conservation.|Nhóm ủng hộ việc bảo tồn động vật hoang dã.
+infrastructure|cơ sở hạ tầng|The city invests in transport infrastructure.|Thành phố đầu tư vào cơ sở hạ tầng giao thông.
+entrepreneurship|hoạt động khởi nghiệp|The course introduces students to entrepreneurship.|Khóa học giới thiệu hoạt động khởi nghiệp cho sinh viên.
+productivity|năng suất|Better tools can increase productivity.|Công cụ tốt hơn có thể nâng cao năng suất.
+collaboration|sự hợp tác|Collaboration helps the team solve problems.|Sự hợp tác giúp nhóm giải quyết vấn đề.
+negotiation|sự đàm phán|The negotiation continues into the afternoon.|Cuộc đàm phán tiếp tục đến buổi chiều.
+accountability|trách nhiệm giải trình|Clear records improve accountability.|Hồ sơ rõ ràng nâng cao trách nhiệm giải trình.
+transparency|tính minh bạch|The organization values financial transparency.|Tổ chức coi trọng tính minh bạch tài chính.
+efficiency|hiệu suất; tính hiệu quả|The new system improves energy efficiency.|Hệ thống mới cải thiện hiệu quả sử dụng năng lượng.
+reliability|độ tin cậy|We test the reliability of the service.|Chúng tôi kiểm tra độ tin cậy của dịch vụ.
+accessibility|khả năng tiếp cận|The design improves accessibility for all users.|Thiết kế cải thiện khả năng tiếp cận cho mọi người dùng.
+confidentiality|tính bảo mật|The policy protects the confidentiality of records.|Chính sách bảo vệ tính bảo mật của hồ sơ.
+algorithm|thuật toán|The algorithm sorts words by difficulty.|Thuật toán sắp xếp từ theo độ khó.
+encryption|sự mã hóa|Encryption protects data during transmission.|Mã hóa bảo vệ dữ liệu trong quá trình truyền.
+optimization|sự tối ưu hóa|The optimization reduces the time needed.|Việc tối ưu hóa giảm thời gian cần thiết.

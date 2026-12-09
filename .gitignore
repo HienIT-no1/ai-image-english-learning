@@ -29,3 +29,6 @@ Thumbs.db
 # Private keys and certificates
 *.pem
 *.key
+.verification/
+
+.pytest_cache/

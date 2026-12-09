@@ -1,0 +1,74 @@
+{
+  "mode": "disposable_schema_validation",
+  "sql_sha256": "463ab6ede112c5ad4f4bdd3a13f6a0d742341dd2c887dbb12d49c7c8c13e9dc7",
+  "database": "english_learning",
+  "checked_at": "2026-12-08 15:59:32.420951+07:00",
+  "before": {
+    "topics": 6,
+    "vocabularies": 105,
+    "vocabulary_meanings": 102,
+    "vocabulary_examples": 6,
+    "vocabulary_topics": 105
+  },
+  "cases": {
+    "existing_copy": {
+      "after": {
+        "topics": 17,
+        "vocabularies": 903,
+        "vocabulary_meanings": 902,
+        "vocabulary_examples": 6,
+        "vocabulary_topics": 1704
+      },
+      "coverage": {
+        "source_rows_verified": 800,
+        "unique_source_words_verified": 799,
+        "test_word_counts": {
+          "01": 80,
+          "02": 80,
+          "03": 80,
+          "04": 80,
+          "05": 80,
+          "06": 80,
+          "07": 80,
+          "08": 80,
+          "09": 80,
+          "10": 80
+        },
+        "umbrella_word_count": 799
+      },
+      "repeated_import_identical": true,
+      "old_rows_preserved": true
+    },
+    "empty": {
+      "after": {
+        "topics": 11,
+        "vocabularies": 799,
+        "vocabulary_meanings": 800,
+        "vocabulary_examples": 0,
+        "vocabulary_topics": 1599
+      },
+      "coverage": {
+        "source_rows_verified": 800,
+        "unique_source_words_verified": 799,
+        "test_word_counts": {
+          "01": 80,
+          "02": 80,
+          "03": 80,
+          "04": 80,
+          "05": 80,
+          "06": 80,
+          "07": 80,
+          "08": 80,
+          "09": 80,
+          "10": 80
+        },
+        "umbrella_word_count": 799
+      },
+      "repeated_import_identical": true,
+      "old_rows_preserved": true
+    }
+  },
+  "status": "passed",
+  "production_tables_unchanged": true,
+  "temporary_schemas_removed": true
+}

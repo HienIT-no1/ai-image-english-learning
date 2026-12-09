@@ -1,0 +1,36 @@
+KẾT QUẢ NHẬP TỪ VỰNG TOEIC LISTENING
+Thời điểm: 2026-12-08 15:59:52.048701+07:00
+Database: english_learning
+Nguồn: D:\Data\Tu_vung_TOEIC_Listening_Tieng_Viet_va_Loai_Tu.pdf
+SHA-256 PDF: aaf7d28928788c0614da1a5daf110e962b97f83fea4cdb78ed1cf2f288c260ca
+
+Đã đọc 20 trang. Mỗi Test có hai trang lặp cùng nội dung.
+10 Test x 80 mục = 800 lượt từ; 799 từ/cụm từ duy nhất.
+organization xuất hiện ở Test 05 và Test 07, giữ cả hai cách diễn đạt nghĩa.
+Có 38 cụm từ chứa dấu cách; tất cả đều được nhập đầy đủ.
+
+Trước nhập: 105 từ, 6 chủ đề.
+Thêm mới: 798 từ, 800 nghĩa có nhãn từ loại, 11 chủ đề.
+Sau nhập: 903 từ, 17 chủ đề.
+Nhóm TOEIC Listening: 799 từ. Test 01–10: mỗi nhóm đúng 80 từ.
+book đã có trong kho nên không tạo từ trùng; thêm nghĩa (v.) đặt chỗ, đặt trước.
+
+Giữ nguyên các dòng dữ liệu cũ, ID, nghĩa, ví dụ và dữ liệu người học.
+Nhãn từ loại gốc của PDF được giữ cùng từng nghĩa để tránh nhầm các từ đa nghĩa.
+Với từ mới, cột part_of_speech cũng được điền tương ứng.
+PDF không có IPA, câu ví dụ, audio hay phân loại trình độ; không tự tạo các nội dung này.
+résumé được giữ nguyên dấu; bộ lọc ASCII hiện tại của trò Bắn chữ có thể bỏ qua mục này.
+
+Đã kiểm thử trên schema tạm có bản sao kho cũ và schema trống.
+Đã kiểm tra nhập lặp: không thêm trùng hay đổi nội dung ở lần hai.
+Đã xác nhận sau commit bằng kết nối đọc mới: đủ toàn bộ 800 mục nguồn.
+Các bảng tài khoản, bộ sưu tập, tiến độ, bài luyện và dữ liệu khác không thay đổi.
+
+Bản sao kho trước nhập: catalog_backup_20261208_155951.json
+Dữ liệu nguồn đã trích: extracted_vocabulary.json
+Dữ liệu nhập có từ loại: import_data.json
+SQL chạy lại: import_toeic.sql
+Kết quả có cấu trúc: latest_import_result.json
+
+Để xem trong app: vào Từ vựng, chọn Tất cả hoặc chủ đề TOEIC Listening / từng Test.
+Tải lại màn hình hoặc mở lại app để cập nhật danh sách chủ đề từ server.

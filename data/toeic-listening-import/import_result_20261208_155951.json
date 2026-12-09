@@ -1,0 +1,71 @@
+{
+  "database": "english_learning",
+  "imported_at": "2026-12-08 15:59:52.048701+07:00",
+  "source_pdf": "D:\\Data\\Tu_vung_TOEIC_Listening_Tieng_Viet_va_Loai_Tu.pdf",
+  "source_sha256": "aaf7d28928788c0614da1a5daf110e962b97f83fea4cdb78ed1cf2f288c260ca",
+  "sql_sha256": "463ab6ede112c5ad4f4bdd3a13f6a0d742341dd2c887dbb12d49c7c8c13e9dc7",
+  "before": {
+    "topics": 6,
+    "vocabularies": 105,
+    "vocabulary_meanings": 102,
+    "vocabulary_examples": 6,
+    "vocabulary_topics": 105
+  },
+  "after": {
+    "topics": 17,
+    "vocabularies": 903,
+    "vocabulary_meanings": 902,
+    "vocabulary_examples": 6,
+    "vocabulary_topics": 1704
+  },
+  "added": {
+    "topics": 11,
+    "vocabularies": 798,
+    "vocabulary_meanings": 800,
+    "vocabulary_examples": 0,
+    "vocabulary_topics": 1599
+  },
+  "coverage": {
+    "source_rows_verified": 800,
+    "unique_source_words_verified": 799,
+    "test_word_counts": {
+      "01": 80,
+      "02": 80,
+      "03": 80,
+      "04": 80,
+      "05": 80,
+      "06": 80,
+      "07": 80,
+      "08": 80,
+      "09": 80,
+      "10": 80
+    },
+    "umbrella_word_count": 799
+  },
+  "old_rows_preserved": true,
+  "repeated_import_identical": true,
+  "protected_tables_unchanged": true,
+  "backup_file": "catalog_backup_20261208_155951.json",
+  "new_words_without_invented_metadata": true,
+  "retained_accented_headwords": [
+    "résumé"
+  ],
+  "committed_coverage": {
+    "source_rows_verified": 800,
+    "unique_source_words_verified": 799,
+    "test_word_counts": {
+      "01": 80,
+      "02": 80,
+      "03": 80,
+      "04": 80,
+      "05": 80,
+      "06": 80,
+      "07": 80,
+      "08": 80,
+      "09": 80,
+      "10": 80
+    },
+    "umbrella_word_count": 799
+  },
+  "status": "committed_and_verified"
+}

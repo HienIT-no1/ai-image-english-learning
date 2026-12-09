@@ -1,0 +1,526 @@
+﻿word,meaning_vi,sentence_en,sentence_vi,topic_slug,level,part_of_speech,ipa
+cat,con mèo,The cat sleeps on the sofa.,Con mèo ngủ trên ghế sofa.,animals,BEGINNER,noun,/kæt/
+dog,con chó,Our dog likes playing outside.,Chó của chúng tôi thích chơi bên ngoài.,animals,BEGINNER,noun,/dɔɡ/
+bird,con chim,A bird is singing in the tree.,Một con chim đang hót trên cây.,animals,BEGINNER,noun,/bɝd/
+fish,con cá,A small fish swims in the pond.,Một con cá nhỏ bơi trong ao.,animals,BEGINNER,noun,/fɪʃ/
+horse,con ngựa,The horse runs across the field.,Con ngựa chạy qua cánh đồng.,animals,BEGINNER,noun,/hɔɹs/
+cow,con bò,The cow eats grass near the fence.,Con bò ăn cỏ gần hàng rào.,animals,BEGINNER,noun,/kaʊ/
+pig,con lợn,The farmer feeds the pig.,Người nông dân cho con lợn ăn.,animals,BEGINNER,noun,/pɪɡ/
+duck,con vịt,The duck swims on the lake.,Con vịt bơi trên hồ.,animals,BEGINNER,noun,/dʌk/
+chicken,con gà,The chicken lays an egg.,Con gà đẻ một quả trứng.,animals,BEGINNER,noun,/ˈtʃɪkən/
+sheep,con cừu,A sheep is standing by the gate.,Một con cừu đang đứng cạnh cổng.,animals,BEGINNER,noun,/ʃip/
+goat,con dê,The goat climbs onto a rock.,Con dê leo lên một tảng đá.,animals,BEGINNER,noun,/ɡoʊt/
+rabbit,con thỏ,The rabbit has long ears.,Con thỏ có đôi tai dài.,animals,BEGINNER,noun,/ˈɹæbət/
+mouse,con chuột,A mouse hides behind the box.,Một con chuột trốn sau chiếc hộp.,animals,BEGINNER,noun,/maʊs/
+elephant,con voi,The elephant has a long trunk.,Con voi có chiếc vòi dài.,animals,BEGINNER,noun,/ˈɛləfənt/
+tiger,con hổ,The tiger walks through the forest.,Con hổ đi qua khu rừng.,animals,BEGINNER,noun,/ˈtaɪɡɚ/
+lion,con sư tử,The lion rests under a tree.,Con sư tử nghỉ dưới gốc cây.,animals,BEGINNER,noun,/ˈlaɪən/
+monkey,con khỉ,The monkey climbs a tall tree.,Con khỉ leo lên một cây cao.,animals,BEGINNER,noun,/ˈmʌŋki/
+bear,con gấu,The bear catches a fish.,Con gấu bắt một con cá.,animals,BEGINNER,noun,/bɛɹ/
+snake,con rắn,A snake moves through the grass.,Một con rắn di chuyển qua đám cỏ.,animals,BEGINNER,noun,/sneɪk/
+frog,con ếch,The frog jumps into the pond.,Con ếch nhảy xuống ao.,animals,BEGINNER,noun,/fɹɑɡ/
+ant,con kiến,An ant carries a piece of food.,Một con kiến mang một mẩu thức ăn.,animals,BEGINNER,noun,/ænt/
+bee,con ong,A bee lands on the flower.,Một con ong đậu lên bông hoa.,animals,BEGINNER,noun,/bi/
+butterfly,con bướm,A butterfly flies over the garden.,Một con bướm bay qua khu vườn.,animals,BEGINNER,noun,/ˈbʌtɚˌflaɪ/
+spider,con nhện,The spider makes a web.,Con nhện giăng một tấm mạng.,animals,BEGINNER,noun,/ˈspaɪdɚ/
+turtle,con rùa,The turtle moves slowly on the sand.,Con rùa di chuyển chậm trên cát.,animals,BEGINNER,noun,/ˈtɝtəl/
+apple,quả táo,She puts an apple in her bag.,Cô ấy bỏ một quả táo vào túi.,food,BEGINNER,noun,/ˈæpəl/
+banana,quả chuối,I eat a banana after my run.,Tôi ăn một quả chuối sau khi chạy.,food,BEGINNER,noun,/bəˈnænə/
+orange,quả cam,He peels an orange for his sister.,Anh ấy bóc một quả cam cho em gái.,food,BEGINNER,noun,/ˈɔɹəndʒ/
+grape,quả nho,There is one grape left in the bowl.,Trong bát còn lại một quả nho.,food,BEGINNER,noun,/ɡɹeɪp/
+lemon,quả chanh vàng,Add a slice of lemon to the tea.,Hãy thêm một lát chanh vàng vào trà.,food,BEGINNER,noun,/ˈlɛmən/
+mango,quả xoài,This mango is sweet and juicy.,Quả xoài này ngọt và mọng nước.,food,BEGINNER,noun,/ˈmæŋɡoʊ/
+bread,bánh mì,We buy fresh bread every morning.,Chúng tôi mua bánh mì mới mỗi sáng.,food,BEGINNER,noun,/bɹɛd/
+rice,cơm; gạo,We eat rice with vegetables.,Chúng tôi ăn cơm với rau.,food,BEGINNER,noun,/ɹaɪs/
+noodle,sợi mì,A noodle fell onto the table.,Một sợi mì rơi xuống bàn.,food,BEGINNER,noun,/ˈnudəl/
+egg,quả trứng,I boil an egg for breakfast.,Tôi luộc một quả trứng cho bữa sáng.,food,BEGINNER,noun,/ɛɡ/
+milk,sữa,The child drinks a glass of milk.,Đứa trẻ uống một cốc sữa.,food,BEGINNER,noun,/mɪlk/
+water,nước,Please drink some water after exercise.,Hãy uống chút nước sau khi tập thể dục.,food,BEGINNER,noun,/ˈwɔtɚ/
+juice,nước ép,She makes juice from fresh oranges.,Cô ấy làm nước ép từ cam tươi.,food,BEGINNER,noun,/dʒus/
+tea,trà,My father drinks tea after lunch.,Bố tôi uống trà sau bữa trưa.,food,BEGINNER,noun,/ti/
+coffee,cà phê,I like coffee without sugar.,Tôi thích cà phê không đường.,food,BEGINNER,noun,/ˈkɑfi/
+cake,bánh ngọt,We share a cake at the party.,Chúng tôi chia nhau một chiếc bánh ngọt ở bữa tiệc.,food,BEGINNER,noun,/keɪk/
+cheese,phô mai,Put some cheese on the bread.,Hãy đặt chút phô mai lên bánh mì.,food,BEGINNER,noun,/tʃiz/
+potato,củ khoai tây,She cuts a potato into small pieces.,Cô ấy cắt một củ khoai tây thành những miếng nhỏ.,food,BEGINNER,noun,/pəˈteɪˌtoʊ/
+tomato,quả cà chua,This tomato is ripe and red.,Quả cà chua này chín và đỏ.,food,BEGINNER,noun,/təˈmeɪˌtoʊ/
+carrot,củ cà rốt,He adds a carrot to the soup.,Anh ấy thêm một củ cà rốt vào súp.,food,BEGINNER,noun,/ˈkæɹət/
+butter,bơ làm từ sữa,Spread some butter on the toast.,Hãy phết chút bơ lên bánh mì nướng.,food,BEGINNER,noun,/ˈbʌtɚ/
+meat,thịt,Keep the meat in the fridge.,Hãy để thịt trong tủ lạnh.,food,BEGINNER,noun,/mit/
+soup,súp; canh,The soup is too hot to eat.,Món súp quá nóng để ăn.,food,BEGINNER,noun,/sup/
+salt,muối,This dish needs a little salt.,Món này cần thêm chút muối.,food,BEGINNER,noun,/sɔlt/
+sugar,đường,Do you take sugar in your tea?,Bạn có cho đường vào trà không?,food,BEGINNER,noun,/ˈʃʊɡɚ/
+book,quyển sách,I borrow a book from the library.,Tôi mượn một quyển sách ở thư viện.,objects,BEGINNER,noun,/bʊk/
+pen,bút mực,Please sign your name with this pen.,Hãy ký tên bằng chiếc bút này.,objects,BEGINNER,noun,/pɛn/
+pencil,bút chì,She draws a flower with a pencil.,Cô ấy vẽ một bông hoa bằng bút chì.,objects,BEGINNER,noun,/ˈpɛnsəl/
+bag,cái túi,My bag is under the desk.,Túi của tôi ở dưới bàn học.,objects,BEGINNER,noun,/bæɡ/
+table,cái bàn,We have dinner at this table.,Chúng tôi ăn tối tại chiếc bàn này.,objects,BEGINNER,noun,/ˈteɪbəl/
+chair,cái ghế,There is an empty chair beside me.,Có một chiếc ghế trống cạnh tôi.,objects,BEGINNER,noun,/tʃɛɹ/
+door,cánh cửa,Please close the door quietly.,Hãy đóng cửa nhẹ nhàng.,objects,BEGINNER,noun,/dɔɹ/
+window,cửa sổ,Open the window for some fresh air.,Hãy mở cửa sổ để đón chút không khí trong lành.,objects,BEGINNER,noun,/ˈwɪndoʊ/
+bed,cái giường,The child is asleep in bed.,Đứa trẻ đang ngủ trên giường.,objects,BEGINNER,noun,/bɛd/
+clock,đồng hồ,The clock on the wall is slow.,Chiếc đồng hồ trên tường chạy chậm.,objects,BEGINNER,noun,/klɑk/
+phone,điện thoại,My phone is charging on the shelf.,Điện thoại của tôi đang sạc trên kệ.,objects,BEGINNER,noun,/foʊn/
+computer,máy tính,I use a computer to write reports.,Tôi dùng máy tính để viết báo cáo.,objects,BEGINNER,noun,/kəmˈpjutɚ/
+car,ô tô,We wash the car on Sunday.,Chúng tôi rửa ô tô vào Chủ nhật.,objects,BEGINNER,noun,/kɑɹ/
+bus,xe buýt,The bus stops outside our school.,Xe buýt dừng bên ngoài trường chúng tôi.,objects,BEGINNER,noun,/bʌs/
+bike,xe đạp,I ride my bike to the park.,Tôi đạp xe đến công viên.,objects,BEGINNER,noun,/baɪk/
+hat,mũ,Wear a hat in the sun.,Hãy đội mũ khi ra nắng.,objects,BEGINNER,noun,/hæt/
+shirt,áo sơ mi,He wears a white shirt to work.,Anh ấy mặc áo sơ mi trắng đi làm.,objects,BEGINNER,noun,/ʃɝt/
+shoe,chiếc giày,There is a stone in my shoe.,Có một viên đá trong giày tôi.,objects,BEGINNER,noun,/ʃu/
+key,chìa khóa,I cannot find the key to my room.,Tôi không tìm thấy chìa khóa phòng.,objects,BEGINNER,noun,/ki/
+bottle,cái chai,Fill the bottle with clean water.,Hãy đổ đầy nước sạch vào chai.,objects,BEGINNER,noun,/ˈbɑtəl/
+cup,cái cốc; tách,She holds a cup of hot tea.,Cô ấy cầm một tách trà nóng.,objects,BEGINNER,noun,/kʌp/
+plate,cái đĩa,Put the sandwich on a plate.,Hãy đặt bánh mì kẹp lên đĩa.,objects,BEGINNER,noun,/pleɪt/
+spoon,cái thìa,Use a spoon to stir the soup.,Hãy dùng thìa khuấy súp.,objects,BEGINNER,noun,/spun/
+fork,cái nĩa,He eats pasta with a fork.,Anh ấy ăn mì Ý bằng nĩa.,objects,BEGINNER,noun,/fɔɹk/
+knife,con dao,This knife cuts bread easily.,Con dao này cắt bánh mì dễ dàng.,objects,BEGINNER,noun,/naɪf/
+school,trường học,Our school has a large library.,Trường chúng tôi có thư viện lớn.,places,BEGINNER,noun,/skul/
+hospital,bệnh viện,She works at the city hospital.,Cô ấy làm việc tại bệnh viện thành phố.,places,BEGINNER,noun,/ˈhɑˌspɪtəl/
+market,chợ,We buy vegetables at the market.,Chúng tôi mua rau ở chợ.,places,BEGINNER,noun,/ˈmɑɹkət/
+bank,ngân hàng,The bank opens at nine.,Ngân hàng mở cửa lúc chín giờ.,places,BEGINNER,noun,/bæŋk/
+park,công viên,We walk in the park after dinner.,Chúng tôi đi bộ trong công viên sau bữa tối.,places,BEGINNER,noun,/pɑɹk/
+library,thư viện,Please speak quietly in the library.,Hãy nói nhỏ trong thư viện.,places,BEGINNER,noun,/ˈlaɪbɹɛˌɹi/
+restaurant,nhà hàng,This restaurant serves fresh seafood.,Nhà hàng này phục vụ hải sản tươi.,places,BEGINNER,noun,/ˈɹɛstɚˌɑnt/
+hotel,khách sạn,Our hotel is near the beach.,Khách sạn của chúng tôi gần bãi biển.,places,BEGINNER,noun,/hoʊˈtɛl/
+airport,sân bay,We arrive at the airport early.,Chúng tôi đến sân bay sớm.,places,BEGINNER,noun,/ˈɛɹˌpɔɹt/
+station,nhà ga,The train leaves the station at six.,Tàu rời ga lúc sáu giờ.,places,BEGINNER,noun,/ˈsteɪʃən/
+beach,bãi biển,The children play on the beach.,Bọn trẻ chơi trên bãi biển.,places,BEGINNER,noun,/bitʃ/
+farm,nông trại,My uncle grows rice on his farm.,Chú tôi trồng lúa ở nông trại.,places,BEGINNER,noun,/fɑɹm/
+zoo,sở thú,We see a tiger at the zoo.,Chúng tôi thấy một con hổ ở sở thú.,places,BEGINNER,noun,/zu/
+museum,bảo tàng,The museum displays old photographs.,Bảo tàng trưng bày những bức ảnh cũ.,places,BEGINNER,noun,/mjuˈziəm/
+cinema,rạp chiếu phim,We meet outside the cinema.,Chúng tôi gặp nhau bên ngoài rạp chiếu phim.,places,BEGINNER,noun,/ˈsɪnəmə/
+shop,cửa hàng,There is a small shop on this street.,Có một cửa hàng nhỏ trên phố này.,places,BEGINNER,noun,/ʃɑp/
+kitchen,nhà bếp,My mother is cooking in the kitchen.,Mẹ tôi đang nấu ăn trong bếp.,places,BEGINNER,noun,/ˈkɪtʃən/
+bedroom,phòng ngủ,My bedroom has a small balcony.,Phòng ngủ của tôi có ban công nhỏ.,places,BEGINNER,noun,/ˈbɛˌdɹum/
+garden,khu vườn,We grow flowers in the garden.,Chúng tôi trồng hoa trong vườn.,places,BEGINNER,noun,/ˈɡɑɹdən/
+street,đường phố,This street is quiet at night.,Con phố này yên tĩnh vào ban đêm.,places,BEGINNER,noun,/stɹit/
+bridge,cây cầu,The bridge crosses a wide river.,Cây cầu bắc qua một dòng sông rộng.,places,BEGINNER,noun,/bɹɪdʒ/
+factory,nhà máy,The factory makes wooden furniture.,Nhà máy sản xuất đồ nội thất bằng gỗ.,places,BEGINNER,noun,/ˈfæktɚi/
+office,văn phòng,His office is on the second floor.,Văn phòng của anh ấy ở tầng hai.,places,BEGINNER,noun,/ˈɔfɪs/
+church,nhà thờ,The church stands beside the river.,Nhà thờ nằm cạnh dòng sông.,places,BEGINNER,noun,/tʃɝtʃ/
+university,trường đại học,She studies engineering at university.,Cô ấy học ngành kỹ thuật ở trường đại học.,places,BEGINNER,noun,/ˌjunəˈvɝsəti/
+sun,mặt trời,The sun rises in the east.,Mặt trời mọc ở phía đông.,nature,BEGINNER,noun,/sʌn/
+moon,mặt trăng,The moon looks bright tonight.,Đêm nay mặt trăng trông sáng rõ.,nature,BEGINNER,noun,/mun/
+star,ngôi sao,We can see a bright star above us.,Chúng tôi có thể thấy một ngôi sao sáng phía trên.,nature,BEGINNER,noun,/stɑɹ/
+sky,bầu trời,The sky is clear this morning.,Sáng nay bầu trời quang đãng.,nature,BEGINNER,noun,/skaɪ/
+cloud,đám mây,A dark cloud covers the sun.,Một đám mây đen che mặt trời.,nature,BEGINNER,noun,/klaʊd/
+rain,mưa,The rain keeps us inside today.,Hôm nay trời mưa khiến chúng tôi phải ở trong nhà.,nature,BEGINNER,noun,/ɹeɪn/
+wind,gió,The wind blows leaves across the road.,Gió thổi lá bay qua đường.,nature,BEGINNER,noun,/wɪnd/
+snow,tuyết,The children are playing in the snow.,Bọn trẻ đang chơi trong tuyết.,nature,BEGINNER,noun,/snoʊ/
+tree,cây,We plant a tree near the gate.,Chúng tôi trồng một cây gần cổng.,nature,BEGINNER,noun,/tɹi/
+flower,bông hoa,She puts a flower in a glass.,Cô ấy cắm một bông hoa vào cốc.,nature,BEGINNER,noun,/ˈflaʊɚ/
+leaf,chiếc lá,A yellow leaf falls to the ground.,Một chiếc lá vàng rơi xuống đất.,nature,BEGINNER,noun,/lif/
+grass,cỏ,The grass is wet after the rain.,Cỏ ướt sau cơn mưa.,nature,BEGINNER,noun,/ɡɹæs/
+river,dòng sông,The river flows through the village.,Dòng sông chảy qua ngôi làng.,nature,BEGINNER,noun,/ˈɹɪvɚ/
+lake,hồ nước,We sit beside the lake.,Chúng tôi ngồi bên hồ.,nature,BEGINNER,noun,/leɪk/
+sea,biển,The sea is calm this morning.,Sáng nay biển lặng.,nature,BEGINNER,noun,/si/
+mountain,ngọn núi,There is snow on the mountain.,Trên núi có tuyết.,nature,BEGINNER,noun,/ˈmaʊntən/
+forest,khu rừng,Many animals live in this forest.,Nhiều loài động vật sống trong khu rừng này.,nature,BEGINNER,noun,/ˈfɔɹəst/
+island,hòn đảo,We travel to the island by boat.,Chúng tôi đi thuyền ra đảo.,nature,BEGINNER,noun,/ˈaɪlənd/
+stone,hòn đá,He picks up a small stone.,Anh ấy nhặt một hòn đá nhỏ.,nature,BEGINNER,noun,/stoʊn/
+sand,cát,The sand feels warm under my feet.,Cát dưới chân tôi có cảm giác ấm.,nature,BEGINNER,noun,/sænd/
+ocean,đại dương,The ocean covers much of the earth.,Đại dương bao phủ phần lớn Trái Đất.,nature,BEGINNER,noun,/ˈoʊʃən/
+rock,tảng đá,A large rock blocks the path.,Một tảng đá lớn chắn lối đi.,nature,BEGINNER,noun,/ɹɑk/
+plant,cây; thực vật,This plant needs more water.,Cây này cần thêm nước.,nature,BEGINNER,noun,/plænt/
+root,rễ cây,The root grows deep into the soil.,Rễ cây mọc sâu xuống đất.,nature,BEGINNER,noun,/ɹut/
+branch,cành cây,A bird lands on the branch.,Một con chim đậu lên cành cây.,nature,BEGINNER,noun,/bɹæntʃ/
+beautiful,đẹp,The garden is beautiful in spring.,Khu vườn rất đẹp vào mùa xuân.,adjectives,BEGINNER,adjective,/ˈbjutəfəl/
+pretty,xinh xắn,She wears a pretty dress.,Cô ấy mặc một chiếc váy xinh xắn.,adjectives,BEGINNER,adjective,/ˈpɹɪti/
+ugly,xấu xí,The old wall has an ugly stain.,Bức tường cũ có một vết bẩn xấu xí.,adjectives,BEGINNER,adjective,/ˈʌɡli/
+big,to; lớn,They live in a big house.,Họ sống trong một ngôi nhà lớn.,adjectives,BEGINNER,adjective,/bɪɡ/
+small,nhỏ,I carry a small bag.,Tôi mang một chiếc túi nhỏ.,adjectives,BEGINNER,adjective,/smɔl/
+long,dài,We take a long walk by the river.,Chúng tôi đi bộ một quãng dài bên sông.,adjectives,BEGINNER,adjective,/lɔŋ/
+short,ngắn,She writes a short message.,Cô ấy viết một tin nhắn ngắn.,adjectives,BEGINNER,adjective,/ʃɔɹt/
+tall,cao,A tall tree stands behind the house.,Một cây cao đứng sau ngôi nhà.,adjectives,BEGINNER,adjective,/tɔl/
+young,trẻ; non,The young bird cannot fly yet.,Con chim non chưa biết bay.,adjectives,BEGINNER,adjective,/jʌŋ/
+old,cũ; già,My grandfather keeps an old clock.,Ông tôi giữ một chiếc đồng hồ cũ.,adjectives,BEGINNER,adjective,/oʊld/
+new,mới,I need a new notebook.,Tôi cần một quyển vở mới.,adjectives,BEGINNER,adjective,/nu/
+good,tốt; giỏi,She is a good teacher.,Cô ấy là một giáo viên giỏi.,adjectives,BEGINNER,adjective,/ɡʊd/
+bad,xấu; tệ,The bad weather delays our flight.,Thời tiết xấu làm chuyến bay của chúng tôi bị hoãn.,adjectives,BEGINNER,adjective,/bæd/
+happy,vui vẻ; hạnh phúc,I am happy to see you.,Tôi rất vui khi gặp bạn.,adjectives,BEGINNER,adjective,/ˈhæpi/
+sad,buồn,The sad story makes her cry.,Câu chuyện buồn khiến cô ấy khóc.,adjectives,BEGINNER,adjective,/sæd/
+hot,nóng,Be careful with the hot soup.,Hãy cẩn thận với món súp nóng.,adjectives,BEGINNER,adjective,/hɑt/
+cold,lạnh,The water is too cold for swimming.,Nước quá lạnh để bơi.,adjectives,BEGINNER,adjective,/koʊld/
+warm,ấm,I wear a warm coat in winter.,Tôi mặc áo khoác ấm vào mùa đông.,adjectives,BEGINNER,adjective,/wɔɹm/
+cool,mát,The evening air feels cool.,Không khí buổi tối có cảm giác mát mẻ.,adjectives,BEGINNER,adjective,/kul/
+easy,dễ,This question is easy to answer.,Câu hỏi này dễ trả lời.,adjectives,BEGINNER,adjective,/ˈizi/
+difficult,khó,The last exercise is difficult.,Bài tập cuối cùng rất khó.,adjectives,BEGINNER,adjective,/ˈdɪfəkəlt/
+clean,sạch,Please use a clean towel.,Hãy dùng một chiếc khăn sạch.,adjectives,BEGINNER,adjective,/klin/
+dirty,bẩn,His shoes are dirty after the walk.,Giày của anh ấy bị bẩn sau buổi đi bộ.,adjectives,BEGINNER,adjective,/ˈdɝti/
+fast,nhanh,That is a fast train.,Đó là một chuyến tàu nhanh.,adjectives,BEGINNER,adjective,/fæst/
+slow,chậm,The slow bus arrives late.,Chiếc xe buýt chạy chậm đến muộn.,adjectives,BEGINNER,adjective,/sloʊ/
+mother,mẹ,My mother teaches me to cook.,Mẹ dạy tôi nấu ăn.,family,BEGINNER,noun,/ˈmʌðɚ/
+father,bố; cha,My father reads the news every morning.,Bố tôi đọc tin tức mỗi sáng.,family,BEGINNER,noun,/ˈfɑðɚ/
+sister,chị gái; em gái,My sister helps me with homework.,Chị gái giúp tôi làm bài tập.,family,BEGINNER,noun,/ˈsɪstɚ/
+brother,anh trai; em trai,My brother plays the guitar.,Anh trai tôi chơi đàn ghi ta.,family,BEGINNER,noun,/ˈbɹʌðɚ/
+parent,bố hoặc mẹ,Every parent wants a safe school.,Mọi bậc phụ huynh đều muốn có một ngôi trường an toàn.,family,BEGINNER,noun,/ˈpɛɹənt/
+child,đứa trẻ,The child is drawing a house.,Đứa trẻ đang vẽ một ngôi nhà.,family,BEGINNER,noun,/tʃaɪld/
+baby,em bé,The baby is sleeping quietly.,Em bé đang ngủ yên.,family,BEGINNER,noun,/ˈbeɪbi/
+son,con trai,Their son is learning to swim.,Con trai họ đang học bơi.,family,BEGINNER,noun,/sʌn/
+daughter,con gái,Her daughter enjoys reading stories.,Con gái cô ấy thích đọc truyện.,family,BEGINNER,noun,/ˈdɔtɚ/
+grandmother,bà,My grandmother grows flowers.,Bà tôi trồng hoa.,family,BEGINNER,noun,/ˈɡɹændˌmʌðɚ/
+grandfather,ông,My grandfather walks in the park.,Ông tôi đi bộ trong công viên.,family,BEGINNER,noun,/ˈɡɹændˌfɑðɚ/
+uncle,chú; bác; cậu,My uncle lives near the beach.,Chú tôi sống gần bãi biển.,family,BEGINNER,noun,/ˈʌŋkəl/
+aunt,cô; dì; bác gái,My aunt sends me a birthday card.,Dì gửi cho tôi một tấm thiệp sinh nhật.,family,BEGINNER,noun,/ænt/
+cousin,anh chị em họ,My cousin visits us in summer.,Anh họ đến thăm chúng tôi vào mùa hè.,family,BEGINNER,noun,/ˈkʌzən/
+wife,vợ,His wife works at a hospital.,Vợ anh ấy làm việc ở bệnh viện.,family,BEGINNER,noun,/waɪf/
+husband,chồng,Her husband cooks dinner tonight.,Tối nay chồng cô ấy nấu bữa tối.,family,BEGINNER,noun,/ˈhʌzbənd/
+family,gia đình,Our family eats dinner together.,Gia đình chúng tôi ăn tối cùng nhau.,family,BEGINNER,noun,/ˈfæməli/
+friend,bạn bè; người bạn,A friend waits for me at the gate.,Một người bạn đợi tôi ở cổng.,family,BEGINNER,noun,/fɹɛnd/
+neighbor,hàng xóm,Our neighbor has a friendly dog.,Hàng xóm của chúng tôi có một con chó thân thiện.,family,BEGINNER,noun,/ˈneɪbɚ/
+adult,người lớn,A child must travel with an adult.,Trẻ em phải đi cùng người lớn.,family,BEGINNER,noun,/əˈdʌlt/
+teenager,thiếu niên,The teenager learns to play the piano.,Bạn thiếu niên học chơi đàn piano.,family,BEGINNER,noun,/ˈtiˌneɪdʒɚ/
+relative,người họ hàng,We invite a relative to dinner.,Chúng tôi mời một người họ hàng đến ăn tối.,family,BEGINNER,noun,/ˈɹɛlətɪv/
+twin,người sinh đôi,Her twin has the same blue eyes.,Người chị em sinh đôi của cô ấy cũng có đôi mắt xanh như vậy.,family,BEGINNER,noun,/twɪn/
+grandchild,cháu nội; cháu ngoại,She reads a story to her grandchild.,Bà ấy đọc truyện cho cháu nghe.,family,BEGINNER,noun,/ˈɡɹændˌtʃaɪld/
+partner,người đồng hành; bạn đời,My partner and I share the housework.,Tôi và bạn đời chia sẻ việc nhà.,family,BEGINNER,noun,/ˈpɑɹtnɚ/
+head,đầu,Wear a helmet to protect your head.,Hãy đội mũ bảo hiểm để bảo vệ đầu.,body,BEGINNER,noun,/hɛd/
+hair,tóc,She brushes her hair before school.,Cô ấy chải tóc trước khi đi học.,body,BEGINNER,noun,/hɛɹ/
+face,khuôn mặt,He washes his face with water.,Anh ấy rửa mặt bằng nước.,body,BEGINNER,noun,/feɪs/
+eye,mắt,Dust gets into my left eye.,Bụi bay vào mắt trái của tôi.,body,BEGINNER,noun,/aɪ/
+ear,tai,She holds the phone to her ear.,Cô ấy áp điện thoại vào tai.,body,BEGINNER,noun,/iɹ/
+nose,mũi,The dog has a wet nose.,Con chó có chiếc mũi ướt.,body,BEGINNER,noun,/noʊz/
+mouth,miệng,Cover your mouth when you cough.,Hãy che miệng khi ho.,body,BEGINNER,noun,/maʊθ/
+tooth,răng,The dentist checks my tooth.,Nha sĩ kiểm tra chiếc răng của tôi.,body,BEGINNER,noun,/tuθ/
+tongue,lưỡi,The soup burns my tongue.,Món súp làm bỏng lưỡi tôi.,body,BEGINNER,noun,/tʌŋ/
+neck,cổ,He wears a scarf around his neck.,Anh ấy quàng khăn quanh cổ.,body,BEGINNER,noun,/nɛk/
+shoulder,vai,She carries a bag on her shoulder.,Cô ấy đeo túi trên vai.,body,BEGINNER,noun,/ˈʃoʊldɚ/
+arm,cánh tay,He raises his arm to ask a question.,Anh ấy giơ tay để hỏi.,body,BEGINNER,noun,/ɑɹm/
+elbow,khuỷu tay,My elbow touches the edge of the desk.,Khuỷu tay tôi chạm vào mép bàn.,body,BEGINNER,noun,/ˈɛlˌboʊ/
+hand,bàn tay,Please raise your hand to answer.,Hãy giơ tay để trả lời.,body,BEGINNER,noun,/hænd/
+finger,ngón tay,She points at the map with her finger.,Cô ấy dùng ngón tay chỉ vào bản đồ.,body,BEGINNER,noun,/ˈfɪŋɡɚ/
+thumb,ngón tay cái,He presses the button with his thumb.,Anh ấy dùng ngón tay cái nhấn nút.,body,BEGINNER,noun,/θʌm/
+chest,ngực,The doctor listens to his chest.,Bác sĩ nghe lồng ngực của anh ấy.,body,BEGINNER,noun,/tʃɛst/
+back,lưng,This chair supports my back.,Chiếc ghế này nâng đỡ lưng tôi.,body,BEGINNER,noun,/bæk/
+stomach,dạ dày; bụng,My stomach hurts after lunch.,Tôi đau bụng sau bữa trưa.,body,BEGINNER,noun,/ˈstʌmək/
+leg,chân,He hurts his leg during the game.,Anh ấy bị đau chân trong trận đấu.,body,BEGINNER,noun,/lɛɡ/
+knee,đầu gối,She bends her knee slowly.,Cô ấy từ từ gập đầu gối.,body,BEGINNER,noun,/ni/
+foot,bàn chân,My left foot is wet.,Bàn chân trái của tôi bị ướt.,body,BEGINNER,noun,/fʊt/
+toe,ngón chân,I hurt my toe on the chair.,Tôi va ngón chân vào ghế và bị đau.,body,BEGINNER,noun,/toʊ/
+skin,da,This cream keeps my skin soft.,Loại kem này giúp da tôi mềm mại.,body,BEGINNER,noun,/skɪn/
+heart,tim,My heart beats faster when I run.,Tim tôi đập nhanh hơn khi chạy.,body,BEGINNER,noun,/hɑɹt/
+coat,áo khoác,Take your coat because it is cold.,Hãy mang áo khoác vì trời lạnh.,clothes,BEGINNER,noun,/koʊt/
+jacket,áo khoác ngắn,He hangs his jacket by the door.,Anh ấy treo áo khoác cạnh cửa.,clothes,BEGINNER,noun,/ˈdʒækət/
+sweater,áo len,This sweater keeps me warm.,Chiếc áo len này giữ ấm cho tôi.,clothes,BEGINNER,noun,/ˈswɛtɚ/
+dress,váy liền,She chooses a blue dress.,Cô ấy chọn một chiếc váy liền màu xanh.,clothes,BEGINNER,noun,/dɹɛs/
+skirt,chân váy,Her skirt reaches her knees.,Chân váy của cô ấy dài đến đầu gối.,clothes,BEGINNER,noun,/skɝt/
+trousers,quần dài,These trousers are too long.,Chiếc quần dài này quá dài.,clothes,BEGINNER,noun,/ˈtɹaʊzɚz/
+jeans,quần bò,I wear jeans at the weekend.,Tôi mặc quần bò vào cuối tuần.,clothes,BEGINNER,noun,/dʒinz/
+shorts,quần đùi,He wears shorts to play football.,Anh ấy mặc quần đùi để đá bóng.,clothes,BEGINNER,noun,/ʃɔɹts/
+sock,chiếc tất,I find a sock under the bed.,Tôi tìm thấy một chiếc tất dưới giường.,clothes,BEGINNER,noun,/sɑk/
+boot,chiếc ủng; bốt,This boot keeps my foot dry.,Chiếc ủng này giữ bàn chân tôi khô ráo.,clothes,BEGINNER,noun,/but/
+sandal,dép quai hậu; xăng đan,The strap on my sandal is loose.,Quai dép của tôi bị lỏng.,clothes,BEGINNER,noun,/ˈsændəl/
+sneaker,giày thể thao,One sneaker is missing from the shelf.,Trên kệ thiếu một chiếc giày thể thao.,clothes,BEGINNER,noun,/ˈsnikɚ/
+glove,găng tay,She puts a glove on her injured hand.,Cô ấy đeo găng vào bàn tay bị thương.,clothes,BEGINNER,noun,/ɡlʌv/
+scarf,khăn quàng,He buys a scarf for his mother.,Anh ấy mua khăn quàng cho mẹ.,clothes,BEGINNER,noun,/skɑɹf/
+belt,thắt lưng,This belt is made of leather.,Chiếc thắt lưng này làm bằng da.,clothes,BEGINNER,noun,/bɛlt/
+tie,cà vạt,He wears a tie to the meeting.,Anh ấy đeo cà vạt đến cuộc họp.,clothes,BEGINNER,noun,/taɪ/
+suit,bộ com lê,She wears a dark suit to work.,Cô ấy mặc bộ com lê tối màu đi làm.,clothes,BEGINNER,noun,/sut/
+uniform,đồng phục,Our school uniform is blue and white.,Đồng phục trường chúng tôi có màu xanh và trắng.,clothes,BEGINNER,noun,/ˈjunəˌfɔɹm/
+pocket,túi áo; túi quần,I keep my keys in this pocket.,Tôi để chìa khóa trong túi này.,clothes,BEGINNER,noun,/ˈpɑkət/
+button,cúc áo; nút bấm,A button is missing from my shirt.,Áo sơ mi của tôi bị mất một chiếc cúc.,clothes,BEGINNER,noun,/ˈbʌtən/
+zipper,khóa kéo,The zipper on my bag is broken.,Khóa kéo trên túi tôi bị hỏng.,clothes,BEGINNER,noun,/ˈzɪpɚ/
+helmet,mũ bảo hiểm,Wear a helmet when riding a bike.,Hãy đội mũ bảo hiểm khi đạp xe.,clothes,BEGINNER,noun,/ˈhɛlmət/
+cap,mũ lưỡi trai,His cap protects his eyes from the sun.,Mũ lưỡi trai che nắng cho mắt anh ấy.,clothes,BEGINNER,noun,/kæp/
+pajamas,đồ ngủ,The child puts on pajamas before bed.,Đứa trẻ mặc đồ ngủ trước khi lên giường.,clothes,BEGINNER,noun,/pəˈdʒɑməz/
+underwear,đồ lót,Pack clean underwear for the trip.,Hãy xếp đồ lót sạch cho chuyến đi.,clothes,BEGINNER,noun,/ˈʌndɚˌwɛɹ/
+house,ngôi nhà,Their house has a red roof.,Nhà của họ có mái đỏ.,home,BEGINNER,noun,/haʊs/
+apartment,căn hộ,We rent an apartment near the station.,Chúng tôi thuê căn hộ gần nhà ga.,home,BEGINNER,noun,/əˈpɑɹtmənt/
+room,căn phòng,This room gets plenty of sunlight.,Căn phòng này đón nhiều ánh nắng.,home,BEGINNER,noun,/ɹum/
+bathroom,phòng tắm,The bathroom is next to my bedroom.,Phòng tắm nằm cạnh phòng ngủ của tôi.,home,BEGINNER,noun,/ˈbæˌθɹum/
+living room,phòng khách,We watch a film in the living room.,Chúng tôi xem phim trong phòng khách.,home,BEGINNER,noun,/ˈlɪvɪŋ ɹum/
+ceiling,trần nhà,A lamp hangs from the ceiling.,Một chiếc đèn treo trên trần nhà.,home,BEGINNER,noun,/ˈsilɪŋ/
+floor,sàn nhà,Please keep the floor dry.,Hãy giữ sàn nhà khô ráo.,home,BEGINNER,noun,/flɔɹ/
+wall,bức tường,There is a picture on the wall.,Có một bức tranh trên tường.,home,BEGINNER,noun,/wɔl/
+roof,mái nhà,The rain makes a sound on the roof.,Mưa tạo ra tiếng động trên mái nhà.,home,BEGINNER,noun,/ɹuf/
+stairs,cầu thang,Take the stairs to the second floor.,Hãy đi cầu thang lên tầng hai.,home,BEGINNER,noun,/stɛɹz/
+balcony,ban công,She grows herbs on the balcony.,Cô ấy trồng rau thơm trên ban công.,home,BEGINNER,noun,/ˈbælkəni/
+garage,nhà để xe,We park the car in the garage.,Chúng tôi đỗ ô tô trong nhà để xe.,home,BEGINNER,noun,/ɡɚˈɑʒ/
+fence,hàng rào,A wooden fence surrounds the garden.,Một hàng rào gỗ bao quanh khu vườn.,home,BEGINNER,noun,/fɛns/
+gate,cổng,Please lock the gate at night.,Hãy khóa cổng vào ban đêm.,home,BEGINNER,noun,/ɡeɪt/
+sofa,ghế sofa,The cat is asleep on the sofa.,Con mèo đang ngủ trên ghế sofa.,home,BEGINNER,noun,/ˈsoʊfə/
+shelf,kệ,Put the books on the top shelf.,Hãy đặt sách lên kệ trên cùng.,home,BEGINNER,noun,/ʃɛlf/
+mirror,gương,He looks in the mirror before leaving.,Anh ấy soi gương trước khi đi.,home,BEGINNER,noun,/ˈmɪɹɚ/
+carpet,thảm trải sàn,There is a soft carpet beside the bed.,Có một tấm thảm mềm cạnh giường.,home,BEGINNER,noun,/ˈkɑɹpət/
+curtain,rèm cửa,She pulls the curtain across the window.,Cô ấy kéo rèm che cửa sổ.,home,BEGINNER,noun,/ˈkɝtən/
+pillow,gối,I need a softer pillow.,Tôi cần một chiếc gối mềm hơn.,home,BEGINNER,noun,/ˈpɪloʊ/
+blanket,chăn,The baby sleeps under a warm blanket.,Em bé ngủ dưới một chiếc chăn ấm.,home,BEGINNER,noun,/ˈblæŋkət/
+towel,khăn lau,Use this towel to dry your hands.,Hãy dùng khăn này lau khô tay.,home,BEGINNER,noun,/ˈtaʊəl/
+shower,vòi sen; việc tắm vòi sen,I take a shower after exercise.,Tôi tắm vòi sen sau khi tập thể dục.,home,BEGINNER,noun,/ˈʃaʊɚ/
+sink,bồn rửa,The dirty plates are in the sink.,Đĩa bẩn ở trong bồn rửa.,home,BEGINNER,noun,/sɪŋk/
+toilet,bồn cầu; nhà vệ sinh,The toilet is at the end of the hall.,Nhà vệ sinh ở cuối hành lang.,home,BEGINNER,noun,/ˈtɔɪlət/
+student,học sinh; sinh viên,Each student brings a notebook.,Mỗi học sinh mang theo một quyển vở.,school,BEGINNER,noun,/ˈstudənt/
+teacher,giáo viên,The teacher explains the new words.,Giáo viên giải thích những từ mới.,school,BEGINNER,noun,/ˈtitʃɚ/
+classroom,phòng học,Our classroom is on the first floor.,Phòng học của chúng tôi ở tầng một.,school,BEGINNER,noun,/ˈklæsˌɹum/
+lesson,bài học; tiết học,The lesson starts at eight.,Tiết học bắt đầu lúc tám giờ.,school,BEGINNER,noun,/ˈlɛsən/
+homework,bài tập về nhà,I finish my homework before dinner.,Tôi làm xong bài tập về nhà trước bữa tối.,school,BEGINNER,noun,/ˈhoʊmˌwɝk/
+notebook,quyển vở,Write the new word in your notebook.,Hãy viết từ mới vào vở.,school,BEGINNER,noun,/ˈnoʊtˌbʊk/
+textbook,sách giáo khoa,Open your textbook to page ten.,Hãy mở sách giáo khoa đến trang mười.,school,BEGINNER,noun,/ˈtɛkstˌbʊk/
+dictionary,từ điển,I check the meaning in a dictionary.,Tôi tra nghĩa trong từ điển.,school,BEGINNER,noun,/ˈdɪkʃəˌnɛɹi/
+ruler,thước kẻ,Use a ruler to draw a straight line.,Hãy dùng thước kẻ để vẽ đường thẳng.,school,BEGINNER,noun,/ˈɹulɚ/
+eraser,cục tẩy,May I borrow your eraser?,Tôi mượn cục tẩy của bạn được không?,school,BEGINNER,noun,/ɪˈɹeɪsɚ/
+board,bảng,The teacher writes an example on the board.,Giáo viên viết một ví dụ lên bảng.,school,BEGINNER,noun,/bɔɹd/
+chalk,phấn,She draws a circle with chalk.,Cô ấy vẽ một hình tròn bằng phấn.,school,BEGINNER,noun,/tʃɑk/
+desk,bàn học; bàn làm việc,My desk is beside the window.,Bàn học của tôi ở cạnh cửa sổ.,school,BEGINNER,noun,/dɛsk/
+paper,giấy,Write your answer on this paper.,Hãy viết câu trả lời lên tờ giấy này.,school,BEGINNER,noun,/ˈpeɪpɚ/
+exam,kỳ thi; bài thi,She prepares for an English exam.,Cô ấy chuẩn bị cho một kỳ thi tiếng Anh.,school,BEGINNER,noun,/ɪɡˈzæm/
+test,bài kiểm tra,We have a spelling test today.,Hôm nay chúng tôi có bài kiểm tra chính tả.,school,BEGINNER,noun,/tɛst/
+question,câu hỏi,Please read the question carefully.,Hãy đọc kỹ câu hỏi.,school,BEGINNER,noun,/ˈkwɛstʃən/
+answer,câu trả lời,His answer is correct.,Câu trả lời của anh ấy đúng.,school,BEGINNER,noun,/ˈænsɚ/
+subject,môn học; chủ đề,English is my favorite subject.,Tiếng Anh là môn học yêu thích của tôi.,school,BEGINNER,noun,/səbˈdʒɛkt/
+science,khoa học,We learn about plants in science.,Chúng tôi học về thực vật trong môn khoa học.,school,BEGINNER,noun,/ˈsaɪəns/
+math,toán học,She practices math every evening.,Cô ấy luyện toán mỗi tối.,school,BEGINNER,noun,/mæθ/
+history,lịch sử,I enjoy reading about local history.,Tôi thích đọc về lịch sử địa phương.,school,BEGINNER,noun,/ˈhɪstɚi/
+geography,địa lý,We study rivers and mountains in geography.,Chúng tôi học về sông và núi trong môn địa lý.,school,BEGINNER,noun,/dʒiˈɑɡɹəfi/
+language,ngôn ngữ,Learning a language takes practice.,Học một ngôn ngữ cần sự luyện tập.,school,BEGINNER,noun,/ˈlæŋɡwədʒ/
+education,giáo dục,Good education helps children grow.,Giáo dục tốt giúp trẻ phát triển.,school,BEGINNER,noun,/ˌɛdʒəˈkeɪʃən/
+eat,ăn,We eat breakfast at seven.,Chúng tôi ăn sáng lúc bảy giờ.,actions,BEGINNER,verb,/it/
+drink,uống,I drink water after running.,Tôi uống nước sau khi chạy.,actions,BEGINNER,verb,/dɹɪŋk/
+sleep,ngủ,The children sleep for eight hours.,Bọn trẻ ngủ tám tiếng.,actions,BEGINNER,verb,/slip/
+wake,thức giấc; đánh thức,I wake up early on weekdays.,Tôi thức dậy sớm vào các ngày trong tuần.,actions,BEGINNER,verb,/weɪk/
+walk,đi bộ,We walk to school together.,Chúng tôi cùng đi bộ đến trường.,actions,BEGINNER,verb,/wɔk/
+run,chạy,They run around the park.,Họ chạy quanh công viên.,actions,BEGINNER,verb,/ɹʌn/
+jump,nhảy,The children jump over a small stream.,Bọn trẻ nhảy qua một con suối nhỏ.,actions,BEGINNER,verb,/dʒʌmp/
+swim,bơi,We swim in the pool on Sundays.,Chúng tôi bơi ở hồ bơi vào Chủ nhật.,actions,BEGINNER,verb,/swɪm/
+read,đọc,I read a story before bed.,Tôi đọc truyện trước khi ngủ.,actions,BEGINNER,verb,/ɹid/
+write,viết,Please write your name here.,Hãy viết tên của bạn ở đây.,actions,BEGINNER,verb,/ɹaɪt/
+speak,nói,Can you speak more slowly?,Bạn có thể nói chậm hơn không?,actions,BEGINNER,verb,/spik/
+listen,lắng nghe,Please listen to the instructions.,Hãy lắng nghe hướng dẫn.,actions,BEGINNER,verb,/ˈlɪsən/
+learn,học,We learn five new words each day.,Chúng tôi học năm từ mới mỗi ngày.,actions,BEGINNER,verb,/lɝn/
+teach,dạy,They teach English at this school.,Họ dạy tiếng Anh ở trường này.,actions,BEGINNER,verb,/titʃ/
+study,học; nghiên cứu,I study in the library after class.,Tôi học trong thư viện sau giờ học.,actions,BEGINNER,verb,/ˈstʌdi/
+work,làm việc,My parents work in the city.,Bố mẹ tôi làm việc ở thành phố.,actions,BEGINNER,verb,/wɝk/
+play,chơi,The children play in the garden.,Bọn trẻ chơi trong vườn.,actions,BEGINNER,verb,/pleɪ/
+cook,nấu ăn,We cook dinner together.,Chúng tôi cùng nấu bữa tối.,actions,BEGINNER,verb,/kʊk/
+wash,rửa; giặt,Please wash your hands before lunch.,Hãy rửa tay trước bữa trưa.,actions,BEGINNER,verb,/wɑʃ/
+open,mở,Could you open the window?,Bạn có thể mở cửa sổ không?,actions,BEGINNER,verb,/ˈoʊpən/
+close,đóng,Please close your book now.,Bây giờ hãy đóng sách lại.,actions,BEGINNER,verb,/kloʊz/
+sit,ngồi,You can sit beside me.,Bạn có thể ngồi cạnh tôi.,actions,BEGINNER,verb,/sɪt/
+stand,đứng,Please stand behind the line.,Hãy đứng sau vạch.,actions,BEGINNER,verb,/stænd/
+buy,mua,We buy fruit at the market.,Chúng tôi mua trái cây ở chợ.,actions,BEGINNER,verb,/baɪ/
+sell,bán,They sell bread in this shop.,Họ bán bánh mì ở cửa hàng này.,actions,BEGINNER,verb,/sɛl/
+give,cho; đưa,Please give me a glass of water.,Hãy cho tôi một cốc nước.,daily-verbs,BEGINNER,verb,/ɡɪv/
+take,lấy; mang theo,Take an umbrella with you.,Hãy mang theo ô.,daily-verbs,BEGINNER,verb,/teɪk/
+make,làm; tạo ra,We make a cake for her birthday.,Chúng tôi làm bánh cho sinh nhật cô ấy.,daily-verbs,BEGINNER,verb,/meɪk/
+do,làm,I do my homework after school.,Tôi làm bài tập về nhà sau giờ học.,daily-verbs,BEGINNER,verb,/du/
+go,đi,We go to the beach in summer.,Chúng tôi đi biển vào mùa hè.,daily-verbs,BEGINNER,verb,/ɡoʊ/
+come,đến,Please come to my house at six.,Hãy đến nhà tôi lúc sáu giờ.,daily-verbs,BEGINNER,verb,/kʌm/
+get,nhận; lấy,I get a message from my friend.,Tôi nhận được tin nhắn từ bạn.,daily-verbs,BEGINNER,verb,/ɡɛt/
+put,đặt; để,Put your bag under the chair.,Hãy đặt túi dưới ghế.,daily-verbs,BEGINNER,verb,/pʊt/
+bring,mang đến,Please bring your notebook tomorrow.,Ngày mai hãy mang theo vở.,daily-verbs,BEGINNER,verb,/bɹɪŋ/
+leave,rời đi; để lại,We leave home at seven.,Chúng tôi rời nhà lúc bảy giờ.,daily-verbs,BEGINNER,verb,/liv/
+find,tìm thấy,I cannot find my glasses.,Tôi không tìm thấy kính.,daily-verbs,BEGINNER,verb,/faɪnd/
+lose,làm mất; thua,Be careful not to lose your ticket.,Hãy cẩn thận đừng làm mất vé.,daily-verbs,BEGINNER,verb,/luz/
+help,giúp đỡ,Can you help me carry this box?,Bạn có thể giúp tôi mang chiếc hộp này không?,daily-verbs,BEGINNER,verb,/hɛlp/
+need,cần,I need more time to finish.,Tôi cần thêm thời gian để hoàn thành.,daily-verbs,BEGINNER,verb,/nid/
+want,muốn,They want to visit the museum.,Họ muốn đến thăm bảo tàng.,daily-verbs,BEGINNER,verb,/wɑnt/
+like,thích,I like reading in the evening.,Tôi thích đọc sách vào buổi tối.,daily-verbs,BEGINNER,verb,/laɪk/
+love,yêu; rất thích,We love spending time with our family.,Chúng tôi rất thích dành thời gian cho gia đình.,daily-verbs,BEGINNER,verb,/lʌv/
+know,biết,Do you know the way to the station?,Bạn có biết đường đến nhà ga không?,daily-verbs,BEGINNER,verb,/noʊ/
+think,nghĩ,I think this answer is correct.,Tôi nghĩ câu trả lời này đúng.,daily-verbs,BEGINNER,verb,/θɪŋk/
+understand,hiểu,I understand the first question.,Tôi hiểu câu hỏi đầu tiên.,daily-verbs,BEGINNER,verb,/ˌʌndɚˈstænd/
+remember,nhớ,Please remember to lock the door.,Hãy nhớ khóa cửa.,daily-verbs,BEGINNER,verb,/ɹɪˈmɛmbɚ/
+forget,quên,Do not forget your lunch.,Đừng quên bữa trưa của bạn.,daily-verbs,BEGINNER,verb,/fɚˈɡɛt/
+ask,hỏi; yêu cầu,You can ask the teacher for help.,Bạn có thể nhờ giáo viên giúp đỡ.,daily-verbs,BEGINNER,verb,/æsk/
+tell,kể; nói cho biết,Please tell me about your trip.,Hãy kể cho tôi nghe về chuyến đi của bạn.,daily-verbs,BEGINNER,verb,/tɛl/
+say,nói,What do you want to say?,Bạn muốn nói điều gì?,daily-verbs,BEGINNER,verb,/seɪ/
+travel,việc đi lại; du lịch,Air travel can save time.,Đi lại bằng đường hàng không có thể tiết kiệm thời gian.,travel,INTERMEDIATE,noun,/ˈtɹævəl/
+journey,hành trình,The journey takes three hours.,Hành trình mất ba giờ.,travel,INTERMEDIATE,noun,/ˈdʒɝni/
+trip,chuyến đi,We plan a short trip to the coast.,Chúng tôi lên kế hoạch cho chuyến đi ngắn đến bờ biển.,travel,INTERMEDIATE,noun,/tɹɪp/
+ticket,vé,Keep your ticket until you arrive.,Hãy giữ vé cho đến khi đến nơi.,travel,INTERMEDIATE,noun,/ˈtɪkət/
+passport,hộ chiếu,Check your passport before leaving home.,Hãy kiểm tra hộ chiếu trước khi rời nhà.,travel,INTERMEDIATE,noun,/ˈpæˌspɔɹt/
+luggage,hành lý,Our luggage is still at the airport.,Hành lý của chúng tôi vẫn ở sân bay.,travel,INTERMEDIATE,noun,/ˈlʌɡədʒ/
+suitcase,va li,She packs a suitcase for the holiday.,Cô ấy xếp va li cho kỳ nghỉ.,travel,INTERMEDIATE,noun,/ˈsutˌkeɪs/
+flight,chuyến bay,Our flight leaves at noon.,Chuyến bay của chúng tôi khởi hành vào buổi trưa.,travel,INTERMEDIATE,noun,/flaɪt/
+train,tàu hỏa,We take the train to the capital.,Chúng tôi đi tàu hỏa đến thủ đô.,travel,INTERMEDIATE,noun,/tɹeɪn/
+airplane,máy bay,The airplane flies above the clouds.,Máy bay bay phía trên những đám mây.,travel,INTERMEDIATE,noun,/ˈɛɹˌpleɪn/
+boat,thuyền,They cross the river in a small boat.,Họ qua sông bằng một chiếc thuyền nhỏ.,travel,INTERMEDIATE,noun,/boʊt/
+ship,tàu thủy,The ship carries goods across the ocean.,Con tàu chở hàng hóa qua đại dương.,travel,INTERMEDIATE,noun,/ʃɪp/
+taxi,xe taxi,We take a taxi to the hotel.,Chúng tôi đi taxi đến khách sạn.,travel,INTERMEDIATE,noun,/ˈtæksi/
+truck,xe tải,The truck delivers food to the market.,Xe tải giao thực phẩm đến chợ.,travel,INTERMEDIATE,noun,/tɹʌk/
+bicycle,xe đạp,He repairs his bicycle on Saturday.,Anh ấy sửa xe đạp vào thứ Bảy.,travel,INTERMEDIATE,noun,/ˈbaɪsɪkəl/
+motorcycle,xe máy; mô tô,She rides a motorcycle to work.,Cô ấy đi xe máy đến chỗ làm.,travel,INTERMEDIATE,noun,/ˈmoʊtɚˌsaɪkəl/
+subway,tàu điện ngầm,The subway is busy during rush hour.,Tàu điện ngầm đông đúc vào giờ cao điểm.,travel,INTERMEDIATE,noun,/ˈsʌbˌweɪ/
+traffic,giao thông; xe cộ,Heavy traffic makes us late.,Giao thông đông đúc khiến chúng tôi đến muộn.,travel,INTERMEDIATE,noun,/ˈtɹæfɪk/
+road,con đường,This road leads to the village.,Con đường này dẫn đến ngôi làng.,travel,INTERMEDIATE,noun,/ɹoʊd/
+map,bản đồ,Check the map before you turn.,Hãy xem bản đồ trước khi rẽ.,travel,INTERMEDIATE,noun,/mæp/
+tourist,khách du lịch,A tourist asks for directions.,Một khách du lịch hỏi đường.,travel,INTERMEDIATE,noun,/ˈtʊɹəst/
+driver,người lái xe,The driver stops at a red light.,Người lái xe dừng ở đèn đỏ.,travel,INTERMEDIATE,noun,/ˈdɹaɪvɚ/
+passenger,hành khách,Each passenger needs a ticket.,Mỗi hành khách cần một chiếc vé.,travel,INTERMEDIATE,noun,/ˈpæsəndʒɚ/
+destination,điểm đến,Our final destination is a small island.,Điểm đến cuối cùng của chúng tôi là một hòn đảo nhỏ.,travel,INTERMEDIATE,noun,/ˌdɛstəˈneɪʃən/
+reservation,việc đặt chỗ,I confirm my hotel reservation.,Tôi xác nhận việc đặt phòng khách sạn.,travel,INTERMEDIATE,noun,/ˌɹɛzɚˈveɪʃən/
+doctor,bác sĩ,The doctor examines the patient.,Bác sĩ khám cho bệnh nhân.,jobs,INTERMEDIATE,noun,/ˈdɑktɚ/
+nurse,y tá; điều dưỡng,The nurse checks my temperature.,Điều dưỡng đo nhiệt độ cho tôi.,jobs,INTERMEDIATE,noun,/nɝs/
+dentist,nha sĩ,I visit the dentist twice a year.,Tôi đến nha sĩ hai lần một năm.,jobs,INTERMEDIATE,noun,/ˈdɛntəst/
+farmer,nông dân,The farmer grows rice and vegetables.,Người nông dân trồng lúa và rau.,jobs,INTERMEDIATE,noun,/ˈfɑɹmɚ/
+worker,công nhân; người lao động,The worker wears a safety helmet.,Người công nhân đội mũ bảo hộ.,jobs,INTERMEDIATE,noun,/ˈwɝkɚ/
+engineer,kỹ sư,The engineer designs a new bridge.,Kỹ sư thiết kế một cây cầu mới.,jobs,INTERMEDIATE,noun,/ˈɛndʒəˈnɪɹ/
+programmer,lập trình viên,The programmer fixes a software error.,Lập trình viên sửa lỗi phần mềm.,jobs,INTERMEDIATE,noun,/ˈpɹoʊˌɡɹæmɚ/
+artist,họa sĩ; nghệ sĩ,The artist paints a mountain scene.,Họa sĩ vẽ phong cảnh núi non.,jobs,INTERMEDIATE,noun,/ˈɑɹtəst/
+musician,nhạc sĩ; người chơi nhạc,The musician plays the violin.,Người nhạc công chơi đàn vi ô lông.,jobs,INTERMEDIATE,noun,/mjuˈzɪʃən/
+singer,ca sĩ,The singer performs a new song.,Ca sĩ trình bày một bài hát mới.,jobs,INTERMEDIATE,noun,/ˈsɪŋɚ/
+actor,diễn viên,The actor appears in a television series.,Diễn viên xuất hiện trong một bộ phim truyền hình.,jobs,INTERMEDIATE,noun,/ˈæktɚ/
+writer,nhà văn; người viết,The writer works on a new story.,Nhà văn đang viết một câu chuyện mới.,jobs,INTERMEDIATE,noun,/ˈɹaɪtɚ/
+chef,đầu bếp chuyên nghiệp,The chef prepares fresh soup.,Đầu bếp chuẩn bị món súp tươi ngon.,jobs,INTERMEDIATE,noun,/ʃɛf/
+waiter,nhân viên phục vụ bàn nam,The waiter brings us the menu.,Nam phục vụ mang thực đơn đến cho chúng tôi.,jobs,INTERMEDIATE,noun,/ˈweɪtɚ/
+firefighter,lính cứu hỏa,The firefighter rescues a cat.,Lính cứu hỏa cứu một con mèo.,jobs,INTERMEDIATE,noun,/ˈfaɪɹˌfaɪtɚ/
+pilot,phi công,The pilot checks the weather before takeoff.,Phi công kiểm tra thời tiết trước khi cất cánh.,jobs,INTERMEDIATE,noun,/ˈpaɪlət/
+scientist,nhà khoa học,The scientist studies ocean life.,Nhà khoa học nghiên cứu sự sống ở đại dương.,jobs,INTERMEDIATE,noun,/ˈsaɪəntɪst/
+lawyer,luật sư,The lawyer explains the agreement.,Luật sư giải thích thỏa thuận.,jobs,INTERMEDIATE,noun,/ˈlɔjɚ/
+manager,người quản lý,The manager organizes a team meeting.,Người quản lý tổ chức cuộc họp nhóm.,jobs,INTERMEDIATE,noun,/ˈmænədʒɚ/
+accountant,kế toán viên,The accountant checks the company expenses.,Kế toán viên kiểm tra chi phí của công ty.,jobs,INTERMEDIATE,noun,/əˈkaʊntənt/
+mechanic,thợ máy,The mechanic repairs our car.,Thợ máy sửa ô tô của chúng tôi.,jobs,INTERMEDIATE,noun,/məˈkænɪk/
+cashier,thu ngân,The cashier gives me a receipt.,Thu ngân đưa hóa đơn cho tôi.,jobs,INTERMEDIATE,noun,/kæˈʃɪɹ/
+builder,thợ xây; người xây dựng,The builder checks the wall carefully.,Thợ xây kiểm tra bức tường cẩn thận.,jobs,INTERMEDIATE,noun,/ˈbɪldɚ/
+soldier,người lính,The soldier helps people after the storm.,Người lính giúp người dân sau cơn bão.,jobs,INTERMEDIATE,noun,/ˈsoʊldʒɚ/
+photographer,nhiếp ảnh gia,The photographer takes pictures of birds.,Nhiếp ảnh gia chụp ảnh các loài chim.,jobs,INTERMEDIATE,noun,/fəˈtɑɡɹəfɚ/
+day,ngày,We spend a day at the beach.,Chúng tôi dành một ngày ở bãi biển.,time,BEGINNER,noun,/deɪ/
+week,tuần,I visit my grandparents every week.,Tôi đến thăm ông bà mỗi tuần.,time,BEGINNER,noun,/wik/
+month,tháng,The course lasts one month.,Khóa học kéo dài một tháng.,time,BEGINNER,noun,/mʌnθ/
+year,năm,They move to a new house next year.,Họ sẽ chuyển đến nhà mới vào năm sau.,time,BEGINNER,noun,/jɪɹ/
+morning,buổi sáng,I exercise in the morning.,Tôi tập thể dục vào buổi sáng.,time,BEGINNER,noun,/ˈmɔɹnɪŋ/
+afternoon,buổi chiều,We have a meeting this afternoon.,Chiều nay chúng tôi có một cuộc họp.,time,BEGINNER,noun,/ˌæftɚˈnun/
+evening,buổi tối,She reads in the evening.,Cô ấy đọc sách vào buổi tối.,time,BEGINNER,noun,/ˈivnɪŋ/
+night,ban đêm; đêm,The street is quiet at night.,Con phố yên tĩnh vào ban đêm.,time,BEGINNER,noun,/naɪt/
+today,hôm nay,We are learning new words today.,Hôm nay chúng tôi đang học từ mới.,time,BEGINNER,adverb,/təˈdeɪ/
+yesterday,hôm qua,I finished the book yesterday.,Tôi đã đọc xong quyển sách hôm qua.,time,BEGINNER,adverb,/ˈjɛstɚˌdeɪ/
+tomorrow,ngày mai,We will visit the museum tomorrow.,Ngày mai chúng tôi sẽ đến thăm bảo tàng.,time,BEGINNER,adverb,/təˈmɑˌɹoʊ/
+hour,giờ; tiếng đồng hồ,The journey takes an hour.,Hành trình mất một giờ.,time,BEGINNER,noun,/ˈaʊɚ/
+minute,phút,Please wait here for a minute.,Hãy đợi ở đây một phút.,time,BEGINNER,noun,/ˈmɪnət/
+second,giây,The light flashes once every second.,Đèn nháy mỗi giây một lần.,time,BEGINNER,noun,/ˈsɛkənd/
+monday,thứ Hai,Our English class is on Monday.,Lớp tiếng Anh của chúng tôi học vào thứ Hai.,time,BEGINNER,noun,/ˈmʌndi/
+tuesday,thứ Ba,She visits the library on Tuesday.,Cô ấy đến thư viện vào thứ Ba.,time,BEGINNER,noun,/ˈtuzdi/
+wednesday,thứ Tư,The shop closes early on Wednesday.,Cửa hàng đóng cửa sớm vào thứ Tư.,time,BEGINNER,noun,/ˈwɛnzdi/
+thursday,thứ Năm,We have a test on Thursday.,Chúng tôi có bài kiểm tra vào thứ Năm.,time,BEGINNER,noun,/ˈθɝzˌdeɪ/
+friday,thứ Sáu,I meet my friends on Friday.,Tôi gặp bạn bè vào thứ Sáu.,time,BEGINNER,noun,/ˈfɹaɪdi/
+saturday,thứ Bảy,We clean the house on Saturday.,Chúng tôi dọn nhà vào thứ Bảy.,time,BEGINNER,noun,/ˈsætɚdi/
+sunday,Chủ nhật,My family cooks together on Sunday.,Gia đình tôi cùng nấu ăn vào Chủ nhật.,time,BEGINNER,noun,/ˈsʌnˌdeɪ/
+weekend,cuối tuần,We go hiking at the weekend.,Chúng tôi đi bộ đường dài vào cuối tuần.,time,BEGINNER,noun,/ˈwiˌkɛnd/
+calendar,lịch,Mark the date on your calendar.,Hãy đánh dấu ngày đó trên lịch.,time,BEGINNER,noun,/ˈkæləndɚ/
+birthday,sinh nhật,Her birthday is in June.,Sinh nhật cô ấy vào tháng Sáu.,time,BEGINNER,noun,/ˈbɝθˌdeɪ/
+date,ngày tháng,Write the date at the top of the page.,Hãy viết ngày tháng ở đầu trang.,time,BEGINNER,noun,/deɪt/
+red,đỏ,She carries a red umbrella.,Cô ấy cầm một chiếc ô đỏ.,colors-numbers,BEGINNER,adjective,/ɹɛd/
+blue,xanh dương,The blue bag belongs to my brother.,Chiếc túi xanh dương thuộc về anh trai tôi.,colors-numbers,BEGINNER,adjective,/blu/
+green,xanh lá cây,He wears a green shirt.,Anh ấy mặc áo sơ mi xanh lá cây.,colors-numbers,BEGINNER,adjective,/ɡɹin/
+yellow,vàng,There is a yellow flower by the gate.,Có một bông hoa vàng cạnh cổng.,colors-numbers,BEGINNER,adjective,/ˈjɛloʊ/
+black,đen,The black cat sits on the wall.,Con mèo đen ngồi trên tường.,colors-numbers,BEGINNER,adjective,/blæk/
+white,trắng,We paint the bedroom white.,Chúng tôi sơn phòng ngủ màu trắng.,colors-numbers,BEGINNER,adjective,/waɪt/
+pink,hồng,She chooses a pink notebook.,Cô ấy chọn một quyển vở màu hồng.,colors-numbers,BEGINNER,adjective,/pɪŋk/
+purple,tím,The purple scarf is on the shelf.,Chiếc khăn tím ở trên kệ.,colors-numbers,BEGINNER,adjective,/ˈpɝpəl/
+brown,nâu,He has brown eyes.,Anh ấy có đôi mắt nâu.,colors-numbers,BEGINNER,adjective,/bɹaʊn/
+gray,xám,A gray cloud covers the sky.,Một đám mây xám che bầu trời.,colors-numbers,BEGINNER,adjective,/ɡɹeɪ/
+one,một,There is one book on the desk.,Có một quyển sách trên bàn.,colors-numbers,BEGINNER,number,/wʌn/
+two,hai,"I need two tickets, please.",Cho tôi hai vé.,colors-numbers,BEGINNER,number,/tu/
+three,ba,She has three pencils.,Cô ấy có ba chiếc bút chì.,colors-numbers,BEGINNER,number,/θɹi/
+four,bốn,We buy four apples.,Chúng tôi mua bốn quả táo.,colors-numbers,BEGINNER,number,/fɔɹ/
+five,năm,The lesson starts in five minutes.,Tiết học bắt đầu sau năm phút nữa.,colors-numbers,BEGINNER,number,/faɪv/
+six,sáu,There are six chairs in the room.,Có sáu chiếc ghế trong phòng.,colors-numbers,BEGINNER,number,/sɪks/
+seven,bảy,He is seven years old.,Cậu bé bảy tuổi.,colors-numbers,BEGINNER,number,/ˈsɛvən/
+eight,tám,The bus arrives at eight.,Xe buýt đến lúc tám giờ.,colors-numbers,BEGINNER,number,/eɪt/
+nine,chín,There are nine students in our group.,Nhóm chúng tôi có chín học sinh.,colors-numbers,BEGINNER,number,/naɪn/
+ten,mười,Count from one to ten.,Hãy đếm từ một đến mười.,colors-numbers,BEGINNER,number,/tɛn/
+eleven,mười một,The shop closes at eleven.,Cửa hàng đóng cửa lúc mười một giờ.,colors-numbers,BEGINNER,number,/ɪˈlɛvən/
+twelve,mười hai,A year has twelve months.,Một năm có mười hai tháng.,colors-numbers,BEGINNER,number,/twɛlv/
+twenty,hai mươi,We learn twenty words this week.,Tuần này chúng tôi học hai mươi từ.,colors-numbers,BEGINNER,number,/ˈtwɛnti/
+hundred,trăm,The book has a hundred pages.,Quyển sách có một trăm trang.,colors-numbers,BEGINNER,number,/ˈhʌndɹəd/
+thousand,nghìn,A thousand people visit the museum.,Một nghìn người đến thăm bảo tàng.,colors-numbers,BEGINNER,number,/ˈθaʊzənd/
+angry,tức giận,He feels angry about the broken window.,Anh ấy tức giận vì cửa sổ bị vỡ.,feelings,INTERMEDIATE,adjective,/ˈæŋɡɹi/
+afraid,sợ hãi,The child is afraid of the dark.,Đứa trẻ sợ bóng tối.,feelings,INTERMEDIATE,adjective,/əˈfɹeɪd/
+nervous,lo lắng; hồi hộp,I feel nervous before the exam.,Tôi thấy hồi hộp trước kỳ thi.,feelings,INTERMEDIATE,adjective,/ˈnɝvəs/
+excited,hào hứng,We are excited about the trip.,Chúng tôi hào hứng về chuyến đi.,feelings,INTERMEDIATE,adjective,/ɪkˈsaɪtəd/
+tired,mệt mỏi,She feels tired after work.,Cô ấy thấy mệt sau giờ làm.,feelings,INTERMEDIATE,adjective,/ˈtaɪɚd/
+bored,chán,He gets bored on long journeys.,Anh ấy thấy chán trong những hành trình dài.,feelings,INTERMEDIATE,adjective,/bɔɹd/
+worried,lo lắng,I am worried about my missing bag.,Tôi lo lắng về chiếc túi bị mất.,feelings,INTERMEDIATE,adjective,/ˈwɝid/
+lonely,cô đơn,She feels lonely in the new city.,Cô ấy thấy cô đơn ở thành phố mới.,feelings,INTERMEDIATE,adjective,/ˈloʊnli/
+proud,tự hào,His parents are proud of his progress.,Bố mẹ tự hào về sự tiến bộ của anh ấy.,feelings,INTERMEDIATE,adjective,/pɹaʊd/
+surprised,ngạc nhiên,We are surprised by the good news.,Chúng tôi ngạc nhiên trước tin tốt.,feelings,INTERMEDIATE,adjective,/sɚˈpɹaɪzd/
+calm,bình tĩnh,Try to stay calm during the interview.,Hãy cố giữ bình tĩnh trong buổi phỏng vấn.,feelings,INTERMEDIATE,adjective,/kɑm/
+kind,tử tế,Our kind neighbor helps us move.,Người hàng xóm tử tế giúp chúng tôi chuyển nhà.,feelings,INTERMEDIATE,adjective,/kaɪnd/
+friendly,thân thiện,The staff are friendly and helpful.,Nhân viên thân thiện và nhiệt tình.,feelings,INTERMEDIATE,adjective,/ˈfɹɛndli/
+polite,lịch sự,It is polite to say thank you.,Nói lời cảm ơn là lịch sự.,feelings,INTERMEDIATE,adjective,/pəˈlaɪt/
+rude,thô lỗ,It is rude to interrupt someone.,Ngắt lời người khác là thô lỗ.,feelings,INTERMEDIATE,adjective,/ɹud/
+brave,dũng cảm,The brave firefighter enters the building.,Người lính cứu hỏa dũng cảm bước vào tòa nhà.,feelings,INTERMEDIATE,adjective,/bɹeɪv/
+shy,nhút nhát,The shy child speaks very softly.,Đứa trẻ nhút nhát nói rất nhỏ.,feelings,INTERMEDIATE,adjective,/ʃaɪ/
+honest,trung thực,Please give me an honest answer.,Hãy cho tôi một câu trả lời trung thực.,feelings,INTERMEDIATE,adjective,/ˈɑnəst/
+patient,kiên nhẫn,Our teacher is patient with beginners.,Giáo viên của chúng tôi kiên nhẫn với người mới học.,feelings,INTERMEDIATE,adjective,/ˈpeɪʃənt/
+generous,hào phóng,My generous uncle shares his books.,Người chú hào phóng chia sẻ sách của mình.,feelings,INTERMEDIATE,adjective,/ˈdʒɛnɚəs/
+curious,tò mò; ham tìm hiểu,The curious student asks many questions.,Học sinh ham tìm hiểu đặt nhiều câu hỏi.,feelings,INTERMEDIATE,adjective,/ˈkjʊɹiəs/
+confident,tự tin,She feels confident when speaking English.,Cô ấy thấy tự tin khi nói tiếng Anh.,feelings,INTERMEDIATE,adjective,/ˈkɑnfədənt/
+careful,cẩn thận,Be careful when crossing the road.,Hãy cẩn thận khi qua đường.,feelings,INTERMEDIATE,adjective,/ˈkɛɹfəl/
+careless,bất cẩn,A careless mistake changes the result.,Một lỗi bất cẩn làm thay đổi kết quả.,feelings,INTERMEDIATE,adjective,/ˈkɛɹləs/
+relaxed,thư thái,I feel relaxed after a walk.,Tôi thấy thư thái sau khi đi bộ.,feelings,INTERMEDIATE,adjective,/ɹɪˈlækst/
+health,sức khỏe,Good sleep supports your health.,Giấc ngủ tốt hỗ trợ sức khỏe.,health,INTERMEDIATE,noun,/hɛlθ/
+medicine,thuốc; y học,The pharmacist explains the medicine label.,Dược sĩ giải thích nhãn thuốc.,health,INTERMEDIATE,noun,/ˈmɛdəsən/
+fever,cơn sốt; tình trạng sốt,The nurse checks whether he has a fever.,Điều dưỡng kiểm tra xem anh ấy có sốt không.,health,INTERMEDIATE,noun,/ˈfivɚ/
+cough,cơn ho; chứng ho,Her cough keeps her awake.,Cơn ho khiến cô ấy không ngủ được.,health,INTERMEDIATE,noun,/kɑf/
+pain,cơn đau; sự đau đớn,He describes the pain to the doctor.,Anh ấy mô tả cơn đau với bác sĩ.,health,INTERMEDIATE,noun,/peɪn/
+headache,cơn đau đầu,She has a headache this morning.,Sáng nay cô ấy bị đau đầu.,health,INTERMEDIATE,noun,/ˈhɛˌdeɪk/
+stomachache,cơn đau bụng,The child tells his mother about a stomachache.,Đứa trẻ nói với mẹ về cơn đau bụng.,health,INTERMEDIATE,noun,/ˈstʌməkˌeɪk/
+flu,bệnh cúm,He stays home because he has the flu.,Anh ấy ở nhà vì bị cúm.,health,INTERMEDIATE,noun,/flu/
+allergy,dị ứng,She tells the doctor about her food allergy.,Cô ấy nói với bác sĩ về chứng dị ứng thức ăn.,health,INTERMEDIATE,noun,/ˈælɚdʒi/
+injury,chấn thương,The player recovers from a leg injury.,Cầu thủ hồi phục sau chấn thương chân.,health,INTERMEDIATE,noun,/ˈɪndʒɚi/
+wound,vết thương,The nurse examines the wound.,Điều dưỡng kiểm tra vết thương.,health,INTERMEDIATE,noun,/wund/
+bandage,băng y tế,The nurse puts a bandage on his hand.,Điều dưỡng băng bàn tay cho anh ấy.,health,INTERMEDIATE,noun,/ˈbændɪdʒ/
+treatment,sự điều trị; phương pháp điều trị,The doctor explains the treatment.,Bác sĩ giải thích phương pháp điều trị.,health,INTERMEDIATE,noun,/ˈtɹitmənt/
+exercise,việc tập thể dục; bài tập,Walking is my favorite exercise.,Đi bộ là hình thức tập thể dục yêu thích của tôi.,health,INTERMEDIATE,noun,/ˈɛksɚˌsaɪz/
+diet,chế độ ăn,The doctor asks about her diet.,Bác sĩ hỏi về chế độ ăn của cô ấy.,health,INTERMEDIATE,noun,/ˈdaɪət/
+rest,sự nghỉ ngơi,"After the journey, we need some rest.","Sau hành trình, chúng tôi cần nghỉ ngơi.",health,INTERMEDIATE,noun,/ɹɛst/
+appointment,cuộc hẹn,I have an appointment with the dentist.,Tôi có lịch hẹn với nha sĩ.,health,INTERMEDIATE,noun,/əˈpɔɪntmənt/
+symptom,triệu chứng,He describes each symptom clearly.,Anh ấy mô tả rõ từng triệu chứng.,health,INTERMEDIATE,noun,/ˈsɪmptəm/
+infection,sự nhiễm trùng,The doctor checks for an infection.,Bác sĩ kiểm tra tình trạng nhiễm trùng.,health,INTERMEDIATE,noun,/ˌɪnˈfɛkʃən/
+recovery,sự hồi phục,Her recovery takes several weeks.,Quá trình hồi phục của cô ấy kéo dài vài tuần.,health,INTERMEDIATE,noun,/ɹɪˈkʌvɹi/
+vitamin,vitamin,The lesson explains the role of each vitamin.,Bài học giải thích vai trò của từng loại vitamin.,health,INTERMEDIATE,noun,/ˈvaɪtəmən/
+pharmacy,nhà thuốc,There is a pharmacy near the hospital.,Có một nhà thuốc gần bệnh viện.,health,INTERMEDIATE,noun,/ˈfɑɹməsi/
+ambulance,xe cứu thương,An ambulance arrives at the scene.,Một xe cứu thương đến hiện trường.,health,INTERMEDIATE,noun,/ˈæmbjələns/
+emergency,tình huống khẩn cấp,Keep this number for an emergency.,Hãy giữ số này để dùng trong tình huống khẩn cấp.,health,INTERMEDIATE,noun,/ɪˈmɝdʒənsi/
+vaccine,vắc xin,The nurse records the vaccine name.,Điều dưỡng ghi lại tên vắc xin.,health,INTERMEDIATE,noun,/ˌvækˈsin/
+technology,công nghệ,Technology changes the way we learn.,Công nghệ thay đổi cách chúng ta học.,technology,INTERMEDIATE,noun,/tɛkˈnɑlədʒi/
+internet,mạng Internet,The internet connection is slow today.,Hôm nay kết nối Internet chậm.,technology,INTERMEDIATE,noun,/ˈɪntɚˌnɛt/
+website,trang web,This website offers language lessons.,Trang web này cung cấp các bài học ngôn ngữ.,technology,INTERMEDIATE,noun,/ˈwɛbˌsaɪt/
+browser,trình duyệt,Open the link in your browser.,Hãy mở liên kết trong trình duyệt.,technology,INTERMEDIATE,noun,/ˈbɹaʊzɚ/
+email,thư điện tử,I send an email to my teacher.,Tôi gửi thư điện tử cho giáo viên.,technology,INTERMEDIATE,noun,/iˈmeɪl/
+message,tin nhắn,She leaves a message for her friend.,Cô ấy để lại tin nhắn cho bạn.,technology,INTERMEDIATE,noun,/ˈmɛsədʒ/
+password,mật khẩu,Do not share your password.,Đừng chia sẻ mật khẩu của bạn.,technology,INTERMEDIATE,noun,/ˈpæˌswɝd/
+account,tài khoản,I create an account to save my progress.,Tôi tạo tài khoản để lưu tiến độ.,technology,INTERMEDIATE,noun,/əˈkaʊnt/
+screen,màn hình,The words appear on the screen.,Các từ xuất hiện trên màn hình.,technology,INTERMEDIATE,noun,/skɹin/
+keyboard,bàn phím,My keyboard has a broken key.,Bàn phím của tôi có một phím bị hỏng.,technology,INTERMEDIATE,noun,/ˈkiˌbɔɹd/
+laptop,máy tính xách tay,She brings her laptop to class.,Cô ấy mang máy tính xách tay đến lớp.,technology,INTERMEDIATE,noun,/ˈlæpˌtɑp/
+tablet,máy tính bảng,He reads a book on his tablet.,Anh ấy đọc sách trên máy tính bảng.,technology,INTERMEDIATE,noun,/ˈtæblət/
+camera,máy ảnh; camera,The camera captures a clear picture.,Máy ảnh chụp được một bức ảnh rõ nét.,technology,INTERMEDIATE,noun,/ˈkæmɚə/
+photo,bức ảnh,This photo shows our old school.,Bức ảnh này cho thấy ngôi trường cũ của chúng tôi.,technology,INTERMEDIATE,noun,/ˈfoʊˌtoʊ/
+video,đoạn phim; video,We watch a short video about animals.,Chúng tôi xem một video ngắn về động vật.,technology,INTERMEDIATE,noun,/ˈvɪdioʊ/
+file,tệp tin,Save the file before closing the program.,Hãy lưu tệp trước khi đóng chương trình.,technology,INTERMEDIATE,noun,/faɪl/
+folder,thư mục,Put the photos in a new folder.,Hãy đặt ảnh vào một thư mục mới.,technology,INTERMEDIATE,noun,/ˈfoʊldɚ/
+software,phần mềm,The software helps us learn vocabulary.,Phần mềm giúp chúng tôi học từ vựng.,technology,INTERMEDIATE,noun,/ˈsɔfˌtwɛɹ/
+hardware,phần cứng,The technician checks the computer hardware.,Kỹ thuật viên kiểm tra phần cứng máy tính.,technology,INTERMEDIATE,noun,/ˈhɑɹˌdwɛɹ/
+application,ứng dụng,This application works without the internet.,Ứng dụng này hoạt động khi không có Internet.,technology,INTERMEDIATE,noun,/ˌæpləˈkeɪʃən/
+download,việc tải xuống; bản tải xuống,The download takes two minutes.,Việc tải xuống mất hai phút.,technology,INTERMEDIATE,noun,/ˈdaʊnˌloʊd/
+upload,việc tải lên,The upload stops when the connection fails.,Việc tải lên dừng khi kết nối bị lỗi.,technology,INTERMEDIATE,noun,/ˈʌˌploʊd/
+network,mạng lưới; mạng máy tính,Our school has a wireless network.,Trường chúng tôi có mạng không dây.,technology,INTERMEDIATE,noun,/ˈnɛˌtwɝk/
+robot,rô bốt,The robot moves a box across the room.,Rô bốt di chuyển chiếc hộp qua căn phòng.,technology,INTERMEDIATE,noun,/ˈɹoʊˌbɑt/
+battery,pin; ắc quy,My phone battery is almost empty.,Pin điện thoại của tôi gần hết.,technology,INTERMEDIATE,noun,/ˈbætɚi/
+analysis,sự phân tích,The report includes an analysis of the results.,Báo cáo bao gồm phần phân tích kết quả.,academic,ADVANCED,noun,/əˈnæləsəs/
+evidence,bằng chứng,We need evidence to support this claim.,Chúng ta cần bằng chứng để hỗ trợ nhận định này.,academic,ADVANCED,noun,/ˈɛvədəns/
+hypothesis,giả thuyết,The team tests a new hypothesis.,Nhóm kiểm tra một giả thuyết mới.,academic,ADVANCED,noun,/haɪˈpɑθəsəs/
+methodology,phương pháp nghiên cứu,The paper explains its methodology clearly.,Bài báo giải thích rõ phương pháp nghiên cứu.,academic,ADVANCED,noun,/ˌmɛθəˈdɑlədʒi/
+assessment,sự đánh giá,The assessment measures reading skills.,Bài đánh giá đo lường kỹ năng đọc.,academic,ADVANCED,noun,/əˈsɛsmənt/
+evaluation,sự đánh giá; quá trình đánh giá,The evaluation compares three learning methods.,Quá trình đánh giá so sánh ba phương pháp học.,academic,ADVANCED,noun,/ɪˌvæljuˈeɪʃən/
+implementation,sự triển khai,The implementation requires careful planning.,Việc triển khai đòi hỏi lập kế hoạch cẩn thận.,academic,ADVANCED,noun,/ˌɪmpləmɛnˈteɪʃən/
+innovation,sự đổi mới,Innovation can improve public services.,Sự đổi mới có thể cải thiện dịch vụ công.,academic,ADVANCED,noun,/ˌɪnəˈveɪʃən/
+sustainability,tính bền vững,The project focuses on environmental sustainability.,Dự án tập trung vào tính bền vững về môi trường.,academic,ADVANCED,noun,/səˌsteɪnəˈbɪlɪti/
+biodiversity,đa dạng sinh học,The forest is important for biodiversity.,Khu rừng có vai trò quan trọng đối với đa dạng sinh học.,academic,ADVANCED,noun,/ˌbaɪoʊdaɪˈvɝsəti/
+conservation,sự bảo tồn,The group supports wildlife conservation.,Nhóm ủng hộ việc bảo tồn động vật hoang dã.,academic,ADVANCED,noun,/ˌkɑnsɚˈveɪʃən/
+infrastructure,cơ sở hạ tầng,The city invests in transport infrastructure.,Thành phố đầu tư vào cơ sở hạ tầng giao thông.,academic,ADVANCED,noun,/ˌɪnfɹəˈstɹʌktʃɚ/
+entrepreneurship,hoạt động khởi nghiệp,The course introduces students to entrepreneurship.,Khóa học giới thiệu hoạt động khởi nghiệp cho sinh viên.,academic,ADVANCED,noun,/ˌɑntɹəpɹəˈnɝʃɪp/
+productivity,năng suất,Better tools can increase productivity.,Công cụ tốt hơn có thể nâng cao năng suất.,academic,ADVANCED,noun,/ˌpɹoʊdəkˈtɪvəti/
+collaboration,sự hợp tác,Collaboration helps the team solve problems.,Sự hợp tác giúp nhóm giải quyết vấn đề.,academic,ADVANCED,noun,/kəˌlæbɚˈeɪʃən/
+negotiation,sự đàm phán,The negotiation continues into the afternoon.,Cuộc đàm phán tiếp tục đến buổi chiều.,academic,ADVANCED,noun,/nɪˌɡoʊʃiˈeɪʃən/
+accountability,trách nhiệm giải trình,Clear records improve accountability.,Hồ sơ rõ ràng nâng cao trách nhiệm giải trình.,academic,ADVANCED,noun,/əˌkaʊntəˈbɪlɪti/
+transparency,tính minh bạch,The organization values financial transparency.,Tổ chức coi trọng tính minh bạch tài chính.,academic,ADVANCED,noun,/tɹænˈspɛɹənsi/
+efficiency,hiệu suất; tính hiệu quả,The new system improves energy efficiency.,Hệ thống mới cải thiện hiệu quả sử dụng năng lượng.,academic,ADVANCED,noun,/ɪˈfɪʃənsi/
+reliability,độ tin cậy,We test the reliability of the service.,Chúng tôi kiểm tra độ tin cậy của dịch vụ.,academic,ADVANCED,noun,/ɹiˌlaɪəˈbɪləti/
+accessibility,khả năng tiếp cận,The design improves accessibility for all users.,Thiết kế cải thiện khả năng tiếp cận cho mọi người dùng.,academic,ADVANCED,noun,/ˌæksɛsəˈbɪlɪti/
+confidentiality,tính bảo mật,The policy protects the confidentiality of records.,Chính sách bảo vệ tính bảo mật của hồ sơ.,academic,ADVANCED,noun,/ˌkɑnfəˌdɛnʃiˈæləti/
+algorithm,thuật toán,The algorithm sorts words by difficulty.,Thuật toán sắp xếp từ theo độ khó.,academic,ADVANCED,noun,/ˈælɡɚˌɪðəm/
+encryption,sự mã hóa,Encryption protects data during transmission.,Mã hóa bảo vệ dữ liệu trong quá trình truyền.,academic,ADVANCED,noun,/ɛnˈkɹɪpʃən/
+optimization,sự tối ưu hóa,The optimization reduces the time needed.,Việc tối ưu hóa giảm thời gian cần thiết.,academic,ADVANCED,noun,/ɑptəməˈzeɪʃən/

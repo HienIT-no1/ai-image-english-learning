@@ -1,0 +1,55 @@
+{
+  "production_writes": false,
+  "production_sequences_used": false,
+  "tested_sql_sha256": "c9f3d7fefa96d712de489ce97709ea2bed233cf63d08f2085cd32f54177a6d6d",
+  "tested_dataset_sha256": "d825867c3075329b5769f6c8a821989aabe15ee659eca752cefd4c077ffc47c6",
+  "database": "english_learning",
+  "checked_at": "2026-10-22 00:34:40.261743+07:00",
+  "current_catalog": {
+    "vocabularies": 103,
+    "topics": 6,
+    "vocabulary_meanings": 100,
+    "vocabulary_examples": 6,
+    "vocabulary_topics": 103
+  },
+  "existing_words_covered": 103,
+  "words_to_add": 422,
+  "existing_words_outside_pack": [],
+  "existing_level_differences_preserved": [
+    {
+      "word": "bank",
+      "existing": "INTERMEDIATE",
+      "pack": "BEGINNER"
+    }
+  ],
+  "cases": {
+    "existing_catalog_copy": {
+      "after_first_import": {
+        "vocabularies": 525,
+        "topics": 21,
+        "vocabulary_meanings": 526,
+        "vocabulary_examples": 531,
+        "vocabulary_topics": 525
+      },
+      "complete_pack_words": 525,
+      "second_import_identical": true,
+      "nonempty_existing_fields_preserved": true,
+      "old_ids_preserved": true
+    },
+    "empty_catalog": {
+      "after_first_import": {
+        "vocabularies": 525,
+        "topics": 21,
+        "vocabulary_meanings": 525,
+        "vocabulary_examples": 525,
+        "vocabulary_topics": 525
+      },
+      "complete_pack_words": 525,
+      "second_import_identical": true,
+      "nonempty_existing_fields_preserved": true,
+      "old_ids_preserved": true
+    }
+  },
+  "temporary_schemas_removed": true,
+  "status": "passed"
+}

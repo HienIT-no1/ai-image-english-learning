@@ -1,0 +1,11 @@
+{
+  "source_sha256": "aaf7d28928788c0614da1a5daf110e962b97f83fea4cdb78ed1cf2f288c260ca",
+  "words": 799,
+  "source_entries": 800,
+  "printed_entries": 1600,
+  "paired_pages_identical": true,
+  "tests": 10,
+  "sql_sha256": "792b44efe976cbd9879e1299cfa270af58c58102aaaa2d7e98348ec41a21e186",
+  "all_fields_present": true,
+  "maximum_pos_length": 21
+}

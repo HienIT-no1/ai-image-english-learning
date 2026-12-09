@@ -1,4 +1,4 @@
-# LensLearn — Android + Python + PostgreSQL
+# LensLearn — Android + Next.js + Python + PostgreSQL
 
 Ứng dụng học từ vựng tiếng Anh. Android viết bằng Kotlin, backend dùng FastAPI/SQLAlchemy, database dùng PostgreSQL. Những chức năng đã nối server sử dụng dữ liệu thật trong PostgreSQL.
 
@@ -23,6 +23,14 @@ Quiz hình ảnh hiện dùng **biểu tượng và nghĩa tiếng Việt**, ch�
 
 ## 2. Cấu trúc dự án và trách nhiệm
 
+Frontend web Next.js nằm tại **`web/`**, cùng cấp với `backend/` và `frontend/` Android. Xem [hướng dẫn web](web/README.md). Các bộ dữ liệu và công cụ nhập từ nằm trong `data/`.
+
+Mở web từ thư mục gốc dự án:
+
+```powershell
+.\web\Start-Web.ps1 -Production
+```
+
 ```text
 ai-image-english-learning/
 ├── backend/
@@ -38,7 +46,12 @@ ai-image-english-learning/
 │   ├── tests/                   # Kiểm thử API với PostgreSQL tạm
 │   ├── seed_demo.py             # Thêm từ mẫu cho database mới
 │   └── .env.example             # Mẫu cấu hình; .env thật không đưa lên Git
-└── frontend/
+├── web/                        # Frontend web Next.js
+│   ├── src/app/                 # Trang, CSS và lớp kết nối API
+│   ├── src/components/          # Giao diện học, từ vựng, Quiz, quản trị
+│   └── Start-Web.ps1            # Khởi động web và backend nếu cần
+├── data/                       # Bộ từ vựng, nguồn và công cụ nhập
+└── frontend/                   # Ứng dụng Android
     ├── app/src/main/java/com/example/englishlearningapp/
     │   ├── MainActivity.kt      # Khởi tạo repository, phiên, điều hướng, TTS
     │   ├── ui/                  # Màn hình và các trạng thái tải/lỗi/thử lại

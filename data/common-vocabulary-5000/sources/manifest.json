@@ -1,0 +1,63 @@
+{
+  "dictionary_page": "https://kaikki.org/viwiktionary/rawdata.html",
+  "dictionary_index": "https://kaikki.org/viwiktionary/",
+  "frequency_repository": "https://github.com/hermitdave/FrequencyWords",
+  "frequency_revision": "525f9b560de45753a5ea01069454e72e9aa541c6",
+  "files": [
+    {
+      "file": "viwiktionary.jsonl.gz",
+      "url": "https://kaikki.org/viwiktionary/raw-wiktextract-data.jsonl.gz",
+      "bytes": 34422366,
+      "headers": {
+        "ETag": "\"6ae98980-20d3e5e\"",
+        "Last-Modified": "Tue, 03 Nov 2026 07:13:04 GMT",
+        "Content-Length": "34422366"
+      },
+      "sha256": "1f0abd21982660b5fc2eff5eb3fbacbed2d9fe8f476af794dbed0d927ffb8187"
+    },
+    {
+      "file": "en_50k.txt",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/en/en_50k.txt",
+      "bytes": 622749,
+      "headers": {
+        "ETag": "\"d708015c3acc0e99907078d657a9b3152cf29f511844970a77aa2481237dedbf\"",
+        "Last-Modified": null,
+        "Content-Length": "622749"
+      },
+      "sha256": "5351ff405b1126ef555791dd4d9798a48e3e9a501a9fc481a9da957752cfb458"
+    },
+    {
+      "file": "frequency-README.txt",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md",
+      "bytes": 913,
+      "headers": {
+        "ETag": "\"f089bc04fa6a9e4e856420c4f78663c2568efd52f9c879f80605169fd61c55ea\"",
+        "Last-Modified": null,
+        "Content-Length": "913"
+      },
+      "sha256": "a92fcc50e27f7b2d5860ec1c1ce794dc4c892d945bfa4c8c3136cdfd213ee710"
+    },
+    {
+      "file": "frequency-code-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/LICENSE",
+      "bytes": 1068,
+      "headers": {
+        "ETag": "\"585b9a0564f5970897132f559eaab20876c7a725342adee080d8d405c54269fb\"",
+        "Last-Modified": null,
+        "Content-Length": "1068"
+      },
+      "sha256": "e08d916cc953f85f7dfa0df530f6d7931f14ce804d053602662d8649b5fac829"
+    },
+    {
+      "file": "CC-BY-SA-4.0.txt",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "bytes": 20138,
+      "headers": {
+        "ETag": "W/\"4eaa-6051c4db0ce51-gzip\"",
+        "Last-Modified": "Mon, 11 Sep 2023 21:49:40 GMT",
+        "Content-Length": null
+      },
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    }
+  ]
+}
