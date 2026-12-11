@@ -116,7 +116,7 @@ export default function LensLearnApp() {
           {pathname==='/quiz'&&<RequireLogin><QuizPage key={user?.user_id}/></RequireLogin>}
           {pathname==='/tien-do'&&<RequireLogin><ProgressPage/></RequireLogin>}
           {pathname==='/ho-so'&&<RequireLogin><ProfilePage key={user?.user_id}/></RequireLogin>}
-          {pathname==='/nhan-dien'&&<RecognitionPage/>}
+          {pathname==='/nhan-dien'&&<RecognitionPage key={user?.user_id ?? 'guest'}/>}
           {pathname==='/tro-choi'&&<RequireLogin><GamePage key={user?.user_id}/></RequireLogin>}
           {pathname==='/quan-tri'&&<RequireLogin><AdminPage/></RequireLogin>}
           {pathname==='/thong-bao'&&<RequireLogin><NotificationsPage/></RequireLogin>}

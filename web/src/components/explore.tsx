@@ -2,15 +2,31 @@
 
 import {useCallback,useEffect,useLayoutEffect,useRef,useState} from 'react';
 import Link from 'next/link';
-import {Camera, Upload, ScanLine, LoaderCircle, ImagePlus, X, Play, Pause, Heart, Trophy, RotateCcw, Keyboard, Check, Volume2} from 'lucide-react';
+import {Camera, Upload, ScanLine, LoaderCircle, ImagePlus, X, Play, Pause, Heart, Trophy, RotateCcw, Keyboard, Check, Volume2, History} from 'lucide-react';
 import {api,meaning,ApiError} from '@/lib/api';
-import type {DetectionResult,Game} from '@/lib/types';
+import type {Detection,DetectionResult,Game} from '@/lib/types';
 import {DefensePage} from './defense';
 import {AudioButton,Empty,ErrorNotice,Loading,PageHeading,useApp} from './shared';
 
+type RecognitionEntry = {
+  id: string;
+  detectedAt: string;
+  vocabulary: Detection['vocabulary'];
+  confidence: number;
+};
+
+function readRecognitionHistory(key: string): RecognitionEntry[] {
+  const entries = JSON.parse(localStorage.getItem(key) ?? '[]');
+  return Array.isArray(entries) ? entries : [];
+}
+
 export function RecognitionPage(){
-  const {notify,words,detail}=useApp();
+  const {words,detail,user}=useApp();
   const [live,setLive]=useState(true);
+  const historyKey = user ? `lenslearn:recognition-history:${user.user_id}` : null;
+  const [showHistory, setShowHistory] = useState(false);
+  const [history, setHistory] = useState<RecognitionEntry[]>([]);
+  const [historyError, setHistoryError] = useState('');
   const [file,setFile]=useState<File|null>(null),[preview,setPreview]=useState(''),[result,setResult]=useState<DetectionResult|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[camera,setCamera]=useState(false),[confidence,setConfidence]=useState(60);
   const cameraGeneration=useRef(0);
   const stream=useRef<MediaStream|null>(null),video=useRef<HTMLVideoElement>(null),fileInput=useRef<HTMLInputElement>(null);
@@ -69,10 +85,66 @@ export function RecognitionPage(){
   };
   const detect=async()=>{
     if(!file||busy)return;setBusy(true);setError('');setResult(null);
-    try{const form=new FormData();form.append('file',file);const r=await api<DetectionResult>(`ai/detect/realtime?conf=${confidence/100}`,{method:'POST',body:form});setResult(r);}
+    try {
+      const form = new FormData();
+      form.append('file', file);
+      const response = await api<DetectionResult>(`ai/detect/realtime?conf=${confidence/100}`, {method:'POST',body:form});
+      setResult(response);
+      if (historyKey && response.detections.length) {
+        const detectedAt = new Date().toISOString();
+        const unique = new Map<string, Detection>();
+        for (const detection of response.detections) {
+          const key = detection.vocabulary.word.trim().toLowerCase();
+          if ((unique.get(key)?.confidence ?? -1) < detection.confidence) unique.set(key, detection);
+        }
+        const entries = [...unique.values()].map(({vocabulary, confidence}, index) => ({
+          id: `${detectedAt}:${index}`, detectedAt, vocabulary, confidence,
+        }));
+        try {
+          const updated = [...entries, ...readRecognitionHistory(historyKey)].slice(0, 50);
+          localStorage.setItem(historyKey, JSON.stringify(updated));
+          setHistory(updated);
+          setHistoryError('');
+        } catch {
+          setHistoryError('Trình duyệt không lưu được lịch sử lần nhận diện này.');
+        }
+      }
+    }
     catch(e){setError((e as Error).message);}finally{setBusy(false);}
   };
-  return <><PageHeading eyebrow="SEE IT. LEARN IT." title="Thế giới là lớp học của bạn" description="Chụp hoặc chọn một hình ảnh. Khám phá những từ tiếng Anh ngay quanh mình."/>
+  const toggleHistory = () => {
+    if (!showHistory && historyKey) {
+      try { setHistory(readRecognitionHistory(historyKey)); }
+      catch { setHistoryError('Trình duyệt không đọc được lịch sử nhận diện.'); }
+    }
+    setShowHistory(!showHistory);
+  };
+  return <><PageHeading eyebrow="SEE IT. LEARN IT." title="Thế giới là lớp học của bạn" description="Chụp hoặc chọn một hình ảnh. Khám phá những từ tiếng Anh ngay quanh mình." action={
+    <button type="button" className="button secondary" aria-expanded={showHistory} aria-controls="recognition-history" onClick={toggleHistory}>
+      <History size={18}/>{showHistory ? 'Ẩn lịch sử nhận diện' : 'Lịch sử nhận diện'}
+    </button>
+  }/>
+    <section id="recognition-history" className="panel image-workspace" style={{marginBottom:24}} hidden={!showHistory}>
+      <div className="section-heading"><h2>Lịch sử nhận diện</h2>{historyKey && <span className="count-pill">{history.length} lượt gặp từ</span>}</div>
+      {historyKey ? <>
+        <p className="muted">Tối đa 50 kết quả gần nhất trên trình duyệt này.</p>
+        <ErrorNotice message={historyError}/>
+        {history.length ? <div className="detection-list" style={{maxHeight:480,overflowY:'auto'}} tabIndex={0} aria-label="Các từ đã nhận diện">{history.map(entry => {
+          const word = words.find(item => item.vocabulary_id === entry.vocabulary.vocabulary_id);
+          return <article className="detection-card" key={entry.id}>
+            <div className="detection-card-heading">
+              <time className="muted" dateTime={entry.detectedAt}>{new Date(entry.detectedAt).toLocaleString('vi-VN')}</time>
+              <AudioButton text={entry.vocabulary.word}/>
+            </div>
+            <h3>{entry.vocabulary.word}</h3>
+            <p>{[entry.vocabulary.ipa, entry.vocabulary.meaning_vi].filter(Boolean).join(' · ') || 'Chưa có nghĩa trong kho'}</p>
+            <small className="muted">Độ tin cậy {Math.round(entry.confidence * 100)}%</small>
+            {word && <button type="button" className="button small secondary full" onClick={()=>detail(word)}>Xem từ & lưu vào bộ sưu tập</button>}
+          </article>;
+        })}</div> : <Empty title="Chưa có từ đã nhận diện" description="Chọn hoặc chụp ảnh rồi bấm Khám phá từ trong ảnh để bắt đầu."/>}
+      </> : <Empty title="Đăng nhập để lưu lịch sử" description="Các từ bạn nhận diện sau khi đăng nhập sẽ xuất hiện ở đây."
+        action={<Link className="button primary" href="/dang-nhap">Đăng nhập</Link>}/>}
+    </section>
     <div className="recognition-grid"><section className="panel image-workspace"><div className="section-heading"><h2>Một hình ảnh, nhiều khám phá</h2><span className="tag"><ScanLine size={15}/>Nhận diện vật thể</span></div>
       <div className={`image-dropzone ${preview||camera?'has-image':''}`} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();if(!busy)select(e.dataTransfer.files[0]);}}>
         {camera?<div className="detection-image" style={{width:'100%',position:'relative'}}><video ref={video} playsInline muted style={{display:'block',width:'100%',height:'auto',maxHeight:'none'}}/>{result?.detections.map((d,i)=><div key={i} className="detection-box" style={{left:`${d.box.x1/result.image_width*100}%`,top:`${d.box.y1/result.image_height*100}%`,width:`${(d.box.x2-d.box.x1)/result.image_width*100}%`,height:`${(d.box.y2-d.box.y1)/result.image_height*100}%`}}><span>{d.vocabulary.word} {Math.round(d.confidence*100)}%</span></div>)}</div>:preview?<div className="detection-image"><img src={preview} alt="Ảnh bạn chọn để học từ vựng"/>{result?.detections.map((d,i)=><div key={i} className="detection-box" style={{left:`${d.box.x1/result.image_width*100}%`,top:`${d.box.y1/result.image_height*100}%`,width:`${(d.box.x2-d.box.x1)/result.image_width*100}%`,height:`${(d.box.y2-d.box.y1)/result.image_height*100}%`}}><span>{d.vocabulary.word} {Math.round(d.confidence*100)}%</span></div>)}</div>:<><div className="scan-frame"><ImagePlus size={52}/><span/></div><h3>Bắt đầu từ một điều quen thuộc</h3><p>Kéo thả ảnh vào đây hoặc chọn từ thiết bị.<br/>Ảnh rõ nét giúp nhận diện tốt hơn.</p><span className="muted">Ảnh JPG, PNG hoặc WebP · Tối đa 10 MB</span></>}
@@ -80,7 +152,7 @@ export function RecognitionPage(){
       <input ref={fileInput} type="file" accept="image/*" className="sr-only" aria-label="Chọn ảnh nhận diện" onChange={e=>select(e.target.files?.[0])}/>
       <div className="image-actions">{camera?<><button className="button secondary" onClick={()=>{setLive(v=>!v);setResult(null);}}>{live?'Dừng nhận diện liên tục':'Bật nhận diện liên tục'}</button><button className="button primary" onClick={()=>void capture()}><Camera size={18}/>Chụp ảnh này</button><button className="button secondary" onClick={stopCamera}><X size={18}/>Tắt camera</button></>:<><button className="button secondary" disabled={busy} onClick={()=>void openCamera()}><Camera size={18}/>Mở camera</button><button className="button secondary" disabled={busy} onClick={()=>fileInput.current?.click()}><Upload size={18}/>Chọn ảnh</button></>}</div>
       <label className="confidence-label">Độ tin cậy tối thiểu <strong>{confidence}%</strong><input type="range" min={20} max={90} step={5} disabled={busy} value={confidence} onChange={e=>setConfidence(Number(e.target.value))}/></label>
-      <ErrorNotice message={error} retry={file?()=>void detect():undefined}/><button className="button primary full" disabled={!file||busy||camera} onClick={()=>void detect()}>{busy?<LoaderCircle size={19} className="spin"/>:<ScanLine size={19}/>} {busy?'Đang khám phá hình ảnh…':'Khám phá từ trong ảnh'}</button><p className="image-privacy">Ảnh được gửi đến máy chủ để nhận diện. Luồng xem trước này không lưu ảnh vào lịch sử hay tạo từ mới.</p>
+      <ErrorNotice message={error} retry={file?()=>void detect():undefined}/><button className="button primary full" disabled={!file||busy||camera} onClick={()=>void detect()}>{busy?<LoaderCircle size={19} className="spin"/>:<ScanLine size={19}/>} {busy?'Đang khám phá hình ảnh…':'Khám phá từ trong ảnh'}</button><p className="image-privacy">Ảnh được gửi đến máy chủ để nhận diện. Khi đăng nhập, web lưu thông tin các từ tìm thấy trên trình duyệt này.</p>
     </section><section className="panel recognition-results"><div className="section-heading"><h2>Những từ bạn tìm thấy</h2>{result&&<span className="count-pill">{result.count} vật thể</span>}</div>
       {busy?<Loading text="Đang tìm những điều thú vị trong ảnh…"/>:result?.detections.length?<div className="detection-list">{result.detections.map((d,i)=>{const word=words.find(w=>w.vocabulary_id===d.vocabulary.vocabulary_id);return <div className="detection-card" key={i}><div className="detection-card-heading"><span className="detected-tag">{Math.round(d.confidence*100)}% phù hợp</span><AudioButton text={d.vocabulary.word}/></div><h3>{d.vocabulary.word}</h3><p>{d.vocabulary.meaning_vi||'Chưa có nghĩa trong kho'}</p>{word?<button className="button small secondary full" onClick={()=>detail(word)}>Xem từ & lưu vào bộ sưu tập</button>:<small className="muted">Nhãn nhận diện: {d.label}</small>}</div>;})}</div>:<Empty title={result?'Chưa tìm thấy vật thể phù hợp':'Mỗi bức ảnh là một bài học'} description={result?'Thử ảnh rõ hơn hoặc giảm ngưỡng tin cậy.':'Kết quả nhận diện sẽ xuất hiện tại đây. Bạn có thể nghe phát âm và khám phá từng từ.'}/>}
       <div className="photo-tip"><span>✦</span><div><strong>Mẹo nhỏ cho bạn</strong><p>Chọn đồ vật rõ ràng, đủ ánh sáng và ít bị che khuất để nhận diện tốt hơn.</p></div></div>
