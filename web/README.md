@@ -57,7 +57,8 @@ Không đặt URL PostgreSQL, mật khẩu database hay JWT secret vào frontend
 - Quiz 5 chế độ; backend tạo câu/chấm điểm; khôi phục bài đang làm sau tải lại.
 - Bắn chữ theo ngẫu nhiên, chủ đề hoặc bộ từ cá nhân; tạm dừng, khôi phục màn,
   lưu điểm, chơi lại và đi tiếp qua API trò chơi hiện tại.
-- Nhận diện ảnh thật qua `/ai/detect/realtime`: camera, chọn/kéo thả ảnh,
+- Phòng tuyến từ vựng trong Trò chơi: 4 đường, Luyện gõ/Luyện nhớ, boss ba lớp mỗi màn 5, làm chậm, phục hồi và lưu kết quả qua API dùng chung Android.
+- Nhận diện ảnh thật qua `/ai/detect/realtime`: camera liên tục, chọn/kéo thả ảnh,
   ngưỡng tin cậy và hộp nhận diện. Luồng này không lưu ảnh vào lịch sử.
 - Phát âm bằng SpeechSynthesis của trình duyệt; phụ thuộc giọng tiếng Anh có sẵn.
 - Tiến độ, biểu đồ ngày, SRS và thông báo trong ứng dụng.
@@ -132,5 +133,5 @@ do backend quản lý. Không thể dùng static export cho lớp `/api` và coo
 
 Camera yêu cầu HTTPS hoặc localhost và quyền của người dùng. Nhận diện cần các
 model/thư viện AI phía backend hoạt động. Chế độ nhận diện ảnh lưu lịch sử,
-trò Word Defense, quản lý khóa/xóa người dùng và các bảng phân tích admin nâng cao
+quản lý khóa/xóa người dùng và các bảng phân tích admin nâng cao
 chưa có giao diện trong bản web này; app Android và các API hiện có được giữ nguyên.

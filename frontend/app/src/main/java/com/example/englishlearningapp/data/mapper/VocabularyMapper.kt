@@ -25,6 +25,8 @@ fun VocabularyDto.toWord(): Word {
         topic = topics.firstOrNull()?.topicId?.toString() ?: "all",
 
         symbol = mapOf("cat" to "🐱","dog" to "🐶","apple" to "🍎","car" to "🚗","computer" to "💻","bank" to "🏦","rain" to "🌧️")[word.lowercase()] ?: topics.firstOrNull()?.symbol ?: "📘",
-        topicIds = topics.map { it.topicId.toString() }
+        topicIds = topics.map { it.topicId.toString() },
+        meanings = meanings,
+        examples = examples
     )
 }

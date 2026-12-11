@@ -1,19 +1,55 @@
 'use client';
 
-import {useCallback,useEffect,useRef,useState} from 'react';
+import {useCallback,useEffect,useLayoutEffect,useRef,useState} from 'react';
 import Link from 'next/link';
 import {Camera, Upload, ScanLine, LoaderCircle, ImagePlus, X, Play, Pause, Heart, Trophy, RotateCcw, Keyboard, Check, Volume2} from 'lucide-react';
 import {api,meaning,ApiError} from '@/lib/api';
 import type {DetectionResult,Game} from '@/lib/types';
+import {DefensePage} from './defense';
 import {AudioButton,Empty,ErrorNotice,Loading,PageHeading,useApp} from './shared';
 
 export function RecognitionPage(){
   const {notify,words,detail}=useApp();
+  const [live,setLive]=useState(true);
   const [file,setFile]=useState<File|null>(null),[preview,setPreview]=useState(''),[result,setResult]=useState<DetectionResult|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[camera,setCamera]=useState(false),[confidence,setConfidence]=useState(60);
+  const cameraGeneration=useRef(0);
   const stream=useRef<MediaStream|null>(null),video=useRef<HTMLVideoElement>(null),fileInput=useRef<HTMLInputElement>(null);
-  const stopCamera=useCallback(()=>{stream.current?.getTracks().forEach(t=>t.stop());stream.current=null;setCamera(false);},[]);
-  useEffect(()=>()=>{stream.current?.getTracks().forEach(t=>t.stop());},[]);
+  const stopCamera=useCallback(()=>{cameraGeneration.current++;setResult(null);stream.current?.getTracks().forEach(t=>t.stop());stream.current=null;setCamera(false);},[]);
+  useEffect(()=>()=>{cameraGeneration.current++;stream.current?.getTracks().forEach(t=>t.stop());},[]);
   useEffect(()=>{if(camera&&video.current&&stream.current){video.current.srcObject=stream.current;void video.current.play();}},[camera]);
+  useEffect(() => {
+    if (!camera || !live) return;
+    let stopped = false;
+    const generation = cameraGeneration.current;
+    let timer: ReturnType<typeof setTimeout>;
+    const controller = new AbortController();
+    const scan = async () => {
+      try {
+        const v = video.current;
+        if (!document.hidden && v && v.readyState >= 2 && v.videoWidth) {
+          const scale = Math.min(1, 640 / Math.max(v.videoWidth, v.videoHeight));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(v.videoWidth * scale);
+          canvas.height = Math.round(v.videoHeight * scale);
+          canvas.getContext('2d')?.drawImage(v, 0, 0, canvas.width, canvas.height);
+          const blob = await new Promise<Blob|null>(resolve => canvas.toBlob(resolve, 'image/jpeg', .75));
+          if (blob && !stopped) {
+            const form = new FormData();
+            form.append('file', blob, 'frame.jpg');
+            const response = await api<DetectionResult>(`ai/detect/realtime?conf=${confidence/100}`,
+              {method: 'POST', body: form, signal: controller.signal});
+            if (!stopped && generation === cameraGeneration.current) { setResult(response); setError(''); }
+          }
+        }
+      } catch (e) {
+        if (!stopped) { setError((e as Error).message); setLive(false); }
+      } finally {
+        if (!stopped) timer = setTimeout(() => void scan(), 300);
+      }
+    };
+    void scan();
+    return () => { stopped = true; controller.abort(); clearTimeout(timer); };
+  }, [camera, live, confidence]);
   useEffect(()=>{if(!file){setPreview('');return;}const url=URL.createObjectURL(file);setPreview(url);return()=>URL.revokeObjectURL(url);},[file]);
   const select=(f:File|undefined)=>{
     if(!f)return;if(!f.type.startsWith('image/')){setError('Hãy chọn một file ảnh.');return;}
@@ -22,7 +58,8 @@ export function RecognitionPage(){
   };
   const openCamera=async()=>{
     setError('');
-    try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Camera cần HTTPS hoặc địa chỉ localhost và trình duyệt hỗ trợ.');stream.current=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});setCamera(true);setResult(null);}
+    const generation=++cameraGeneration.current;
+    try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Camera cần HTTPS hoặc địa chỉ localhost và trình duyệt hỗ trợ.');const acquired=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});if(generation!==cameraGeneration.current){acquired.getTracks().forEach(t=>t.stop());return;}stream.current=acquired;setLive(true);setCamera(true);setResult(null);}
     catch(e){setError((e as Error).name==='NotAllowedError'?'Bạn chưa cấp quyền camera. Có thể chọn ảnh từ thiết bị để tiếp tục.':(e as Error).message);}
   };
   const capture=async()=>{
@@ -38,10 +75,10 @@ export function RecognitionPage(){
   return <><PageHeading eyebrow="SEE IT. LEARN IT." title="Thế giới là lớp học của bạn" description="Chụp hoặc chọn một hình ảnh. Khám phá những từ tiếng Anh ngay quanh mình."/>
     <div className="recognition-grid"><section className="panel image-workspace"><div className="section-heading"><h2>Một hình ảnh, nhiều khám phá</h2><span className="tag"><ScanLine size={15}/>Nhận diện vật thể</span></div>
       <div className={`image-dropzone ${preview||camera?'has-image':''}`} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();if(!busy)select(e.dataTransfer.files[0]);}}>
-        {camera?<video ref={video} playsInline muted/>:preview?<div className="detection-image"><img src={preview} alt="Ảnh bạn chọn để học từ vựng"/>{result?.detections.map((d,i)=><div key={i} className="detection-box" style={{left:`${d.box.x1/result.image_width*100}%`,top:`${d.box.y1/result.image_height*100}%`,width:`${(d.box.x2-d.box.x1)/result.image_width*100}%`,height:`${(d.box.y2-d.box.y1)/result.image_height*100}%`}}><span>{d.vocabulary.word} {Math.round(d.confidence*100)}%</span></div>)}</div>:<><div className="scan-frame"><ImagePlus size={52}/><span/></div><h3>Bắt đầu từ một điều quen thuộc</h3><p>Kéo thả ảnh vào đây hoặc chọn từ thiết bị.<br/>Ảnh rõ nét giúp nhận diện tốt hơn.</p><span className="muted">Ảnh JPG, PNG hoặc WebP · Tối đa 10 MB</span></>}
+        {camera?<div className="detection-image" style={{width:'100%',position:'relative'}}><video ref={video} playsInline muted style={{display:'block',width:'100%',height:'auto',maxHeight:'none'}}/>{result?.detections.map((d,i)=><div key={i} className="detection-box" style={{left:`${d.box.x1/result.image_width*100}%`,top:`${d.box.y1/result.image_height*100}%`,width:`${(d.box.x2-d.box.x1)/result.image_width*100}%`,height:`${(d.box.y2-d.box.y1)/result.image_height*100}%`}}><span>{d.vocabulary.word} {Math.round(d.confidence*100)}%</span></div>)}</div>:preview?<div className="detection-image"><img src={preview} alt="Ảnh bạn chọn để học từ vựng"/>{result?.detections.map((d,i)=><div key={i} className="detection-box" style={{left:`${d.box.x1/result.image_width*100}%`,top:`${d.box.y1/result.image_height*100}%`,width:`${(d.box.x2-d.box.x1)/result.image_width*100}%`,height:`${(d.box.y2-d.box.y1)/result.image_height*100}%`}}><span>{d.vocabulary.word} {Math.round(d.confidence*100)}%</span></div>)}</div>:<><div className="scan-frame"><ImagePlus size={52}/><span/></div><h3>Bắt đầu từ một điều quen thuộc</h3><p>Kéo thả ảnh vào đây hoặc chọn từ thiết bị.<br/>Ảnh rõ nét giúp nhận diện tốt hơn.</p><span className="muted">Ảnh JPG, PNG hoặc WebP · Tối đa 10 MB</span></>}
       </div>
       <input ref={fileInput} type="file" accept="image/*" className="sr-only" aria-label="Chọn ảnh nhận diện" onChange={e=>select(e.target.files?.[0])}/>
-      <div className="image-actions">{camera?<><button className="button primary" onClick={()=>void capture()}><Camera size={18}/>Chụp ảnh này</button><button className="button secondary" onClick={stopCamera}><X size={18}/>Tắt camera</button></>:<><button className="button secondary" disabled={busy} onClick={()=>void openCamera()}><Camera size={18}/>Mở camera</button><button className="button secondary" disabled={busy} onClick={()=>fileInput.current?.click()}><Upload size={18}/>Chọn ảnh</button></>}</div>
+      <div className="image-actions">{camera?<><button className="button secondary" onClick={()=>{setLive(v=>!v);setResult(null);}}>{live?'Dừng nhận diện liên tục':'Bật nhận diện liên tục'}</button><button className="button primary" onClick={()=>void capture()}><Camera size={18}/>Chụp ảnh này</button><button className="button secondary" onClick={stopCamera}><X size={18}/>Tắt camera</button></>:<><button className="button secondary" disabled={busy} onClick={()=>void openCamera()}><Camera size={18}/>Mở camera</button><button className="button secondary" disabled={busy} onClick={()=>fileInput.current?.click()}><Upload size={18}/>Chọn ảnh</button></>}</div>
       <label className="confidence-label">Độ tin cậy tối thiểu <strong>{confidence}%</strong><input type="range" min={20} max={90} step={5} disabled={busy} value={confidence} onChange={e=>setConfidence(Number(e.target.value))}/></label>
       <ErrorNotice message={error} retry={file?()=>void detect():undefined}/><button className="button primary full" disabled={!file||busy||camera} onClick={()=>void detect()}>{busy?<LoaderCircle size={19} className="spin"/>:<ScanLine size={19}/>} {busy?'Đang khám phá hình ảnh…':'Khám phá từ trong ảnh'}</button><p className="image-privacy">Ảnh được gửi đến máy chủ để nhận diện. Luồng xem trước này không lưu ảnh vào lịch sử hay tạo từ mới.</p>
     </section><section className="panel recognition-results"><div className="section-heading"><h2>Những từ bạn tìm thấy</h2>{result&&<span className="count-pill">{result.count} vật thể</span>}</div>
@@ -52,6 +89,13 @@ export function RecognitionPage(){
 
 type Outcome={vocabulary_id:number;outcome:'SOLVED'|'MISSED';answer?:string};
 export function GamePage(){
+  const [selected,setSelected]=useState('shooter');
+  return <><div className="admin-tabs" role="group" aria-label="Chọn trò chơi">
+    <button className={`chip ${selected==='shooter'?'selected':''}`} onClick={()=>setSelected('shooter')}>Bắn chữ</button>
+    <button className={`chip ${selected==='defense'?'selected':''}`} onClick={()=>setSelected('defense')}>Phòng tuyến từ vựng</button>
+  </div>{selected==='defense'?<DefensePage/>:<ShooterPage/>}</>;
+}
+function ShooterPage(){
   const {user,topics,refreshPrivate}=useApp();
   const [game,setGame]=useState<Game|null>(null),[source,setSource]=useState('RANDOM'),[topic,setTopic]=useState(''),[results,setResults]=useState<Outcome[]>([]),[input,setInput]=useState(''),[elapsed,setElapsed]=useState(0),[paused,setPaused]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[restoring,setRestoring]=useState(true);
   const startKey=useRef<string|null>(null),resultsRef=useRef<Outcome[]>([]),gameRef=useRef<Game|null>(null),resolved=useRef(false),inputRef=useRef<HTMLInputElement>(null);
@@ -72,13 +116,22 @@ export function GamePage(){
   const misses=results.filter(r=>r.outcome==='MISSED').length;
   const roundDone=!!game&&(results.length>=game.round.words.length||misses>=4);
   const target=game?.round.words[results.length];
-  const resolve=useCallback((outcome:'SOLVED'|'MISSED')=>{
+  const resolve=useCallback((outcome:'SOLVED'|'MISSED', expectedWordId?: number)=>{
     const g=gameRef.current;const word=g?.round.words[resultsRef.current.length];
-    if(!word||resolved.current)return;resolved.current=true;
+    if(!word||resolved.current||(expectedWordId!==undefined&&word.vocabulary_id!==expectedWordId))return;resolved.current=true;
     const next=[...resultsRef.current,{vocabulary_id:word.vocabulary_id,outcome,...(outcome==='SOLVED'?{answer:word.word}: {})}];
     resultsRef.current=next;setResults(next);setInput('');setElapsed(0);
   },[]);
-  useEffect(()=>{resolved.current=false;inputRef.current?.focus();},[results.length]);
+  useLayoutEffect(()=>{
+    resolved.current=false;
+    if(game?.round.status==='PLAYING'&&!paused&&!busy) inputRef.current?.focus();
+  },[game?.round.round_id,results.length,paused,busy,game?.round.status]);
+  const changeInput=(value: string, composing: boolean)=>{
+    setInput(value);
+    if(!composing&&target&&value.trim().toLowerCase()===target.word.toLowerCase()) {
+      resolve('SOLVED',target.vocabulary_id);
+    }
+  };
   useEffect(()=>{
     if(!game||game.round.status!=='PLAYING'||roundDone||paused||busy)return;
     const timer=setInterval(()=>setElapsed(e=>Math.min(e+100,duration)),100);
@@ -109,7 +162,7 @@ export function GamePage(){
     :game.round.status!=='PLAYING'?<div className="completion panel"><div className="completion-icon">{game.round.status==='PASSED'?<Trophy size={48}/>:<RotateCcw size={48}/>}</div><h1>{game.round.status==='PASSED'?'Màn chơi hoàn thành!':'Cùng thử lại nhé!'}</h1><div className="quiz-result-score">{game.round.score}<span>điểm</span></div><p>{game.round.correct_count} từ đúng · {game.round.missed_count} từ bỏ lỡ · Combo cao nhất {game.round.max_combo}</p><button className="button primary" disabled={busy} onClick={()=>void next()}>{busy?<LoaderCircle className="spin" size={18}/>:<Play size={18}/>} {game.round.status==='PASSED'?'Tiếp tục chặng chơi':'Chơi lại màn này'}</button></div>
     :<section className="game-arena"><div className="game-hud"><span>MÀN <strong>{game.round.stage}</strong></span><span>{results.length} / {game.round.words.length} từ</span><span className="game-lives" aria-label={`Còn ${4-misses} lượt bỏ lỡ`}>{[0,1,2,3].map(i=><Heart key={i} size={20} fill={i<4-misses?'currentColor':'none'} className={i<4-misses?'':'lost'}/>)}</span></div>
       <div className="falling-field">{roundDone?<div className="game-round-ready"><Check size={44}/><h2>{misses>=4?'Màn chơi đã dừng':'Bạn đã đi hết bộ từ!'}</h2><p>Gửi kết quả để lưu điểm và tiến độ.</p><button className="button primary" disabled={busy} onClick={()=>void finish()}>{busy?<LoaderCircle className="spin" size={18}/>:<Trophy size={18}/>}Lưu kết quả màn chơi</button></div>:paused?<div className="game-pause-overlay"><Pause size={42}/><h2>Dừng một chút, nhớ lâu hơn.</h2><button className="button primary" onClick={()=>{setPaused(false);setTimeout(()=>inputRef.current?.focus(),0);}}>Tiếp tục chơi</button></div>:target?<div className="falling-word" style={{top:`${8+elapsed/duration*62}%`}}><strong>{target.word}</strong><span>{meaning(target)}</span></div>:null}<div className="ground-line"/><span className="field-hint">Gõ từ tiếng Anh trước khi chạm vạch</span></div>
-      <div className="game-input-row"><Keyboard size={23}/><input ref={inputRef} autoComplete="off" autoCapitalize="none" spellCheck={false} aria-label="Gõ từ đang rơi" placeholder="Gõ từ đang rơi…" disabled={paused||busy||roundDone} value={input} onChange={e=>{setInput(e.target.value);if(target&&e.target.value.trim().toLowerCase()===target.word.toLowerCase())resolve('SOLVED');}}/><span className={input&&target&&!target.word.toLowerCase().startsWith(input.toLowerCase())?'typing-error':''}>{input&&target&&!target.word.toLowerCase().startsWith(input.toLowerCase())?'Kiểm tra lại chữ vừa gõ':'Gõ đúng để ghi điểm'}</span></div>
+      <div className="game-input-row"><Keyboard size={23}/><input key={`${game.round.round_id}:${target?.vocabulary_id ?? "done"}`} ref={inputRef} autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} aria-label="Gõ từ đang rơi" placeholder="Gõ từ đang rơi…" disabled={paused||busy||roundDone} value={input} onChange={e=>changeInput(e.currentTarget.value,(e.nativeEvent as InputEvent).isComposing===true)} onCompositionEnd={e=>changeInput(e.currentTarget.value,false)}/><span className={input&&target&&!target.word.toLowerCase().startsWith(input.toLowerCase())?'typing-error':''}>{input&&target&&!target.word.toLowerCase().startsWith(input.toLowerCase())?'Kiểm tra lại chữ vừa gõ':'Gõ đúng để ghi điểm'}</span></div>
     </section>}
   </>;
 }

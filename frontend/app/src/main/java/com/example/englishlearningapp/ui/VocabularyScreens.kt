@@ -181,13 +181,26 @@ class WordDetailFragment : ScreenFragment() {
         text(word.symbol,86,parent=hero,center=true)
         text(word.english,36,bold=true,parent=hero,center=true)
         text(word.ipa,18,Palette.blue,parent=hero,center=true)
-        text(word.meaning,21,parent=hero,center=true)
+        section("Nghĩa tiếng Việt")
+        if (word.meanings.isEmpty()) text(word.meaning,21,parent=hero,center=true)
+        word.meanings.forEachIndexed { index, meaning ->
+            val card=column(color=Palette.surface)
+            text("${index+1}. ${meaning.meaningVi}",19,bold=true,parent=card)
+            meaning.definitionEn?.takeIf { it.isNotBlank() }?.let { text(it,15,Palette.muted,parent=card) }
+        }
         button("♫  Nghe phát âm",outlined=true,parent=hero) { speak(word.english) }
-        val examples=column(color=Palette.surface)
-        text("SỬ DỤNG TRONG CÂU",11,Palette.purple,true,examples)
-        text(word.example,19,bold=true,parent=examples)
-        text(word.translation,14,Palette.muted,parent=examples)
-        button("♫  Nghe câu ví dụ",outlined=true,parent=examples) { speak(word.example) }
+        section("Sử dụng trong câu")
+        val entries=word.examples.ifEmpty {
+            if (word.example.isBlank()) emptyList() else listOf(
+                com.example.englishlearningapp.data.model.VocabularyExampleDto(0,word.example,word.translation))
+        }
+        if (entries.isEmpty()) notice("Từ này chưa có câu ví dụ.")
+        entries.forEachIndexed { index, example ->
+            val card=column(color=Palette.surface)
+            text("${index+1}. ${example.sentenceEn}",19,bold=true,parent=card)
+            example.sentenceVi?.takeIf { it.isNotBlank() }?.let { text(it,14,Palette.muted,parent=card) }
+            button("♫  Nghe câu ví dụ",outlined=true,parent=card) { speak(example.sentenceEn) }
+        }
         button(if(word.id in store.saved) "★  Đã lưu • Bấm để bỏ lưu" else "＋  Lưu vào bộ sưu tập",Palette.blue) { toggleSaved(word) }.apply { isEnabled = !collections.isSaving(word.id) }
         button("Luyện tập bằng Flashcard",Palette.purple,outlined=true) { go(R.id.flashcardFragment,"wordId" to word.id) }
         section("Cùng chủ đề")
