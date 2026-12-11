@@ -1,6 +1,7 @@
 'use client';
 
 import {useCallback, useEffect, useRef, useState} from 'react';
+import {LetterShotLayer, useLetterShots} from './letter-shots';
 import {api, meaning, ApiError} from '@/lib/api';
 import type {Game} from '@/lib/types';
 import {DefenseEngine, type DefenseState} from '@/lib/defense-engine';
@@ -21,6 +22,8 @@ export function DefensePage() {
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
   const [, render] = useState(0);
+  const shots = useLetterShots();
+  const field = useRef<HTMLDivElement>(null);
   const engine = useRef<DefenseEngine|null>(null);
   const current = useRef<DefenseGame|null>(null);
   const saved = useRef<Saved>({});
@@ -102,12 +105,17 @@ export function DefensePage() {
   }, [save, finish, error]);
   const fire = useCallback((letter: string) => {
     if (working.current) return;
+    const target = engine.current?.target;
+    const card = target ? field.current?.querySelector(`[data-monster="${target.index}"]`) : null;
+    const cannon = card?.closest('.defense-lane')?.querySelector('.defense-cannon');
     const shot = engine.current?.shoot(letter);
+    if (shot && shot !== 'ignored') shots.shoot(letter, cannon ?? null, card ?? null,
+      shot !== 'wrong', shot === 'complete', engine.current?.combo);
     if (shot === 'wrong') setMessage('Sai chữ — giữ nguyên chữ đã đúng');
     if (shot === 'correct') setMessage(`➤ ${letter.toUpperCase()}`);
     if (shot === 'complete') setMessage(engine.current!.combo >= 5 ? `COMBO ${engine.current!.combo}!` : 'Hạ quái!');
     save(); render(n => n+1);
-  }, [save]);
+  }, [save, shots.shoot]);
   useEffect(() => {
     const keyboard = (event: KeyboardEvent) => {
       if (event.ctrlKey || event.metaKey || event.altKey || /INPUT|SELECT|TEXTAREA/.test((event.target as HTMLElement)?.tagName)) return;
@@ -143,8 +151,8 @@ export function DefensePage() {
         <button className="button secondary" disabled={busy || e.ended} onClick={() => { e.paused = !e.paused; save(); render(n => n+1); }}>{e.paused ? 'Tiếp tục' : 'Tạm dừng'}</button>
         <button className="button secondary" disabled={busy || e.paused || e.state.energy < 100 || e.state.slowRemaining > 0} onClick={() => { e.slow(); save(); render(n => n+1); }}>❄ {e.state.slowRemaining > 0 ? `Chậm ${Math.ceil(e.state.slowRemaining)}s` : `Làm chậm ${e.state.energy}%`}</button>
       </div>
-      <div className={`defense-field ${e.state.slowRemaining > 0 ? 'is-slow' : ''}`} aria-label="Chiến trường bốn đường">
-        {[0,1,2,3].map(lane => <div className="defense-lane" key={lane}><span className="defense-cannon">🌿</span>{e.state.active.filter(m => m.lane === lane).map(m => <button key={m.index}
+      <div ref={field} className={`defense-field ${e.state.slowRemaining > 0 ? 'is-slow' : ''}`} aria-label="Chiến trường bốn đường">
+        {[0,1,2,3].map(lane => <div className="defense-lane" key={lane}><span className="defense-cannon">🌿</span>{e.state.active.filter(m => m.lane === lane).map(m => <button key={m.index} data-monster={m.index}
           className={`defense-monster ${e.kind(m.index)} ${m.index === e.state.targetIndex ? 'selected' : ''}`}
           style={{left: `${8+(1-m.progress)*66}%`}} onClick={() => { e.select(m.index); save(); render(n => n+1); }}>
           <span>{game.learning_mode === 'TYPING' ? game.round.words[m.index].word : meaning(game.round.words[m.index])}</span>
@@ -165,5 +173,6 @@ export function DefensePage() {
       </div>}
       {game.completed && <button className="button primary" onClick={() => { current.current = null; saved.current = {}; localStorage.removeItem(key); setGame(null); }}>Chọn chặng mới</button>}
     </div>}
+    <LetterShotLayer layer={shots.layer}/>
   </section>;
 }

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import {Camera, Upload, ScanLine, LoaderCircle, ImagePlus, X, Play, Pause, Heart, Trophy, RotateCcw, Keyboard, Check, Volume2, History} from 'lucide-react';
 import {api,meaning,ApiError} from '@/lib/api';
 import type {Detection,DetectionResult,Game} from '@/lib/types';
+import {LetterShotLayer, useLetterShots} from './letter-shots';
 import {DefensePage} from './defense';
 import {AudioButton,Empty,ErrorNotice,Loading,PageHeading,useApp} from './shared';
 
@@ -168,6 +169,8 @@ export function GamePage(){
   </div>{selected==='defense'?<DefensePage/>:<ShooterPage/>}</>;
 }
 function ShooterPage(){
+  const shots=useLetterShots();
+  const arena=useRef<HTMLElement>(null);
   const {user,topics,refreshPrivate}=useApp();
   const [game,setGame]=useState<Game|null>(null),[source,setSource]=useState('RANDOM'),[topic,setTopic]=useState(''),[results,setResults]=useState<Outcome[]>([]),[input,setInput]=useState(''),[elapsed,setElapsed]=useState(0),[paused,setPaused]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[restoring,setRestoring]=useState(true);
   const startKey=useRef<string|null>(null),resultsRef=useRef<Outcome[]>([]),gameRef=useRef<Game|null>(null),resolved=useRef(false),inputRef=useRef<HTMLInputElement>(null);
@@ -199,6 +202,18 @@ function ShooterPage(){
     if(game?.round.status==='PLAYING'&&!paused&&!busy) inputRef.current?.focus();
   },[game?.round.round_id,results.length,paused,busy,game?.round.status]);
   const changeInput=(value: string, composing: boolean)=>{
+    if(target&&value!==input&&value.length>=input.length){
+      let commonPrefix=0;
+      while(commonPrefix<input.length&&input[commonPrefix]===value[commonPrefix]) commonPrefix++;
+      const offset=Math.max(commonPrefix,value.length-12);
+      const added=value.slice(offset);
+      const card=arena.current?.querySelector('.falling-word');
+      for(let i=0;i<added.length;i++){
+        const prefix=value.slice(0,offset+i+1).toLowerCase();
+        shots.shoot(added[i],inputRef.current,card??null,target.word.toLowerCase().startsWith(prefix),
+          prefix.trim()===target.word.toLowerCase());
+      }
+    }
     setInput(value);
     if(!composing&&target&&value.trim().toLowerCase()===target.word.toLowerCase()) {
       resolve('SOLVED',target.vocabulary_id);
@@ -232,8 +247,9 @@ function ShooterPage(){
     {!game?<section className="panel game-intro"><div className="game-intro-art"><Keyboard size={64}/><span>Aa</span></div><h2>Một bàn phím. Một thử thách mới.</h2><p>Gõ chính xác từ đang rơi. Từ trả lời đúng và kết quả màn chơi được lưu vào tiến độ học của bạn.</p><div className="game-setup"><label>Nguồn từ<select value={source} disabled={busy||!!startKey.current} onChange={e=>setSource(e.target.value)}><option value="RANDOM">Ngẫu nhiên theo trình độ</option><option value="TOPIC">Theo chủ đề</option><option value="SAVED">Từ đã lưu</option><option value="DIFFICULT">Từ hay sai</option><option value="REVIEW">Ôn tập cá nhân</option></select></label>{source==='TOPIC'&&<label>Chủ đề<select value={topic} disabled={busy||!!startKey.current} onChange={e=>setTopic(e.target.value)}><option value="">Chọn một chủ đề</option>{topics.map(t=><option value={t.topic_id} key={t.topic_id}>{t.symbol} {t.name}</option>)}</select></label>}</div><button className="button primary" disabled={busy||(source==='TOPIC'&&!topic)} onClick={()=>void start()}>{busy?<LoaderCircle className="spin" size={18}/>:<Play size={18}/>}Bắt đầu chơi</button><small className="muted">20 từ mỗi màn · 4 lần bỏ lỡ kết thúc màn · Có thể tạm dừng</small></section>
     :game.completed?<div className="completion panel"><div className="completion-icon"><Trophy size={48}/></div><h1>Hoàn thành chặng chơi!</h1><div className="quiz-result-score">{game.total_score}<span>điểm</span></div><p>Mỗi từ đã gõ là một bước tiến mới.</p><div className="completion-actions"><button className="button primary" onClick={()=>{setGame(null);localStorage.removeItem(storeKey);}}>Chọn chặng mới</button><Link href="/tien-do" className="button secondary">Xem tiến độ</Link></div></div>
     :game.round.status!=='PLAYING'?<div className="completion panel"><div className="completion-icon">{game.round.status==='PASSED'?<Trophy size={48}/>:<RotateCcw size={48}/>}</div><h1>{game.round.status==='PASSED'?'Màn chơi hoàn thành!':'Cùng thử lại nhé!'}</h1><div className="quiz-result-score">{game.round.score}<span>điểm</span></div><p>{game.round.correct_count} từ đúng · {game.round.missed_count} từ bỏ lỡ · Combo cao nhất {game.round.max_combo}</p><button className="button primary" disabled={busy} onClick={()=>void next()}>{busy?<LoaderCircle className="spin" size={18}/>:<Play size={18}/>} {game.round.status==='PASSED'?'Tiếp tục chặng chơi':'Chơi lại màn này'}</button></div>
-    :<section className="game-arena"><div className="game-hud"><span>MÀN <strong>{game.round.stage}</strong></span><span>{results.length} / {game.round.words.length} từ</span><span className="game-lives" aria-label={`Còn ${4-misses} lượt bỏ lỡ`}>{[0,1,2,3].map(i=><Heart key={i} size={20} fill={i<4-misses?'currentColor':'none'} className={i<4-misses?'':'lost'}/>)}</span></div>
+    :<section ref={arena} className="game-arena"><div className="game-hud"><span>MÀN <strong>{game.round.stage}</strong></span><span>{results.length} / {game.round.words.length} từ</span><span className="game-lives" aria-label={`Còn ${4-misses} lượt bỏ lỡ`}>{[0,1,2,3].map(i=><Heart key={i} size={20} fill={i<4-misses?'currentColor':'none'} className={i<4-misses?'':'lost'}/>)}</span></div>
       <div className="falling-field">{roundDone?<div className="game-round-ready"><Check size={44}/><h2>{misses>=4?'Màn chơi đã dừng':'Bạn đã đi hết bộ từ!'}</h2><p>Gửi kết quả để lưu điểm và tiến độ.</p><button className="button primary" disabled={busy} onClick={()=>void finish()}>{busy?<LoaderCircle className="spin" size={18}/>:<Trophy size={18}/>}Lưu kết quả màn chơi</button></div>:paused?<div className="game-pause-overlay"><Pause size={42}/><h2>Dừng một chút, nhớ lâu hơn.</h2><button className="button primary" onClick={()=>{setPaused(false);setTimeout(()=>inputRef.current?.focus(),0);}}>Tiếp tục chơi</button></div>:target?<div className="falling-word" style={{top:`${8+elapsed/duration*62}%`}}><strong>{target.word}</strong><span>{meaning(target)}</span></div>:null}<div className="ground-line"/><span className="field-hint">Gõ từ tiếng Anh trước khi chạm vạch</span></div>
+      <LetterShotLayer layer={shots.layer}/>
       <div className="game-input-row"><Keyboard size={23}/><input key={`${game.round.round_id}:${target?.vocabulary_id ?? "done"}`} ref={inputRef} autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} aria-label="Gõ từ đang rơi" placeholder="Gõ từ đang rơi…" disabled={paused||busy||roundDone} value={input} onChange={e=>changeInput(e.currentTarget.value,(e.nativeEvent as InputEvent).isComposing===true)} onCompositionEnd={e=>changeInput(e.currentTarget.value,false)}/><span className={input&&target&&!target.word.toLowerCase().startsWith(input.toLowerCase())?'typing-error':''}>{input&&target&&!target.word.toLowerCase().startsWith(input.toLowerCase())?'Kiểm tra lại chữ vừa gõ':'Gõ đúng để ghi điểm'}</span></div>
     </section>}
   </>;
