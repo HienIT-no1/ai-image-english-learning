@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from pydantic import BaseModel
 
 
@@ -38,3 +40,31 @@ class CaptureDetectResponse(BaseModel):
     image_height: int
     count: int
     detections: list[DetectionItem]
+
+
+class RecognitionPhotoSummary(BaseModel):
+    image_id: int
+    image_url: str
+    created_at: datetime | None
+    count: int | None
+
+
+class RecognitionPhotoDetail(RecognitionPhotoSummary):
+    detections: list[DetectionItem]
+
+
+class RecognitionHistoryPage(BaseModel):
+    items: list[RecognitionPhotoSummary]
+    next_before_id: int | None
+
+
+class RecognitionHistoryWord(BaseModel):
+    vocabulary_id: int | None
+    word: str
+    ipa: str | None
+    meaning_vi: str | None
+
+
+class RecognitionWordsPage(BaseModel):
+    items: list[RecognitionHistoryWord]
+    total: int

@@ -48,7 +48,12 @@ class DefenseSetupFragment: ScreenFragment() {
             if(loading) { toast("Đang tải chủ đề…");return@button }
             if(words.topics.isEmpty()) { toast("Chưa tải được chủ đề. Hãy mở lại màn này.");return@button }
             val choices=words.topics
-            MaterialAlertDialogBuilder(requireContext()).setTitle("Chọn chủ đề").setItems(choices.map { "${it.name} • ${it.vocabularyCount} từ" }.toTypedArray()) { _,i -> start("TOPIC",choices[i].id.toLong()) }.show()
+            MaterialAlertDialogBuilder(requireContext()).setTitle("Chọn chủ đề")
+                .setItems(choices.map { it.choiceLabel() }.toTypedArray()) { _,index ->
+                    val topic = choices[index]
+                    if (topic.isLocked) go(R.id.topicCheckoutFragment,"topic" to topic.id)
+                    else start("TOPIC",topic.id.toLong())
+                }.show()
         }
         button("Phòng tuyến từ đã lưu / từ khó",outlined=true) {
             MaterialAlertDialogBuilder(requireContext()).setTitle("Chọn bộ từ ôn tập")

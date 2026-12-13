@@ -1479,6 +1479,13 @@ tbody tr:hover {
   border-color: var(--sky-200);
 }
 
+.badge.paid-topic {
+  color: #854913;
+  background: #fff4dc;
+}
+
+.field[hidden] { display: none; }
+
 .badge.neutral {
   background: var(--slate-100);
   color: var(--slate-600);

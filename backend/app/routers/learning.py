@@ -22,4 +22,4 @@ def submit_review(data:ReviewRequest,user:User=Depends(get_current_user),db:Sess
 def due(limit:int=Query(default=100,ge=1,le=200),user:User=Depends(get_current_user),db:Session=Depends(get_db)):
     from app.repositories.review_repository import due_words
     from app.schemas.vocabulary import VocabularyResponse
-    return [VocabularyResponse.model_validate(w) for w in due_words(db,user.user_id,limit)]
+    return [VocabularyResponse.model_validate(w) for w in due_words(db,user,limit)]

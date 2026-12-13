@@ -29,6 +29,7 @@ import com.example.englishlearningapp.data.repository.LearningRepository
 import com.example.englishlearningapp.data.remote.apiResult
 import com.example.englishlearningapp.data.repository.GameRepository
 import com.example.englishlearningapp.data.repository.QuizRepository
+import com.example.englishlearningapp.data.repository.TopicPaymentRepository
 import com.example.englishlearningapp.data.repository.WordRepository
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import kotlinx.coroutines.launch
@@ -38,6 +39,8 @@ class MainActivity : AppCompatActivity() {
     lateinit var store: LearningStore
         private set
     lateinit var words: WordRepository
+        private set
+    lateinit var topicPayments: TopicPaymentRepository
         private set
     lateinit var collections: CollectionRepository
         private set
@@ -80,7 +83,8 @@ class MainActivity : AppCompatActivity() {
         }
         admin = AdminRepository(api,store)
         ai = AiRepository(api)
-        words = WordRepository(api)
+        words = WordRepository(api,store)
+        topicPayments = TopicPaymentRepository(api)
         collections = CollectionRepository(api,store,words)
         learning = LearningRepository(api,store)
         quizzes = QuizRepository(api,store,words,learning)

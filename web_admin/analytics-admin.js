@@ -1,5 +1,7 @@
 const number = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 });
 const format = value => value == null ? '—' : number.format(value);
+const currency = new Intl.NumberFormat('vi-VN', {style: 'currency', currency: 'VND'});
+const money = value => currency.format(value);
 const percent = value => value == null ? '—' : `${format(value)}%`;
 const text = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -22,6 +24,7 @@ const gameMetrics = [
 
 export function analyticsPage(container, api, mode, settings) {
   const learning = mode === 'learning';
+  const games = mode === 'games';
   const metrics = learning ? learningMetrics : gameMetrics;
   container.innerHTML = `
     <form class="panel analytics-controls" aria-label="Bộ lọc thống kê">
@@ -30,37 +33,57 @@ export function analyticsPage(container, api, mode, settings) {
           <option value="7">7 ngày</option><option value="30">30 ngày</option><option value="90">90 ngày</option>
         </select>
       </label>
-      ${learning ? '' : `<label>Trò chơi
+      ${games ? `<label>Trò chơi
         <select name="game_type"><option value="">Tất cả</option>
           <option value="WORD_SHOOTER">Bắn chữ</option><option value="WORD_DEFENSE">Phòng tuyến từ vựng</option>
-        </select></label>`}
+        </select></label>` : ''}
     </form>
     <div class="analytics-results" aria-live="polite"></div>`;
   const form = container.querySelector('form');
   const results = container.querySelector('.analytics-results');
   form.elements.days.value = settings.days;
-  if (!learning) form.elements.game_type.value = settings.gameType;
+  if (games) form.elements.game_type.value = settings.gameType;
 
   let requestId = 0;
-  async function fetchReport() {
+  let refreshTimer;
+  let lastRevenue;
+  async function fetchReport(background = false) {
+    clearTimeout(refreshTimer);
+    if (!container.isConnected) return;
     const current = ++requestId;
     const params = new URLSearchParams({ days: settings.days });
-    if (!learning && settings.gameType) params.set('game_type', settings.gameType);
-    results.innerHTML = '<div class="panel loading"><span class="spinner"></span>Đang tải thống kê…</div>';
+    if (games && settings.gameType) params.set('game_type', settings.gameType);
+    if (!background) results.innerHTML = '<div class="panel loading"><span class="spinner"></span>Đang tải thống kê…</div>';
     try {
-      const report = await api(`/admin/analytics/${mode}?${params}`);
+      const path = mode === 'revenue' ? '/admin/payments/revenue' : `/admin/analytics/${mode}`;
+      const report = await api(`${path}?${params}`);
       if (current !== requestId || !container.isConnected) return;
-      renderReport(results, report, learning, metrics, settings);
+      if (mode === 'revenue') {
+        const result = JSON.stringify(report);
+        if (!background || result !== lastRevenue || !results.querySelector('.analytics-card')) {
+          renderRevenue(results, report);
+          lastRevenue = result;
+        }
+      } else renderReport(results, report, learning, metrics, settings);
     } catch (error) {
-      if (current !== requestId || !container.isConnected) return;
+      if (current !== requestId || !container.isConnected || (background && results.querySelector('.analytics-card'))) return;
       results.innerHTML = '<div class="error" role="alert"></div>';
       results.firstElementChild.textContent = error.message;
+    } finally {
+      if (mode === 'revenue' && current === requestId && container.isConnected) {
+        const refreshWhenVisible = () => {
+          if (!container.isConnected) return;
+          if (document.hidden) refreshTimer = setTimeout(refreshWhenVisible, 5000);
+          else void fetchReport(true);
+        };
+        refreshTimer = setTimeout(refreshWhenVisible, 5000);
+      }
     }
   }
   form.addEventListener('submit', event => event.preventDefault());
   form.addEventListener('change', () => {
     settings.days = form.elements.days.value;
-    if (!learning) settings.gameType = form.elements.game_type.value;
+    if (games) settings.gameType = form.elements.game_type.value;
     void fetchReport();
   });
   return fetchReport();
@@ -109,15 +132,39 @@ function renderReport(container, report, learning, metrics, settings) {
   updateChart();
 }
 
-function renderChart(container, days, [key, label, rate]) {
+function renderRevenue(container, report) {
+  container.innerHTML = `
+    <p class="analytics-period muted">${format(report.days)} ngày · Giờ Việt Nam (UTC+7)</p>
+    <div class="analytics-cards">
+      <section class="panel analytics-card"><h2>Doanh thu Sandbox</h2><strong>${money(report.total_revenue_vnd)}</strong></section>
+      <section class="panel analytics-card"><h2>Đơn đã thanh toán</h2><strong>${format(report.paid_orders)}</strong></section>
+    </div>
+    <section class="panel analytics-panel" aria-labelledby="daily-report-heading">
+      <div class="analytics-heading"><h2 id="daily-report-heading">Doanh thu theo ngày</h2></div>
+      <div id="daily-chart"></div>
+      <details class="analytics-daily-table">
+        <summary>Xem bảng số liệu theo ngày</summary>
+        ${reportTable(['Ngày','Đơn đã thanh toán','Doanh thu'],report.daily.map(day =>
+          [day.date, format(day.paid_orders), money(day.revenue_vnd)]))}
+      </details>
+    </section>
+    <section class="panel analytics-panel" aria-labelledby="revenue-topics-heading">
+      <div class="analytics-heading"><h2 id="revenue-topics-heading">Doanh thu theo chủ đề</h2></div>
+      ${report.topics.length ? reportTable(['Chủ đề','Đơn đã thanh toán','Doanh thu'],report.topics.map(topic =>
+        [topic.topic_name, format(topic.paid_orders), money(topic.revenue_vnd)])) : '<p class="analytics-note">Chưa có giao dịch đã thanh toán trong kỳ.</p>'}
+    </section>`;
+  renderChart(container.querySelector('#daily-chart'), report.daily, ['revenue_vnd', 'Doanh thu', false], money);
+}
+
+function renderChart(container, days, [key, label, rate], formatValue = format) {
   const scale = rate ? 100 : Math.max(1, ...days.map(day => day[key] ?? 0));
   const stride = Math.ceil(days.length / 7);
   container.innerHTML = `
-    <div class="analytics-scale" aria-hidden="true"><span>${rate ? percent(scale) : format(scale)}</span><span>0</span></div>
+    <div class="analytics-scale" aria-hidden="true"><span>${rate ? percent(scale) : formatValue(scale)}</span><span>0</span></div>
     <div class="analytics-chart-scroll"><div class="analytics-chart" role="group" aria-label="${text(label)} theo ngày">
       ${days.map((day, index) => {
         const value = day[key];
-        const description = `${day.date} · ${label}: ${value == null ? 'Chưa đủ dữ liệu' : rate ? percent(value) : format(value)}`;
+        const description = `${day.date} · ${label}: ${value == null ? 'Chưa đủ dữ liệu' : rate ? percent(value) : formatValue(value)}`;
         const showDate = index === 0 || index === days.length - 1 || (index % stride === 0 && days.length - 1 - index >= stride / 2);
         return `<button type="button" class="analytics-point" tabindex="-1" title="${text(description)}" aria-label="${text(description)}">
           <span class="analytics-column"><span class="analytics-bar${value == null ? ' missing' : ''}" data-height="${(value ?? 0) / scale * 100}"></span></span>

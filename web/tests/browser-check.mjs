@@ -32,7 +32,70 @@ const login = async username=>{
   await page.getByRole('heading',{name:/Chào Web/}).waitFor();
 };
 
+async function checkRecognitionHistory() {
+  await goto('/nhan-dien');
+  await page.getByRole('heading',{name:'Thế giới là lớp học của bạn',exact:true}).waitFor();
+  const invalid=await page.request.post(`${origin}/api/ai/detect/realtime`,{headers:{Origin:origin},multipart:{file:{name:'invalid.png',mimeType:'image/png',buffer:Buffer.from('not an image')}}});
+  assert.equal(invalid.status(),400);
+  note('image recognition screen works and forwards invalid image rejection from FastAPI');
+
+  const photoFixture = '../backend/tests/fixtures/red_apple.jpg';
+  await page.route('https://res.cloudinary.com/lenslearn-test/**', route => route.fulfill({
+    path:photoFixture, contentType:'image/jpeg',
+  }));
+  await page.locator('input[type=file]').setInputFiles(photoFixture);
+  const slider=page.locator('input[type=range]');
+  await slider.focus();await slider.press('Home');
+  const minimum=Number(await slider.getAttribute('min'));
+  const sliderStep=Number(await slider.getAttribute('step')||1);
+  for(let i=minimum;i<35;i+=sliderStep)await slider.press('ArrowRight');
+  assert.equal(await slider.inputValue(),'35');
+  const detectionResponse=page.waitForResponse(r=>r.url().includes('/api/ai/detect/capture')&&r.request().method()==='POST',{timeout:95000});
+  await page.getByRole('button',{name:'Khám phá từ trong ảnh',exact:true}).click();
+  const real=await detectionResponse;assert.equal(real.status(),200);const detections=await real.json();
+  assert.ok(detections.detections.some(d=>d.label.toLowerCase()==='apple'));
+  assert.ok(!detections.detections.some(d=>d.label.toLowerCase()==='pomegranate'));
+  assert.ok(detections.image_id);
+  assert.match(detections.image_url,/^https:\/\/res\.cloudinary\.com\/lenslearn-test\//);
+  await page.getByText('apple',{exact:true}).first().waitFor();
+  const history = await read('ai/history');
+  assert.equal(history.items[0].image_id,detections.image_id);
+  const repeated = await page.request.post(`${origin}/api/ai/detect/capture?conf=0.35&source_type=UPLOAD`, {
+    timeout:95000, headers:{Origin:origin}, multipart:{file:{name:'red_apple.jpg',mimeType:'image/jpeg',buffer:await fs.readFile(photoFixture)}},
+  });
+  assert.equal(repeated.status(),200);
+  const repeatedImage = await repeated.json();
+  assert.notEqual(repeatedImage.image_id,detections.image_id);
+  await goto('/nhan-dien');
+  const viewport = page.viewportSize();
+  await page.setViewportSize({width:390,height:844});
+  await page.getByRole('button',{name:'Lịch sử nhận diện',exact:true}).click();
+  const photo = page.locator(`.recognition-history-grid [data-image-id="${detections.image_id}"]`);
+  await photo.waitFor();
+  const anotherPhoto = page.locator(`.recognition-history-grid [data-image-id="${repeatedImage.image_id}"]`);
+  await anotherPhoto.waitFor();
+  const [firstBox,secondBox] = await Promise.all([photo.boundingBox(),anotherPhoto.boundingBox()]);
+  assert.ok(firstBox && secondBox && firstBox.y === secondBox.y && firstBox.x !== secondBox.x);
+  await page.waitForFunction(id=>document.querySelector(`[data-image-id="${id}"] img`)?.naturalWidth>0,detections.image_id);
+  await photo.click();
+  await page.getByRole('heading',{name:'Chi tiết ảnh nhận diện',exact:true}).waitFor();
+  await page.locator('#recognition-history').getByText('apple',{exact:true}).first().waitFor();
+  assert.equal((await read('ai/history/words')).items.filter(item=>item.word.toLowerCase()==='apple').length,1);
+  if (viewport) await page.setViewportSize(viewport);
+  await page.getByRole('button',{name:'Quay lại danh sách ảnh',exact:true}).click();
+  await page.getByRole('button',{name:'Xem tất cả từ đã nhận diện',exact:true}).click();
+  await page.locator('#recognition-history').getByText('apple',{exact:true}).first().waitFor();
+  const historyGuest=await browser.newContext();
+  assert.equal((await historyGuest.request.get(`${origin}/api/ai/history`)).status(),401);
+  await historyGuest.close();
+  note('Actual YOLO recognized the photo, and authenticated photo and word history persisted across reload');
+}
+
 try {
+  if (process.env.WEB_TEST_RECOGNITION_ONLY === '1') {
+    await login('web_test_admin');
+    await checkRecognitionHistory();
+  } else {
   await goto('/');
   const initialWords=await read('vocabularies'),initialTopics=await read('topics');
   const baseline=JSON.parse(await fs.readFile('../data/common-vocabulary-5000/catalog_before.json','utf8'));
@@ -242,26 +305,7 @@ try {
   assert.ok((await read('topics')).some(t=>t.topic_id===sharedTopic.topic_id));
   note('Next.js admin word create/edit preserves multiple meanings and examples; learners see edits and nonempty topic deletion is rejected');
 
-  await goto('/nhan-dien');
-  await page.getByRole('heading',{name:'Thế giới là lớp học của bạn',exact:true}).waitFor();
-  const invalid=await page.request.post(`${origin}/api/ai/detect/realtime`,{headers:{Origin:origin},multipart:{file:{name:'invalid.png',mimeType:'image/png',buffer:Buffer.from('not an image')}}});
-  assert.equal(invalid.status(),400);
-  note('image recognition screen works and forwards invalid image rejection from FastAPI');
-
-  await page.locator('input[type=file]').setInputFiles('../backend/tests/fixtures/red_apple.jpg');
-  const slider=page.locator('input[type=range]');
-  await slider.focus();await slider.press('Home');
-  const minimum=Number(await slider.getAttribute('min'));
-  const sliderStep=Number(await slider.getAttribute('step')||1);
-  for(let i=minimum;i<35;i+=sliderStep)await slider.press('ArrowRight');
-  assert.equal(await slider.inputValue(),'35');
-  const detectionResponse=page.waitForResponse(r=>r.url().includes('/api/ai/detect/realtime')&&r.request().method()==='POST');
-  await page.getByRole('button',{name:'Khám phá từ trong ảnh',exact:true}).click();
-  const real=await detectionResponse;assert.equal(real.status(),200);const detections=await real.json();
-  assert.ok(detections.detections.some(d=>d.label.toLowerCase()==='apple'));
-  assert.ok(!detections.detections.some(d=>d.label.toLowerCase()==='pomegranate'));
-  await page.getByText('apple',{exact:true}).first().waitFor();
-  note('Real photo upload is recognized as apple by the actual YOLO backend and rendered on web');
+  await checkRecognitionHistory();
 
 
   await goto('/');await page.screenshot({path:'test-results/home-authenticated.png',fullPage:true,animations:'disabled'});
@@ -281,6 +325,7 @@ try {
   await goto('/thong-bao');await page.getByRole('heading',{name:'Thông báo của bạn',exact:true}).waitFor();
   await goto('/does-not-exist');await page.getByRole('heading',{name:'Trang này chưa có trong hành trình.',exact:true}).waitFor();
   note('notification empty state and unknown-route 404 are usable');
+  }
   assert.deepEqual(errors,[]);
   note('no browser runtime errors across tested flows');
   await fs.writeFile('test-results/browser-check.json',JSON.stringify({status:'passed',checks:passed,isolated_backend:true,browser:'Chrome',desktop:[1440,1080],mobile:[390,844],errors},null,2));

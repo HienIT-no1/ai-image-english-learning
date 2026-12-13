@@ -40,3 +40,25 @@ data class RealtimeDetectResponseDto(
     @SerializedName("count") val count: Int,
     @SerializedName("detections") val detections: List<DetectionItemDto>
 )
+
+data class RecognitionPhotoDto(
+    @SerializedName("image_id") val imageId: Long,
+    @SerializedName("image_url") val imageUrl: String,
+    @SerializedName("created_at") val createdAt: String?,
+    val count: Int?
+)
+
+data class RecognitionPhotosDto(
+    val items: List<RecognitionPhotoDto>,
+    @SerializedName("next_before_id") val nextBeforeId: Long?
+)
+
+data class RecognitionPhotoDetailDto(
+    @SerializedName("image_id") val imageId: Long,
+    @SerializedName("image_url") val imageUrl: String,
+    @SerializedName("created_at") val createdAt: String?,
+    val count: Int?,
+    val detections: List<DetectionItemDto>
+)
+
+data class RecognitionWordsDto(val items: List<VocabularyDetailDto>, val total: Int)

@@ -65,7 +65,11 @@ class WordShooterSetupFragment : ScreenFragment() {
         if(words.topics.isEmpty()) { toast("Chưa có chủ đề. Hãy tải lại.");return }
         val choices=words.topics
         MaterialAlertDialogBuilder(requireContext()).setTitle("Chọn chủ đề")
-            .setItems(choices.map { "${it.name} • ${it.vocabularyCount} từ" }.toTypedArray()) { _,index -> start("TOPIC",choices[index].id.toLong()) }
+            .setItems(choices.map { it.choiceLabel() }.toTypedArray()) { _,index ->
+                val topic = choices[index]
+                if (topic.isLocked) go(R.id.topicCheckoutFragment,"topic" to topic.id)
+                else start("TOPIC",topic.id.toLong())
+            }
             .setNegativeButton("Đóng",null).show()
     }
     private fun review() {

@@ -9,6 +9,7 @@ from app.models.quiz import QuizAttempt,QuizAnswer
 from app.models.user import User
 from app.models.vocabulary import Vocabulary
 from app.models.collection import Collection,CollectionWord
+from app.repositories.topic_access import PURCHASE_REQUIRED, locked_vocabulary_ids
 from app.repositories.vocabulary_repository import get_all_vocabularies
 from app.repositories.learning_repository import record_event,summary
 from app.schemas.quiz import QuizStart,QuizSubmit,QuizResponse,QuizFeedback,AnswerResponse
@@ -28,8 +29,27 @@ def feedback(answer:QuizAnswer,question:dict)->QuizFeedback:
         is_correct=answer.is_correct,correct_answer=answer.correct_answer,
         correct_choice_key=str(question['word']['vocabulary_id']),word=question['word'])
 
-def response(db:Session,attempt:QuizAttempt)->QuizResponse:
+def accessible_questions(db: Session, attempt: QuizAttempt, user: User):
     questions=attempt.question_payload.get('questions',[])
+    words=[word for question in questions for word in [question['word'], *question['options']]]
+    word_ids={word['vocabulary_id'] for word in words}
+    related_ids={relation['related_vocabulary_id'] for word in words for relation in word.get('relations', [])
+                 if relation.get('related_vocabulary_id') is not None}
+    locked=locked_vocabulary_ids(db,word_ids|related_ids,user)
+    if locked & word_ids:
+        raise HTTPException(403,PURCHASE_REQUIRED)
+    if not locked:
+        return questions
+
+    def visible_word(word):
+        return {**word, 'relations': [row for row in word.get('relations', [])
+                                      if row.get('related_vocabulary_id') not in locked]}
+
+    return [{**question, 'word': visible_word(question['word']),
+             'options': [visible_word(word) for word in question['options']]} for question in questions]
+
+def response(db:Session,attempt:QuizAttempt,user:User)->QuizResponse:
+    questions=accessible_questions(db,attempt,user)
     by_id={q['question_id']:q for q in questions}
     answers=list(db.scalars(select(QuizAnswer).where(QuizAnswer.attempt_id==attempt.attempt_id)
         .order_by(QuizAnswer.question_index,QuizAnswer.answer_id)).all())
@@ -43,8 +63,8 @@ def start(db:Session,user:User,data:QuizStart)->QuizResponse:
     if existing is not None:
         if existing.quiz_type!=data.quiz_type or existing.question_payload.get('requested_count')!=data.count:
             raise HTTPException(409,'Quiz session key already used for different data')
-        return response(db,existing)
-    catalog=[v for v in get_all_vocabularies(db) if v.meanings and v.word.strip()]
+        return response(db,existing,user)
+    catalog=[v for v in get_all_vocabularies(db,viewer=user) if v.meanings and v.word.strip()]
     if not catalog: raise HTTPException(400,'No vocabulary with meanings available')
     rng=random.SystemRandom()
     saved=set(db.scalars(select(CollectionWord.vocabulary_id).join(Collection,
@@ -74,11 +94,11 @@ def start(db:Session,user:User,data:QuizStart)->QuizResponse:
     attempt=db.scalar(select(QuizAttempt).where(QuizAttempt.user_id==user.user_id,QuizAttempt.client_session_id==data.client_session_id))
     if attempt.quiz_type!=data.quiz_type or attempt.question_payload.get('requested_count')!=data.count:
         raise HTTPException(409,'Quiz session key already used for different data')
-    result=response(db,attempt);db.commit();return result
+    result=response(db,attempt,user);db.commit();return result
 
 def answer(db:Session,user:User,attempt_id:int,data:QuizSubmit)->AnswerResponse:
     attempt=owned(db,user.user_id,attempt_id,lock=True)
-    questions=attempt.question_payload.get('questions',[])
+    questions=accessible_questions(db,attempt,user)
     position=next((i for i,q in enumerate(questions) if q['question_id']==str(data.question_id)),None)
     if position is None: raise HTTPException(404,'Question not found')
     question=questions[position]
@@ -111,14 +131,14 @@ def answer(db:Session,user:User,attempt_id:int,data:QuizSubmit)->AnswerResponse:
 
 def complete(db:Session,user:User,attempt_id:int)->QuizResponse:
     attempt=owned(db,user.user_id,attempt_id,lock=True)
-    result=response(db,attempt)
+    result=response(db,attempt,user)
     if attempt.aborted_at: raise HTTPException(409,'Quiz is closed')
     if result.answered_count!=attempt.total_questions or not attempt.total_questions:
         raise HTTPException(409,'Quiz incomplete')
     if attempt.completed_at is None: attempt.completed_at=datetime.now(timezone.utc)
-    db.flush();result=response(db,attempt);db.commit();return result
+    db.flush();result=response(db,attempt,user);db.commit();return result
 
 def abort(db:Session,user:User,attempt_id:int)->QuizResponse:
     attempt=owned(db,user.user_id,attempt_id,lock=True)
     if attempt.completed_at is None and attempt.aborted_at is None: attempt.aborted_at=datetime.now(timezone.utc)
-    db.flush();result=response(db,attempt);db.commit();return result
+    db.flush();result=response(db,attempt,user);db.commit();return result

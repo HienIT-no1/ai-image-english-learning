@@ -25,7 +25,12 @@ class LearningRepository(private val api: ApiService,private val store: Learning
     private suspend fun flush(token: String) {
         val pending=store.pendingReview ?: return
         val request=gson.fromJson(pending,ReviewRequest::class.java)
-        apply(api.review(request,"Bearer $token").requireData(),token)
+        try {
+            apply(api.review(request,"Bearer $token").requireData(),token)
+        } catch (error: ApiException) {
+            if (!error.requiresTopicPurchase) throw error
+            if (store.token!=token) throw CancellationException("Session changed")
+        }
         store.pendingReview=null
     }
     // Serialize quiz feedback with progress reads so an older read cannot replace a newer result.

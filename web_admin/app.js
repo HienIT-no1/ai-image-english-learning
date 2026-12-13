@@ -20,14 +20,16 @@ const paths = {
 const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${paths[name] || paths.book}</svg>`;
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
 const num = value => new Intl.NumberFormat('vi-VN').format(value ?? 0);
+const currency = new Intl.NumberFormat('vi-VN', {style:'currency',currency:'VND'});
 const logo = `<div class="logo"><span class="logo-mark">${icon('book')}</span><span>LENLEARN<small>ADMIN WORKSPACE</small></span></div>`;
 const titles = {
   dashboard: 'Tổng quan', vocabulary: 'Từ vựng', topics: 'Chủ đề', users: 'Người dùng',
-  quizzes: 'Quản lý quiz', learning: 'Thống kê học tập', games: 'Thống kê trò chơi',
+  quizzes: 'Quản lý quiz', learning: 'Thống kê học tập', games: 'Thống kê trò chơi', revenue: 'Doanh thu',
 };
 const analyticsSettings = {
   learning: { days: '30', metric: 'active_learners' },
   games: { days: '30', metric: 'game_runs', gameType: '' },
+  revenue: { days: '30' },
 };
 const state = { token: sessionStorage.getItem('admin_token') || '', profile: null, page: 'dashboard', data: null, query: '', filter: '', pagination: 1, userOffset: 0, userHasNext: false, busy: false, loadId: 0 };
 let toastTimer, pendingEditor = '', dialogVersion = 0;
@@ -142,7 +144,7 @@ function shell() {
         <nav class="nav" aria-label="Điều hướng chính">
           ${Object.entries(titles).map(([key, label], i) => `
             <a href="#${key}" ${key === state.page ? 'class="active" aria-current="page"' : ''}>
-              ${icon(['grid','book','folder','users','check','grid','check'][i])}
+              ${icon(['grid','book','folder','users','check','grid','check','grid'][i])}
               <span>${label}</span>
             </a>
           `).join('')}
@@ -197,6 +199,7 @@ function head() {
     quizzes: 'Tra cứu lượt làm bài và xem người học thường trả lời sai ở đâu.',
     learning: 'Theo dõi hoạt động học, tỷ lệ đúng, tỷ lệ quay lại và các từ khó.',
     games: 'Theo dõi lượt chơi, điểm, màn vượt qua và những từ thường bị bỏ lỡ.',
+    revenue: 'Theo dõi giao dịch VNPay Sandbox đã thanh toán theo ngày và theo chủ đề.',
   };
   return `
     <div class="page-head">
@@ -416,6 +419,7 @@ function renderRows() {
         </div>
         <h3>${escape(t.name)}</h3>
         <p class="topic-slug">/${escape(t.slug)}</p>
+        <div><span class="badge ${t.is_paid ? 'paid-topic' : 'neutral'}">${t.is_paid ? `VIP · ${currency.format(t.price_vnd)}` : 'Miễn phí'}</span></div>
         <div class="topic-bottom">
           <span class="topic-count-badge">${icon('book')} ${num(t.vocabulary_count)} từ vựng</span>
           <div class="row-actions">
@@ -604,6 +608,10 @@ function editor(type,id) {
       + field('Biểu tượng *','symbol',item.symbol || '📚','required maxlength="20"')
       + field('Slug *','slug',item.slug,'required maxlength="50" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="vi-du: everyday-life"',true)
       + '<p class="muted full">Slug dùng chữ thường không dấu, số và dấu gạch ngang.</p>'
+      + `<label class="field"><span class="field-title">Quyền truy cập</span><select name="is_paid">
+        <option value="false">Miễn phí</option><option value="true" ${item.is_paid ? 'selected' : ''}>VIP · Trả phí</option>
+        </select></label>`
+      + field('Giá (VNĐ)','price_vnd',item.price_vnd || '', 'type="number" min="5000" max="100000000" step="1" required')
     : field('Từ tiếng Anh *','word',item.word,'required maxlength="100"')
       + field('Phiên âm IPA','ipa',item.ipa,'maxlength="100" placeholder="/ˈæp.əl/"')
       + wordContentSection('meaning',item.meanings?.length ? item.meanings : [{}])
@@ -612,13 +620,24 @@ function editor(type,id) {
 
   showDialog(`${id ? 'Chỉnh sửa' : 'Thêm'} ${topic ? 'chủ đề' : 'từ vựng'}`,`<form id="edit-form" class="dialog-body"><div class="form-grid">${fields}</div><div id="form-error" role="alert"></div></form>`,'<button class="btn" type="button" data-close>Hủy</button><button class="btn primary" type="submit" form="edit-form" id="save">Lưu thay đổi</button>');
   const form = dialog.querySelector('#edit-form');
-  if (!topic) bindWordContent(form);
+  if (topic) {
+    const access = form.elements.is_paid, price = form.elements.price_vnd;
+    const updatePrice = () => {
+      price.disabled = access.value !== 'true';
+      price.closest('label').hidden = price.disabled;
+    };
+    access.addEventListener('change', updatePrice);
+    updatePrice();
+  } else bindWordContent(form);
   form.onsubmit = async event => {
     event.preventDefault(); if (state.busy) return;
     const values = new FormData(form);
     const fields = topic ? ['name','symbol','slug'] : ['word','ipa'];
     const payload = Object.fromEntries(fields.map(key => [key,values.get(key).trim()]));
-    if (!topic) {
+    if (topic) {
+      payload.is_paid = values.get('is_paid') === 'true';
+      payload.price_vnd = payload.is_paid ? form.elements.price_vnd.valueAsNumber : 0;
+    } else {
       try {
         payload.topic_ids = values.getAll('topic_ids').map(Number);
         if (payload.topic_ids.length > 50) throw new Error('Chỉ được chọn tối đa 50 chủ đề.');

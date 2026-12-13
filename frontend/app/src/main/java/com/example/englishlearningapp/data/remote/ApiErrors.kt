@@ -6,7 +6,9 @@ import org.json.JSONObject
 import retrofit2.Response
 import java.io.IOException
 
-class ApiException(val status: Int, message: String) : Exception(message)
+class ApiException(val status: Int, message: String, val detail: String? = null) : Exception(message) {
+    val requiresTopicPurchase get() = status == 403 && detail == "Topic purchase required"
+}
 fun <T> Response<T>.requireData(): T {
     if (!isSuccessful) {
         val detail = runCatching {
@@ -23,6 +25,12 @@ fun <T> Response<T>.requireData(): T {
             "Email already exists" -> "Email đã được sử dụng"
             "Invalid username or password" -> "Sai tên đăng nhập hoặc mật khẩu"
             "Admin access required" -> "Tài khoản không còn quyền quản trị."
+            "Topic purchase required" -> "Hãy mở khóa chủ đề VIP để sử dụng bộ từ này."
+            "VNPay Sandbox chưa được cấu hình.",
+            "Chỉ tài khoản người học mới có thể mua chủ đề.",
+            "Chủ đề này đang miễn phí.",
+            "Đang chờ VNPay xác nhận đơn cũ. Hãy kiểm tra lại sau ít phút.",
+            "Không tìm thấy đơn thanh toán." -> detail.orEmpty()
             "Topic not found" -> "Chủ đề không còn tồn tại. Hãy tải lại danh sách."
             "Topic still contains vocabulary" -> "Chủ đề còn có từ vựng. Hãy chuyển từ sang chủ đề khác trước khi xóa."
             "Data conflict; name or slug already exists" -> "Từ hoặc mã chủ đề đã tồn tại. Hãy tải lại danh sách."
@@ -30,7 +38,7 @@ fun <T> Response<T>.requireData(): T {
             "Vocabulary not found" -> "Từ vựng không còn tồn tại"
             else -> if (code()==401) "Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại." else "Máy chủ trả lỗi ${code()}. Hãy thử lại."
         }
-        throw ApiException(code(),message)
+        throw ApiException(code(),message,detail)
     }
     return body() ?: throw Exception("Máy chủ chưa trả dữ liệu hợp lệ.")
 }

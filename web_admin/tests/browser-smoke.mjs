@@ -59,6 +59,12 @@ const backend = http.createServer(async(req,res) => {
     });
     result={...gameDay,start_date:daily[0].date,end_date:gameDay.date,daily,most_missed_words:[{word:'cat',misses:2}]};
   }
+  else if (route==='/admin/payments/revenue') {
+    reportRequests.push(req.url);
+    result={days:Number(searchParams.get('days')),total_revenue_vnd:25000,paid_orders:1,
+      daily:[{date:'2026-11-25',revenue_vnd:25000,paid_orders:1}],
+      topics:[{topic_id:1,topic_name:'Động vật',revenue_vnd:25000,paid_orders:1}]};
+  }
   else if(route==='/admin/users') result=users;
   else if(route==='/admin/users/2/lock' && req.method==='PATCH') {users[1].is_locked=data.is_locked;result=users[1];writes.push({route,data});}
   else if(route==='/admin/users/2' && req.method==='DELETE') {assert.equal(data.username,'learner');users.splice(1,1);result={message:'User deleted'};writes.push({route,data});}
@@ -66,6 +72,7 @@ const backend = http.createServer(async(req,res) => {
   else if(route==='/admin/topics' && req.method==='GET') result=topics;
   else if(route==='/admin/vocabularies' && req.method==='GET') result=words;
   else if(route==='/admin/topics' && req.method==='POST') {result={...data,topic_id:ident++,vocabulary_count:0};topics.push(result);writes.push({route,data});}
+  else if(/^\/admin\/topics\/\d+$/.test(route) && req.method==='PUT') {const topic=topics.find(t=>t.topic_id===Number(route.split('/').at(-1)));Object.assign(topic,data);result=topic;writes.push({route,data});}
   else if(route.startsWith('/admin/topics/') && req.method==='DELETE') {const index=topics.findIndex(t=>t.topic_id===Number(route.split('/').at(-1)));topics.splice(index,1);result={message:'Topic deleted'};writes.push({route});}
   else if(route==='/admin/vocabularies' && req.method==='POST') {result={...data,...wordContent(data),vocabulary_id:ident++,level:'BEGINNER',topics:topics.filter(t=>data.topic_ids.includes(t.topic_id)),relations:[]};words.push(result);writes.push({route,data});}
   else if(route.startsWith('/admin/vocabularies/') && req.method==='PUT') {const word=words.find(w=>w.vocabulary_id===Number(route.split('/').at(-1)));Object.assign(word,data,wordContent(data));result=word;writes.push({route,data});}
@@ -101,8 +108,17 @@ try {
   const dashboardImage=await cdp('Page.captureScreenshot',{format:'png'});
   const dashboardPath=path.join(os.tmpdir(),'english-admin-dashboard.png');await writeFile(dashboardPath,Buffer.from(dashboardImage.data,'base64'));
   await click('[data-quick=topic]');await wait("Boolean(document.querySelector('#edit-form')) && document.querySelector('#editor').open");
-  await fill('[name=name]','Đồ ăn');await fill('[name=slug]','food');await submit('#edit-form');
+  await fill('[name=name]','Đồ ăn');await fill('[name=slug]','food');
+  assert.equal(await evaluate("document.querySelector('[name=price_vnd]').disabled"),true);
+  await fill('[name=is_paid]','true');
+  await evaluate("document.querySelector('[name=is_paid]').dispatchEvent(new Event('change',{bubbles:true}))");
+  await fill('[name=price_vnd]','1000');await submit('#edit-form');
+  assert.equal(await evaluate("document.querySelector('[name=price_vnd]').validity.rangeUnderflow"),true);
+  await fill('[name=price_vnd]','25000');await submit('#edit-form');
   await wait("!document.querySelector('#editor').open && document.querySelectorAll('.topic-card').length===2");
+  assert.equal(writes.at(-1).data.is_paid,true);
+  assert.equal(writes.at(-1).data.price_vnd,25000);
+  assert.match(await evaluate("document.querySelector('.paid-topic').textContent"),/VIP · 25\.000/);
   await evaluate("location.hash='vocabulary'");await wait("Boolean(document.querySelector('[data-edit=\"1\"]'))");
   await click('[data-edit="1"]');await fill('[name=meaning_vi]','mèo nhà');
   await click('[data-content-kind="meaning"] [data-add-content]');
@@ -124,6 +140,13 @@ try {
   await click('[data-detail="3"]');await wait("document.querySelector('#editor').open");await click('[data-close]');
   await evaluate("location.hash='topics'");await wait("document.querySelectorAll('.topic-card').length===2");
   assert.equal(await evaluate("document.querySelector('[data-delete=\"1\"]').disabled"),true);
+  await click('[data-edit="2"]');
+  await fill('[name=is_paid]','false');
+  await evaluate("document.querySelector('[name=is_paid]').dispatchEvent(new Event('change',{bubbles:true}))");
+  await submit('#edit-form');
+  await wait("!document.querySelector('#editor').open && Boolean(document.querySelector('[data-delete=\"2\"]')) && !document.querySelector('.paid-topic')");
+  assert.equal(writes.at(-1).data.is_paid,false);
+  assert.equal(writes.at(-1).data.price_vnd,0);
   await click('[data-delete="2"]');await click('#confirm-delete');await wait("!document.querySelector('#editor').open && document.querySelectorAll('.topic-card').length===1");
   await evaluate("location.hash='users'");await wait("document.querySelectorAll('tbody tr').length===2");
   assert.equal(await evaluate("Boolean(document.querySelector('[data-user-lock=\"1\"]'))"),false);
@@ -133,9 +156,9 @@ try {
   await writeFile(path.join(os.tmpdir(),'english-admin-user-progress.png'),Buffer.from(progressImage.data,'base64'));
   assert.ok(await evaluate("document.querySelector('#editor').textContent.includes('cat')"));await click('[data-close]');
   await click('[data-user-lock="2"]');await click('#confirm-user-lock');
-  await wait("!document.querySelector('#editor').open && document.querySelector('[data-user-lock=\"2\"]').textContent==='Mở khóa'");
+  await wait("!document.querySelector('#editor').open && document.querySelector('[data-user-lock=\"2\"]')?.textContent==='Mở khóa'");
   await click('[data-user-lock="2"]');await click('#confirm-user-lock');
-  await wait("!document.querySelector('#editor').open && document.querySelector('[data-user-lock=\"2\"]').textContent==='Khóa'");
+  await wait("!document.querySelector('#editor').open && document.querySelector('[data-user-lock=\"2\"]')?.textContent==='Khóa'");
   await click('[data-user-delete="2"]');await fill('#delete-user-form [name=username]','wrong');await submit('#delete-user-form');
   assert.match(await evaluate("document.querySelector('#form-error').textContent"),/chưa khớp/);
   assert.equal(users.length,2);
@@ -180,13 +203,21 @@ try {
   await wait("document.querySelectorAll('.analytics-point').length===90");
   assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth'));
   assert.ok(await evaluate("document.querySelector('.analytics-chart-scroll').scrollWidth > document.querySelector('.analytics-chart-scroll').clientWidth"));
+  await evaluate("location.hash='revenue'");
+  await wait("Boolean(document.querySelector('#revenue-topics-heading'))");
+  assert.match(await evaluate("document.querySelector('.analytics-card strong').textContent"),/25\.000/);
+  assert.match(await evaluate("document.querySelector('[aria-labelledby=revenue-topics-heading] tbody').textContent"),/Động vật/);
+  await fill('[name=days]','7');
+  await evaluate("document.querySelector('[name=days]').dispatchEvent(new Event('change',{bubbles:true}))");
+  await wait("document.querySelector('.analytics-period')?.textContent.includes('7 ngày')");
+  assert.equal(reportRequests.at(-1),'/admin/payments/revenue?days=7');
   await evaluate("location.hash='dashboard'");await wait("document.querySelectorAll('.stat-number').length===4");
   assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth'));
   await click('#open-menu');assert.equal(await evaluate("document.querySelector('#sidebar').classList.contains('open')"),true);await click('#close-menu');
   const mobileImage=await cdp('Page.captureScreenshot',{format:'png'});const mobilePath=path.join(os.tmpdir(),'english-admin-mobile.png');await writeFile(mobilePath,Buffer.from(mobileImage.data,'base64'));
   await click('#logout');await wait("Boolean(document.querySelector('#login-form'))");assert.equal(await evaluate("sessionStorage.getItem('admin_token')"),null);
   assert.deepEqual(errors,[]);
-  console.log('PASS: admin permissions, vocabulary and user management, quiz filtering and detail, learning charts, game filters, mobile and logout.');
+  console.log('PASS: admin permissions, vocabulary and user management, quiz filtering and detail, learning charts, game filters, VIP pricing, revenue, mobile and logout.');
   console.log(`Desktop screenshot: ${dashboardPath}\nMobile screenshot: ${mobilePath}`);
 } finally {
   socket?.close();

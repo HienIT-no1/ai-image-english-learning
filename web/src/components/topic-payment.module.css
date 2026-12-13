@@ -1,0 +1,38 @@
+.badge {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  background: #fac97216;
+  border: 1px solid #fac97245;
+  border-radius: 6px;
+  color: #ffda97;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.payment {
+  display: grid;
+  gap: 16px;
+  margin: 14px 0 20px;
+  padding: clamp(16px, 3vw, 26px);
+}
+
+.heading,
+.status {
+  display: grid;
+  gap: 6px;
+}
+
+.status small {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}

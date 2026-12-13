@@ -1,6 +1,7 @@
 package com.example.englishlearningapp.data.local
 
 import android.content.Context
+import com.example.englishlearningapp.data.model.TopicOrderDraft
 import org.json.JSONArray
 
 /** Session, per-account API cache and retry requests. PostgreSQL owns learning results. */
@@ -8,6 +9,18 @@ class LearningStore(private val context: Context) {
     private val sessionPrefs = context.getSharedPreferences("learning_demo", Context.MODE_PRIVATE)
     val userId: Long? get() = sessionPrefs.getLong("active_user_id", 0).takeIf { it > 0 }
     private val prefs get() = context.getSharedPreferences("learning_user_${userId ?: "guest"}", Context.MODE_PRIVATE)
+
+    fun topicOrderDraft(topicId: Long): TopicOrderDraft? {
+        val clientOrderId = prefs.getString("checkout_client_$topicId", null) ?: return null
+        return TopicOrderDraft(clientOrderId, prefs.getString("checkout_ref_$topicId", null))
+    }
+
+    fun saveTopicOrderDraft(topicId: Long, draft: TopicOrderDraft?) {
+        prefs.edit()
+            .putString("checkout_client_$topicId", draft?.clientOrderId)
+            .putString("checkout_ref_$topicId", draft?.orderRef)
+            .apply()
+    }
 
     fun activateUser(user: com.example.englishlearningapp.data.model.UserDto, adoptLegacy: Boolean = false) {
         val id = requireNotNull(user.userId)

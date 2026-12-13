@@ -6,6 +6,9 @@ class TopicSummary(BaseModel):
     slug: str
     name: str
     symbol: str
+    is_paid: bool = False
+    price_vnd: int = 0
 
 class TopicResponse(TopicSummary):
     vocabulary_count: int
+    has_access: bool

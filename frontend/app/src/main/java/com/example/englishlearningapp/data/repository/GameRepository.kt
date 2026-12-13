@@ -26,7 +26,16 @@ class GameRepository(private val api: ApiService,private val store: LearningStor
     private fun check(expected: String) { if (store.token!=expected) throw CancellationException("Session changed") }
     private suspend fun flush(expected: String) {
         val queued=pending?.let { gson.fromJson(it,PendingGameFinish::class.java) } ?: return
-        api.finishGame(queued.runId,queued.roundId,queued.request,"Bearer $expected",path).requireData()
+        try {
+            api.finishGame(queued.runId,queued.roundId,queued.request,"Bearer $expected",path).requireData()
+        } catch (error: ApiException) {
+            if (!error.requiresTopicPurchase) throw error
+            check(expected)
+            pending=null
+            active=null
+            clearLocal()
+            return
+        }
         check(expected);pending=null
         learning.load();check(expected)
     }
@@ -45,7 +54,16 @@ class GameRepository(private val api: ApiService,private val store: LearningStor
                     active=gson.toJson(it);clearLocal()
                 }
             }
-            val result=api.startGame(request,"Bearer $expected",path).requireData()
+            val result=try {
+                api.startGame(request,"Bearer $expected",path).requireData()
+            } catch (error: ApiException) {
+                if (error.requiresTopicPurchase) {
+                    check(expected)
+                    active=null
+                    clearLocal()
+                }
+                throw error
+            }
             check(expected);result
         }
     }

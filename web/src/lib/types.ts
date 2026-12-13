@@ -1,4 +1,18 @@
-export type Topic = { topic_id: number; slug: string; name: string; symbol: string; vocabulary_count?: number };
+export type Topic = {
+  topic_id: number; slug: string; name: string; symbol: string; vocabulary_count?: number;
+  is_paid?: boolean; price_vnd?: number; has_access?: boolean;
+};
+export type PaymentOrder = {
+  order_ref: string; topic_id: number; amount_vnd: number;
+  status: 'PENDING' | 'PAID' | 'FAILED' | 'EXPIRED';
+  retry_after?: string | null;
+  payment_url: string | null; paid_at: string | null;
+};
+export type RevenueReport = {
+  days: number; total_revenue_vnd: number; paid_orders: number;
+  daily: {date: string; revenue_vnd: number; paid_orders: number}[];
+  topics: {topic_id: number; topic_name: string; revenue_vnd: number; paid_orders: number}[];
+};
 export type Meaning = { meaning_id?: number; meaning_vi: string; definition_en?: string | null };
 export type Example = { example_id?: number; sentence_en: string; sentence_vi?: string | null };
 export type Word = {

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { allowedPath, isMutation, sameOrigin } from '@/lib/proxy-policy.mjs';
+import { allowedPath, historyPath, isMutation, paymentMethod, sameOrigin } from '@/lib/proxy-policy.mjs';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -9,7 +9,9 @@ async function handle(request: NextRequest, context: { params: Promise<{path: st
   const { path: parts } = await context.params;
   const path = parts.join('/');
   if (!allowedPath(path)) return NextResponse.json({detail: 'Không tìm thấy API.'}, {status: 404});
-  if (path.startsWith('auth/') && request.method !== (path === 'auth/session' ? 'GET' : 'POST')) {
+  const payment = paymentMethod(path);
+  if ((payment && request.method !== payment) || (historyPath(path) && request.method !== 'GET') ||
+      (path.startsWith('auth/') && request.method !== (path === 'auth/session' ? 'GET' : 'POST'))) {
     return NextResponse.json({detail:'Phương thức không được hỗ trợ.'}, {status:405});
   }
   // Next may normalize 127.0.0.1 to localhost in request.url. Compare with the

@@ -67,7 +67,7 @@ await test('HTTP proxy contract', async t => {
     assert.equal(res.status,409); assert.equal((await res.json()).detail,'Topic still contains vocabulary');
   });
   await t.test('forwards read-only quiz and analytics routes with filters', async () => {
-    const paths = ['/admin/quizzes?status=COMPLETED', '/admin/quizzes/summary', '/admin/quizzes/23', '/admin/analytics/learning?days=7', '/admin/analytics/games?days=30&game_type=WORD_DEFENSE'];
+    const paths = ['/admin/quizzes?status=COMPLETED', '/admin/quizzes/summary', '/admin/quizzes/23', '/admin/analytics/learning?days=7', '/admin/analytics/games?days=30&game_type=WORD_DEFENSE', '/admin/payments/revenue?days=30'];
     for (const path of paths) {
       const res = await fetch(`${url}/api${path}`,{headers:{Authorization:'Bearer test-token'}});
       assert.equal(res.status,200);
@@ -77,7 +77,7 @@ await test('HTTP proxy contract', async t => {
     }
   });
   await t.test('rejects unrelated API routes, files and unsupported methods', async () => {
-    for (const route of ['/api/database','/api/auth/register','/server.mjs','/package.json','/.env','/../backend/.env','/%2e%2e/backend/.env']) assert.equal((await fetch(url+route)).status,404,route);
+    for (const route of ['/api/database','/api/auth/register','/api/payments/orders','/api/payments/vnpay/ipn','/server.mjs','/package.json','/.env','/../backend/.env','/%2e%2e/backend/.env']) assert.equal((await fetch(url+route)).status,404,route);
     assert.equal((await fetch(`${url}/api/admin/users`,{method:'DELETE'})).status,404);
     assert.equal((await fetch(`${url}/api/admin/vocabularies/1`,{method:'DELETE'})).status,404);
     assert.equal((await fetch(url,{method:'POST'})).status,405);

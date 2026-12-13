@@ -13,7 +13,7 @@ def start(data:GameStart,user:User=Depends(get_current_user),db:Session=Depends(
 
 @router.get("/{run_id}",response_model=GameResponse)
 def read(run_id:int=Path(gt=0),user:User=Depends(get_current_user),db:Session=Depends(get_db)):
-    return service.response(db,service.owned(db,user.user_id,run_id))
+    return service.response(db,service.owned(db,user,run_id),user)
 
 @router.post("/{run_id}/rounds/{round_id}/finish",response_model=GameResponse)
 def finish(data:GameFinish,run_id:int=Path(gt=0),round_id:int=Path(gt=0),user:User=Depends(get_current_user),db:Session=Depends(get_db)):
@@ -34,7 +34,7 @@ def start_defense(data:DefenseStart,user:User=Depends(get_current_user),db:Sessi
 
 @defense_router.get("/{run_id}",response_model=GameResponse)
 def read_defense(run_id:int=Path(gt=0),user:User=Depends(get_current_user),db:Session=Depends(get_db)):
-    return service.response(db,service.owned(db,user.user_id,run_id,game_type="WORD_DEFENSE"))
+    return service.response(db,service.owned(db,user,run_id,game_type="WORD_DEFENSE"),user)
 
 @defense_router.post("/{run_id}/rounds/{round_id}/finish",response_model=GameResponse)
 def finish_defense(data:GameFinish,run_id:int=Path(gt=0),round_id:int=Path(gt=0),user:User=Depends(get_current_user),db:Session=Depends(get_db)):

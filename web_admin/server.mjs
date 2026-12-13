@@ -33,7 +33,7 @@ export function createAdminServer({ backend = process.env.BACKEND_URL || 'http:/
           ['/auth/login', ['POST']], ['/users/me', ['GET']], ['/admin/summary', ['GET']],
           ['/admin/users', ['GET']], ['/admin/topics', ['GET', 'POST']], ['/admin/vocabularies', ['GET', 'POST']],
           ['/admin/quizzes', ['GET']], ['/admin/quizzes/summary', ['GET']],
-          ['/admin/analytics/learning', ['GET']], ['/admin/analytics/games', ['GET']],
+          ['/admin/analytics/learning', ['GET']], ['/admin/analytics/games', ['GET']], ['/admin/payments/revenue', ['GET']],
         ]);
         const methods = allowed.get(route) || (
           /^\/admin\/topics\/[1-9]\d*$/.test(route) ? ['PUT', 'DELETE'] :

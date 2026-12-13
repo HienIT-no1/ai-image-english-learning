@@ -13,10 +13,10 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 from app.models.game import GameRun, GameRound
 from app.models.user import User
-from app.models.topic import Topic
 from app.models.collection import Collection, CollectionWord
 from app.models.learning import LearningProgress
 from app.models.vocabulary import Vocabulary
+from app.repositories.topic_access import PURCHASE_REQUIRED, locked_vocabulary_ids, require_topic_access
 from app.repositories.vocabulary_repository import get_all_vocabularies
 from app.repositories.learning_repository import record_event, summary
 from app.schemas.vocabulary import VocabularyResponse
@@ -25,12 +25,19 @@ from app.schemas.game import GameStart, GameFinish, GameResponse, GameRoundRespo
 ROUND_SIZE = 20
 RANDOM_STAGES = 5
 
-def owned(db: Session, user_id: int, run_id: int, lock=False, game_type="WORD_SHOOTER"):
-    query = select(GameRun).where(GameRun.run_id==run_id,GameRun.user_id==user_id,GameRun.game_type==game_type)
+def owned(db: Session, user: User, run_id: int, lock=False, game_type="WORD_SHOOTER"):
+    query = select(GameRun).where(GameRun.run_id==run_id,GameRun.user_id==user.user_id,GameRun.game_type==game_type)
     if lock: query=query.with_for_update()
     run=db.scalar(query)
     if run is None: raise HTTPException(404,"Game not found")
+    require_run_access(db,run,user)
     return run
+
+def require_run_access(db: Session, run: GameRun, user: User):
+    if run.topic_id is not None:
+        require_topic_access(db,run.topic_id,user)
+    if locked_vocabulary_ids(db,{word['vocabulary_id'] for word in run.pool},user):
+        raise HTTPException(403,PURCHASE_REQUIRED)
 
 def rounds(db, run):
     return list(db.scalars(select(GameRound).where(GameRound.run_id==run.run_id).order_by(GameRound.sequence)).all())
@@ -39,22 +46,28 @@ def solved_ids(history):
     return {r['vocabulary_id'] for stage in history if stage.status=='PASSED'
             for r in stage.results if r['outcome']=='SOLVED'}
 
-def response(db, run, current=None):
+def response(db, run, user, current=None):
     history=rounds(db,run)
     stage=current or history[-1]
     solved=solved_ids(history)
+    related_ids={relation['related_vocabulary_id'] for word in stage.words for relation in word.get('relations', [])
+                 if relation.get('related_vocabulary_id') is not None}
+    locked=locked_vocabulary_ids(db,related_ids,user)
+    words=[{**word, 'relations': [row for row in word.get('relations', [])
+                                  if row.get('related_vocabulary_id') not in locked]}
+           for word in stage.words] if locked else stage.words
     return GameResponse(run_id=run.run_id,game_type=run.game_type,learning_mode=run.learning_mode,
         checkpoint=run.game_type=="WORD_DEFENSE" and stage.status=="PASSED" and stage.stage%5==0 and run.completed_at is None,
         source=run.source,topic_id=run.topic_id,
         pool_count=len(run.pool),remaining_count=sum(w['vocabulary_id'] not in solved for w in run.pool),
         completed=run.completed_at is not None,total_score=sum(r.score for r in history),
-        round=GameRoundResponse(round_id=stage.round_id,stage=stage.stage,words=stage.words,
+        round=GameRoundResponse(round_id=stage.round_id,stage=stage.stage,words=words,
             results=stage.results,status=stage.status,correct_count=stage.correct_count,
             missed_count=stage.missed_count,max_combo=stage.max_combo,score=stage.score))
 
 def pool_for(db, user, data):
-    if data.source=='TOPIC' and db.get(Topic,data.topic_id) is None:
-        raise HTTPException(404,"Topic not found")
+    if data.source=='TOPIC':
+        require_topic_access(db,data.topic_id,user)
     saved=set(db.scalars(select(CollectionWord.vocabulary_id).join(Collection,
         Collection.collection_id==CollectionWord.collection_id).where(Collection.user_id==user.user_id)).all())
     # A wrong answer remains difficult until its latest review succeeds.
@@ -74,7 +87,7 @@ def pool_for(db, user, data):
     level_rank={'A1':0,'A2':1,'B1':2,'B2':3,'BEGINNER':0,'INTERMEDIATE':2,'ADVANCED':3}
     max_rank=level_rank.get(user.cefr_level or 'A1',0)
     pool=[];seen=set()
-    for word in get_all_vocabularies(db,data.topic_id):
+    for word in get_all_vocabularies(db,data.topic_id,viewer=user):
         normalized=word.word.strip().lower()
         if not word.meanings or not word.meanings[0].meaning_vi.strip(): continue
         # Separators are prefilled by the game; unsupported alphabets are never untypeable targets.
@@ -103,16 +116,17 @@ def start(db: Session,user: User,data: GameStart,game_type="WORD_SHOOTER"):
             db.flush()
     if (run.source,run.topic_id,run.game_type,run.learning_mode)!=(data.source,data.topic_id,game_type,mode):
         raise HTTPException(409,"Game session key already used for different data")
-    result=response(db,run);db.commit();return result
+    require_run_access(db,run,user)
+    result=response(db,run,user);db.commit();return result
 
 def finish(db: Session,user: User,run_id: int,round_id: int,data: GameFinish,game_type="WORD_SHOOTER"):
-    run=owned(db,user.user_id,run_id,True,game_type)
+    run=owned(db,user,run_id,True,game_type)
     stage=db.scalar(select(GameRound).where(GameRound.run_id==run_id,GameRound.round_id==round_id))
     if stage is None: raise HTTPException(404,"Round not found")
     payload=[r.model_dump(mode='json') for r in data.results]
     if stage.status!='PLAYING':
         if stage.results!=payload: raise HTTPException(409,"Round already submitted differently")
-        return response(db,run,stage)
+        return response(db,run,user,stage)
     if rounds(db,run)[-1].round_id!=round_id: raise HTTPException(409,"Round is not current")
     by_id={w['vocabulary_id']:w for w in stage.words}
     seen=set();missed=correct=combo=best=score=0
@@ -145,17 +159,17 @@ def finish(db: Session,user: User,run_id: int,round_id: int,data: GameFinish,gam
         run.completed_at=datetime.now(timezone.utc)
     progress=summary(db,user)
     user.current_streak=progress.current_streak;user.longest_streak=progress.longest_streak
-    result=response(db,run,stage);db.commit();return result
+    result=response(db,run,user,stage);db.commit();return result
 
 def advance(db: Session,user: User,run_id: int,round_id: int,game_type="WORD_SHOOTER"):
-    run=owned(db,user.user_id,run_id,True,game_type)
+    run=owned(db,user,run_id,True,game_type)
     history=rounds(db,run)
     previous=next((r for r in history if r.round_id==round_id),None)
     if previous is None: raise HTTPException(404,"Round not found")
     if previous.status=='PLAYING': raise HTTPException(409,"Round incomplete")
     # Retry of a transition returns its existing successor, never skips a round.
     successor=next((r for r in history if r.sequence==previous.sequence+1),None)
-    if successor is not None: return response(db,run,successor)
+    if successor is not None: return response(db,run,user,successor)
     if run.completed_at is not None: raise HTTPException(409,"Game is complete")
     if previous.status=='FAILED':
         words=previous.words;number=previous.stage
@@ -169,14 +183,14 @@ def advance(db: Session,user: User,run_id: int,round_id: int,game_type="WORD_SHO
         random.SystemRandom().shuffle(words)
         number=previous.stage+1
     db.add(GameRound(run_id=run_id,sequence=previous.sequence+1,stage=number,words=words))
-    db.flush();result=response(db,run);db.commit();return result
+    db.flush();result=response(db,run,user);db.commit();return result
 
 
 def complete_defense(db: Session,user: User,run_id: int):
-    run=owned(db,user.user_id,run_id,True,"WORD_DEFENSE")
-    if run.completed_at is not None:return response(db,run)
+    run=owned(db,user,run_id,True,"WORD_DEFENSE")
+    if run.completed_at is not None:return response(db,run,user)
     current=rounds(db,run)[-1]
     if current.status!="PASSED" or current.stage%5!=0:
         raise HTTPException(409,"Finish a five-stage checkpoint before ending the chapter")
     run.completed_at=datetime.now(timezone.utc)
-    result=response(db,run);db.commit();return result
+    result=response(db,run,user);db.commit();return result

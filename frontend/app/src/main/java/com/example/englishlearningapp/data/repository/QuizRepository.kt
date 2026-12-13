@@ -24,7 +24,15 @@ class QuizRepository(private val api: ApiService,private val store: LearningStor
     }
     private suspend fun flush(expected: String) {
         val data=store.pendingQuizAnswer?.let { gson.fromJson(it,PendingQuizAnswer::class.java) } ?: return
-        val response=learning.answerQuiz(data.attemptId,data.request,expected)
+        val response=try {
+            learning.answerQuiz(data.attemptId,data.request,expected)
+        } catch (error: ApiException) {
+            if (!error.requiresTopicPurchase) throw error
+            check(expected)
+            store.pendingQuizAnswer=null
+            store.activeQuiz=null
+            return
+        }
         check(expected);catalog.remember(listOf(response.feedback.word))
         store.pendingQuizAnswer=null
     }
@@ -37,19 +45,31 @@ class QuizRepository(private val api: ApiService,private val store: LearningStor
         check(expected);flush(expected)
         val type=when(mode) { "image"->"IMAGE_TO_WORD";"word"->"WORD_TO_IMAGE";"listen"->"LISTENING";"fill"->"FILL_BLANK";else->"MIXED" }
         val previous=store.activeQuiz?.let { gson.fromJson(it,QuizStartRequest::class.java) }
-        if (previous!=null && previous.quizType!=type) {
-            val old=api.startQuiz(previous,"Bearer $expected").requireData()
-            if (!old.completed && !old.aborted) api.abortQuiz(old.attemptId,"Bearer $expected").requireData()
-            check(expected)
+        val old=previous?.let { request ->
+            try {
+                api.startQuiz(request,"Bearer $expected").requireData()
+            } catch (error: ApiException) {
+                if (!error.requiresTopicPurchase) throw error
+                check(expected)
+                store.activeQuiz=null
+                null
+            }
         }
-        val request=if (previous?.quizType==type) previous else QuizStartRequest(type,8,UUID.randomUUID().toString())
-        check(expected);store.activeQuiz=gson.toJson(request)
-        var data=api.startQuiz(request,"Bearer $expected").requireData()
         check(expected)
-        if (data.aborted) {
-            val replacement=QuizStartRequest(type,8,UUID.randomUUID().toString())
-            store.activeQuiz=gson.toJson(replacement);data=api.startQuiz(replacement,"Bearer $expected").requireData();check(expected)
+        if (old!=null && previous?.quizType!=type && !old.completed && !old.aborted) {
+            try {
+                api.abortQuiz(old.attemptId,"Bearer $expected").requireData()
+            } catch (error: ApiException) {
+                if (!error.requiresTopicPurchase) throw error
+            }
         }
+        check(expected)
+        val data=if (old!=null && previous?.quizType==type && !old.aborted) old else {
+            val request=QuizStartRequest(type,8,UUID.randomUUID().toString())
+            store.activeQuiz=gson.toJson(request)
+            api.startQuiz(request,"Bearer $expected").requireData()
+        }
+        check(expected)
         remember(data)
         if (data.completed) store.activeQuiz=null
         data

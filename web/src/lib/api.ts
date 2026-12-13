@@ -1,5 +1,10 @@
 export class ApiError extends Error {
-  constructor(message: string, public status: number) { super(message); }
+  constructor(message: string, public status: number, public detail?: string) { super(message); }
+}
+
+const topicPurchaseRequired = 'Topic purchase required';
+export function needsTopicPurchase(error: unknown) {
+  return error instanceof ApiError && error.status === 403 && error.detail === topicPurchaseRequired;
 }
 
 export async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
@@ -11,11 +16,11 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
   const body = await response.json().catch(() => null);
   if (!response.ok) {
     const detail = body?.detail;
-    const message = typeof detail === 'string' ? detail : Array.isArray(detail)
+    const message = detail === topicPurchaseRequired ? 'Nội dung thuộc chủ đề VIP. Hãy mở khóa trong mục Khám phá chủ đề.' : typeof detail === 'string' ? detail : Array.isArray(detail)
       ? detail.map((d: { loc?: string[]; msg?: string }) => `${d.loc?.slice(1).join('.') ?? ''}: ${d.msg ?? 'Dữ liệu không hợp lệ'}`).join('; ')
       : `Không thực hiện được yêu cầu (${response.status}).`;
     if (response.status === 401 && !path.startsWith('auth/')) window.dispatchEvent(new Event('session-expired'));
-    throw new ApiError(message, response.status);
+    throw new ApiError(message, response.status, typeof detail === 'string' ? detail : undefined);
   }
   return body as T;
 }

@@ -1,7 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
+from app.core.auth import get_optional_current_user
 from app.core.database import get_db
+from app.models.user import User
 from app.schemas.vocabulary import VocabularyResponse
 from app.services.vocabulary_service import (
     get_vocabulary,
@@ -20,9 +22,10 @@ router = APIRouter(
     response_model=list[VocabularyResponse]
 )
 def get_all_vocabularies(
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    user: User | None = Depends(get_optional_current_user),
 ):
-    return get_vocabularies(db)
+    return get_vocabularies(db, user)
 
 
 @router.get(
@@ -31,11 +34,13 @@ def get_all_vocabularies(
 )
 def get_vocabulary_detail(
     vocabulary_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    user: User | None = Depends(get_optional_current_user),
 ):
     vocabulary = get_vocabulary(
         db,
-        vocabulary_id
+        vocabulary_id,
+        user,
     )
 
     if vocabulary is None:

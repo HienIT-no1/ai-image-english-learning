@@ -10,6 +10,8 @@ class TopicInput(AdminInput):
     name: str = Field(min_length=1, max_length=100)
     slug: str = Field(min_length=1, max_length=50, pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
     symbol: str = Field(default="📚", min_length=1, max_length=20)
+    is_paid: bool | None = Field(default=None, strict=True)
+    price_vnd: int | None = Field(default=None, strict=True, ge=0, le=100_000_000)
 
 class VocabularyMeaningInput(AdminInput):
     meaning_id: PositiveInt | None = None

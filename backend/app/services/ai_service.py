@@ -8,6 +8,7 @@ from app.models.image import Image
 from app.models.topic import Topic, vocabulary_topics
 from app.models.user import User
 from app.models.vocabulary import Vocabulary, VocabularyMeaning
+from app.repositories.topic_access import locked_vocabulary_ids
 from app.schemas.ai import BoundingBox, DetectionItem, VocabularyDetail
 from app.services.ai_detection import decode_image, detect_candidates
 from app.services.cloudinary_service import upload_image_bytes, delete_uploaded_image, ImageStorageError
@@ -526,7 +527,8 @@ def get_default_audio_url(word: str) -> str:
     return f"https://dict.youdao.com/dictvoice?audio={urllib.parse.quote_plus(word)}&type=2"
 
 
-def lookup_vocabulary(db: Session, raw_label: str, auto_create: bool=False) -> VocabularyDetail:
+def lookup_vocabulary(db: Session, raw_label: str, auto_create: bool=False,
+                      viewer: User | None=None) -> VocabularyDetail:
     key=raw_label.strip().lower()
     canonical,ipa,meaning=LABEL_METADATA.get(key,(raw_label.replace("_"," ").strip(),None,raw_label.replace("_"," ").strip()))
     # A computer mouse is a distinct sense; never fall back to the animal's ID.
@@ -542,12 +544,12 @@ def lookup_vocabulary(db: Session, raw_label: str, auto_create: bool=False) -> V
         word=db.scalar(select(Vocabulary).where(Vocabulary.word==canonical))
         if ident is not None:
             db.add(VocabularyMeaning(vocabulary_id=ident,meaning_vi=meaning))
-            topic=db.scalar(select(Topic).where(Topic.slug=="objects"))
+            topic=db.scalar(select(Topic).where(Topic.slug=="objects",Topic.is_paid.is_(False)))
             if topic is not None:
                 db.execute(insert(vocabulary_topics).values(vocabulary_id=ident,topic_id=topic.topic_id).on_conflict_do_nothing())
             db.flush()
         # No commit here: the caller owns the complete capture transaction.
-    if word is None:
+    if word is None or locked_vocabulary_ids(db,{word.vocabulary_id},viewer):
         return VocabularyDetail(vocabulary_id=None,word=canonical,ipa=ipa,part_of_speech="noun",
                                 meaning_vi=meaning,audio_url=get_default_audio_url(canonical))
     return VocabularyDetail(vocabulary_id=word.vocabulary_id,word=word.word,ipa=word.ipa or ipa,
@@ -565,20 +567,21 @@ def sync_model_labels_to_db(db: Session):
         db.rollback();raise
 
 
-def detect_objects_from_bytes(image_bytes: bytes, db: Session, conf: float=.60):
+def detect_objects_from_bytes(image_bytes: bytes, db: Session, conf: float=.60, viewer: User | None=None):
     image=decode_image(image_bytes)
     height,width=image.shape[:2]
     detections=[DetectionItem(label=c.label,confidence=round(c.confidence,3),
         box=BoundingBox(x1=round(c.box[0],2),y1=round(c.box[1],2),x2=round(c.box[2],2),y2=round(c.box[3],2)),
-        vocabulary=lookup_vocabulary(db,c.label)) for c in detect_candidates(image,conf)]
+        vocabulary=lookup_vocabulary(db,c.label,viewer=viewer)) for c in detect_candidates(image,conf)]
     return detections,width,height
 
 
-def capture_and_save(image_bytes: bytes, user_id: int, db: Session, conf: float=.60):
-    if not user_id or db.get(User,user_id) is None:
+def capture_and_save(image_bytes: bytes, user_id: int, db: Session, conf: float=.60, *, source_type: str="CAMERA"):
+    viewer=db.get(User,user_id) if user_id else None
+    if viewer is None:
         raise PermissionError("A valid user is required to save a capture")
     # Validation and inference are read-only, including vocabulary lookup.
-    detections,width,height=detect_objects_from_bytes(image_bytes,db,conf)
+    detections,width,height=detect_objects_from_bytes(image_bytes,db,conf,viewer)
     response={"image_id":None,"image_url":"","image_width":width,"image_height":height,
               "count":len(detections),"detections":detections}
     if not detections:return response
@@ -588,8 +591,13 @@ def capture_and_save(image_bytes: bytes, user_id: int, db: Session, conf: float=
         db.rollback();raise
     try:
         for detection in detections:
-            detection.vocabulary=lookup_vocabulary(db,detection.label,auto_create=True)
-        image=Image(user_id=user_id,image_url=asset.url,source_type="CAMERA")
+            detection.vocabulary=lookup_vocabulary(db,detection.label,auto_create=True,viewer=viewer)
+        image = Image(
+            user_id=user_id,
+            image_url=asset.url,
+            source_type=source_type,
+            recognition_detections=[detection.model_dump(mode="json") for detection in detections],
+        )
         db.add(image);db.flush()
         response.update(image_id=image.image_id,image_url=image.image_url)
         db.commit()

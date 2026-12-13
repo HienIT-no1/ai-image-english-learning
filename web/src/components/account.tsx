@@ -5,6 +5,7 @@ import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {AtSign, LockKeyhole, UserRound, Eye, EyeOff, BookOpen, Sparkles, Check, Flame, Target, Trophy, Bookmark, CalendarDays, Bell, CheckCheck, LoaderCircle} from 'lucide-react';
 import {api} from '@/lib/api';
+import {paymentReturnTarget} from '@/lib/payments';
 import type {Notice} from '@/lib/types';
 import {Empty,ErrorNotice,Loading,PageHeading,ProgressRing,useApp,useBusy} from './shared';
 
@@ -16,7 +17,8 @@ export function AuthPage({register}:{register:boolean}){
     try{
       if(register)await api('auth/register',{method:'POST',body:JSON.stringify({username,email,password})});
       await api('auth/login',{method:'POST',body:JSON.stringify({username,password})});
-      await refresh();router.push(register?'/ho-so':'/');
+      const target=paymentReturnTarget(new URLSearchParams(window.location.search));
+      await refresh();router.push(register?'/ho-so':target??'/');
     }catch(e){setError((e as Error).message);}finally{setBusy(false);}
   };
   if(user)return <Empty title="Bạn đã sẵn sàng học rồi!" description={`Đang đăng nhập với tài khoản ${user.username}.`} action={<Link className="button primary" href="/">Về không gian học tập</Link>}/>;

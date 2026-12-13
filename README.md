@@ -794,3 +794,37 @@ Tài khoản và dữ liệu thử được dọn; số bản ghi của 17 bản
 Sau điều chỉnh thành **4 đường**, đã chạy lại **26 Kotlin unit tests và build APK: đều qua**.
 Bài kiểm thử mới đối chiếu mức giảm tốc 15% cho quái thường, chạy nhanh, giáp và boss.
 Emulator xác nhận sinh đủ 4 đường, chọn/gõ quái đường thứ tư, hiển thị cả dọc/ngang và giữ chữ đã gõ khi xoay.
+
+## 16. Chủ đề VIP và thanh toán VNPay Sandbox
+
+Trong **Quản lý chủ đề** của web admin, chọn **Trả phí (VIP)** và nhập giá bằng VND. Giá tối thiểu là 5.000 ₫. Các chủ đề có sẵn được đặt miễn phí khi nâng cấp database. Trang **Doanh thu** hiển thị số đơn thành công và tổng tiền theo ngày và theo chủ đề. Số liệu trong môi trường Sandbox là số tiền giao dịch thử nghiệm.
+
+Người học đăng nhập trên Android hoặc web, vào **Khám phá chủ đề**, chọn một chủ đề VIP và tiếp tục sang VNPay Sandbox. Khi quay lại, web tự kiểm tra đơn. Nút **Kiểm tra thanh toán** tra cứu đơn đang chờ trực tiếp qua API QueryDR của VNPay. Sau khi xác minh chữ ký, mã đơn, số tiền và trạng thái thành công, backend mở khóa và ghi doanh thu trong cùng giao dịch database. Trang doanh thu đang mở sẽ tự tải lại số liệu khoảng mỗi 5 giây.
+
+Đơn bắt đầu trên Android kết thúc ở trang xác nhận trong trình duyệt. Người học tự quay lại ứng dụng để kiểm tra đơn và vào học.
+
+### Cấu hình để thử giao dịch
+
+1. Chạy lệnh sau trong thư mục `backend`.
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m alembic upgrade head
+   ```
+
+2. Điền mã cửa hàng và khóa ký do VNPay Sandbox cấp vào `backend/.env`, rồi khởi động lại backend. Giữ khóa ký trong cấu hình riêng của máy chủ.
+
+   ```dotenv
+   VNPAY_TMN_CODE=<mã cửa hàng Sandbox>
+   VNPAY_HASH_SECRET=<khóa ký Sandbox>
+   VNPAY_RETURN_URL=https://pay.example.com/payments/vnpay/return
+   VNPAY_WEB_RESULT_URL=http://127.0.0.1:3000/chu-de
+   ```
+
+3. Thay `pay.example.com` bằng tên miền HTTPS của bạn trỏ tới backend và đăng ký `https://pay.example.com/payments/vnpay/ipn` cho cửa hàng Sandbox. VNPay gửi xác nhận từ máy chủ của họ, nên địa chỉ IPN phải truy cập được từ Internet. Đặt `VNPAY_WEB_RESULT_URL` theo địa chỉ web người học có thể mở trên trình duyệt đang thanh toán.
+4. Tạo một chủ đề VIP trong admin và dùng tài khoản người học để thử mua. Kiểm tra chủ đề đã mở bằng cùng tài khoản trên cả web và Android, rồi xem giao dịch trong trang **Doanh thu**.
+
+Khi demo Sandbox trên cùng một máy, có thể đặt `VNPAY_RETURN_URL=http://127.0.0.1:8000/payments/vnpay/return`, `VNPAY_WEB_RESULT_URL` theo cổng web local và `VNPAY_SANDBOX_CONFIRM_RETURN=true`. Backend khi đó xác minh kết quả thành công có chữ ký ngay khi trình duyệt quay về từ VNPay. Cấu hình này chỉ hoạt động với Return URL loopback. Khi dùng URL công khai, để IPN hoặc QueryDR xác nhận đơn.
+
+[Tài liệu tích hợp VNPay Sandbox](https://sandbox.vnpayment.vn/apis/docs/thanh-toan-pay/pay.html)
+
+Chạy `python -m pytest -q tests/test_topic_payments.py` trong `backend` để kiểm tra luồng ký đơn, xác nhận IPN và thống kê trên database kiểm thử.

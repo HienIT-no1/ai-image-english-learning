@@ -76,12 +76,13 @@ class CameraFragment : ScreenFragment() {
             preview.addView(photo, LinearLayout.LayoutParams(-1, dp(240)))
 
             button("✨ Phân tích ảnh này", Palette.purple) {
-                go(R.id.recognitionFragment, "image" to image)
+                go(R.id.recognitionFragment, "image" to image, "source_type" to "UPLOAD")
             }
             button("Mở lại Camera", outlined = true) {
                 image = null
                 refresh()
             }
+            historyLink()
             return
         }
 
@@ -97,6 +98,7 @@ class CameraFragment : ScreenFragment() {
             button("🖼️ Chọn ảnh từ thư viện", outlined = true) {
                 try { gallery.launch(arrayOf("image/*")) } catch (_: Exception) { toast("Không mở được thư viện ảnh.") }
             }
+            historyLink()
             return
         }
 
@@ -125,7 +127,11 @@ class CameraFragment : ScreenFragment() {
         // 1. Vùng hiển thị từ vựng sau khi để im tầm 3 - 5s (NẰM DƯỚI nút "Chọn ảnh từ thư viện")
         wordCardContainer = column(parent = content, padding = 0)
 
-        tile("◷", "Lịch sử nhận diện", "Xem lại các từ đã phát hiện") { go(R.id.historyFragment) }
+        historyLink()
+    }
+
+    private fun historyLink() {
+        tile("◷", "Lịch sử nhận diện", "Xem lại ảnh đã lưu và các từ đã phát hiện") { go(R.id.historyFragment) }
     }
 
     private fun handleDetections(detections: List<DetectionItemDto>) {
@@ -238,25 +244,22 @@ class RecognitionFragment : ScreenFragment() {
         // Tự động gọi API nhận diện khi mở màn hình
         if (uriString != null && result == null && !loading && analyzedUri != uriString) {
             analyzedUri = uriString
+            val token = store.token
+            if (token.isNullOrBlank()) {
+                notice("Đăng nhập lại để nhận diện và lưu ảnh vào lịch sử.")
+                return
+            }
             loading = true
             val owner = store.userId
             viewLifecycleOwner.lifecycleScope.launch {
-                val res = ai.detectCapture(requireContext(), uriString.toUri())
+                val sourceType = arguments?.getString("source_type") ?: "CAMERA"
+                val res = ai.detectCapture(requireContext(), uriString.toUri(), token, sourceType)
                 ensureActive()
-                if (!isAdded || view == null || store.userId != owner) return@launch
+                if (!isAdded || view == null || store.userId != owner || store.token != token) return@launch
                 loading = false
                 res.onSuccess {
                     result = it
                     errorMsg = null
-                    if (it.detections.isNotEmpty()) {
-                        val timestamp = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(Date())
-                        val entries = uniqueDetectionsByWord(it.detections).map { detection ->
-                            RecognitionHistoryCodec.encode(RecognitionHistoryEntry(
-                                detection.vocabulary.vocabularyId?.toString(), detection.vocabulary.word,
-                                detection.vocabulary.ipa.orEmpty(), detection.vocabulary.meaningVi.orEmpty(), timestamp))
-                        }
-                        store.history = (store.history + entries).takeLast(50)
-                    }
                 }.onFailure { err ->
                     errorMsg = err.message ?: "Lỗi kết nối máy chủ AI"
                 }

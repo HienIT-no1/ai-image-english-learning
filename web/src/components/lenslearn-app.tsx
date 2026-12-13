@@ -1,6 +1,6 @@
 'use client';
 
-import {useCallback, useEffect, useRef, useState} from 'react';
+import {Suspense, useCallback, useEffect, useRef, useState} from 'react';
 import Link from 'next/link';
 import {usePathname, useRouter} from 'next/navigation';
 import {LayoutDashboard, BookOpen, Layers, Sparkles, ChartNoAxesCombined, Camera, Gamepad2, UserRound, ShieldCheck, Bell, Search, Menu, X, LogOut, ChevronDown, CheckCircle2, AlertCircle, Flame, Compass} from 'lucide-react';
@@ -61,9 +61,13 @@ export default function LensLearnApp() {
   },[refreshPrivate]);
   useEffect(()=>{void refresh();return()=>{generation.current++;};},[refresh]);
   useEffect(()=>{
-    const expire=()=>{generation.current++;userRef.current=null;setUser(null);setCollection(null);setLearning(null);setPrivateError('');notify('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.','error');};
+    const expire=()=>{
+      if(!userRef.current)return;
+      userRef.current=null;setUser(null);setCollection(null);setLearning(null);setWords([]);setTopics([]);setSelected(null);
+      notify('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.','error');void refresh();
+    };
     window.addEventListener('session-expired',expire);return()=>window.removeEventListener('session-expired',expire);
-  },[notify]);
+  },[notify,refresh]);
   useEffect(()=>{setMenu(false);setSelected(null);window.speechSynthesis?.cancel();},[pathname]);
   const saveWord=useCallback(async(word:Word)=>{
     if(!user){notify('Đăng nhập để lưu từ vào bộ sưu tập.','error');router.push('/dang-nhap');return;}
@@ -78,7 +82,7 @@ export default function LensLearnApp() {
     finally{savingRef.current=false;setSaving(null);}
   },[user,collection,notify,router,refreshPrivate]);
   const logout=async()=>{
-    try{await api('auth/logout',{method:'POST'});generation.current++;userRef.current=null;setUser(null);setCollection(null);setLearning(null);setPrivateError('');router.push('/');notify('Đã đăng xuất. Tiến độ vẫn được lưu trên tài khoản.');}
+    try{await api('auth/logout',{method:'POST'});userRef.current=null;setUser(null);setCollection(null);setLearning(null);setWords([]);setTopics([]);setSelected(null);router.push('/');notify('Đã đăng xuất. Tiến độ vẫn được lưu trên tài khoản.');await refresh();}
     catch(e){notify((e as Error).message,'error');}
   };
   const closeDetail=useCallback(()=>setSelected(null),[]);
@@ -109,8 +113,8 @@ export default function LensLearnApp() {
           {loadError&&<ErrorNotice message={loadError} retry={()=>void refresh()}/>}
           {privateError&&<ErrorNotice message={privateError} retry={()=>void refreshPrivate()}/>}
           {pathname==='/'&&<HomePage/>}
-          {pathname==='/tu-vung'&&<VocabularyPage/>}
-          {pathname==='/chu-de'&&<TopicsPage/>}
+          {pathname==='/tu-vung'&&<Suspense fallback={<Loading/>}><VocabularyPage key={user?.user_id ?? 'guest'}/></Suspense>}
+          {pathname==='/chu-de'&&<Suspense fallback={<Loading/>}><TopicsPage key={user?.user_id ?? 'guest'}/></Suspense>}
           {pathname==='/luyen-tap'&&<PracticePage/>}
           {pathname==='/flashcard'&&<RequireLogin><FlashcardPage key={user?.user_id}/></RequireLogin>}
           {pathname==='/quiz'&&<RequireLogin><QuizPage key={user?.user_id}/></RequireLogin>}

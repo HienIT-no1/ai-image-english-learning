@@ -8,8 +8,11 @@
  <fragment android:id="@+id/recognitionFragment" android:name="com.example.englishlearningapp.ui.RecognitionFragment" android:label="recognition" />
  <fragment android:id="@+id/wordsFragment" android:name="com.example.englishlearningapp.ui.WordsFragment" android:label="words" />
  <fragment android:id="@+id/topicsFragment" android:name="com.example.englishlearningapp.ui.TopicsFragment" android:label="topics" />
+ <fragment android:id="@+id/topicCheckoutFragment" android:name="com.example.englishlearningapp.ui.TopicCheckoutFragment" android:label="topic checkout" />
  <fragment android:id="@+id/wordDetailFragment" android:name="com.example.englishlearningapp.ui.WordDetailFragment" android:label="wordDetail" />
  <fragment android:id="@+id/historyFragment" android:name="com.example.englishlearningapp.ui.HistoryFragment" android:label="history" />
+ <fragment android:id="@+id/recognitionPhotoFragment" android:name="com.example.englishlearningapp.ui.RecognitionPhotoFragment" android:label="recognitionPhoto" />
+ <fragment android:id="@+id/recognitionWordsFragment" android:name="com.example.englishlearningapp.ui.RecognitionWordsFragment" android:label="recognitionWords" />
  <fragment android:id="@+id/practiceFragment" android:name="com.example.englishlearningapp.ui.PracticeFragment" android:label="practice" />
  <fragment android:id="@+id/flashcardFragment" android:name="com.example.englishlearningapp.ui.FlashcardFragment" android:label="flashcard" />
  <fragment android:id="@+id/quizFragment" android:name="com.example.englishlearningapp.ui.QuizFragment" android:label="quiz" />

@@ -28,7 +28,7 @@ def inbox(offset:int=Query(default=0,ge=0),limit:int=Query(default=50,ge=1,le=10
 @router.post("/reminders",response_model=NotificationResponse)
 def reminder(data:ReminderRequest,user:User=Depends(get_current_user),db:Session=Depends(get_db)):
     if not user.reminders_enabled: raise HTTPException(409,"Reminders are disabled")
-    count=due_count(db,user.user_id)
+    count=due_count(db,user)
     body=f"Bạn có {count} từ đến hạn ôn. Dành vài phút để ghi nhớ lâu hơn nhé!" if count else "Dành vài phút ôn từ vựng và duy trì thói quen học hôm nay nhé!"
     db.execute(insert(Notification).values(user_id=user.user_id,occurrence_date=data.occurrence_date,
         title="Đến giờ ôn tập cùng LensLearn",body=body)

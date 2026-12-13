@@ -23,6 +23,22 @@ sys.path.insert(0, str(BACKEND))
 from app.core.config import settings
 from app.core.security import hash_password
 
+# Exercise real inference and database writes without uploading test photos.
+TEST_SERVER = """
+from uuid import uuid4
+import uvicorn
+from app.services import ai_service
+from app.services.cloudinary_service import UploadedImage
+
+def fake_upload(image_bytes, folder):
+    public_id = f"{folder}/{uuid4().hex}"
+    return UploadedImage(f"https://res.cloudinary.com/lenslearn-test/image/upload/v1/{public_id}.jpg", public_id)
+
+ai_service.upload_image_bytes = fake_upload
+ai_service.delete_uploaded_image = lambda public_id: None
+uvicorn.run("main:app", host="127.0.0.1", port=8011)
+"""
+
 
 def main():
     name = 'lenslearn_web_test_' + uuid.uuid4().hex
@@ -62,7 +78,7 @@ def main():
                 c.execute(text("INSERT INTO users(username,email,password_hash,role,full_name,cefr_level,english_level,onboarding_completed) VALUES(:u,:e,:p,:r,:n,'A1','BEGINNER',true)"),
                           {'u':username,'e':f'{username}@example.com','p':hash_password('LensLearnTest123!'),'r':role,'n':'Web Test' if role=='USER' else 'Web Admin'})
         with (RESULTS / 'backend.log').open('w', encoding='utf-8') as log:
-            child = subprocess.Popen([sys.executable, '-B', '-m', 'uvicorn', 'main:app', '--host', '127.0.0.1', '--port', '8011'],
+            child = subprocess.Popen([sys.executable, '-B', '-c', TEST_SERVER],
                                      cwd=BACKEND, env=env, stdout=log, stderr=subprocess.STDOUT,
                                      creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
             print(json.dumps({'test_backend_port':8011,'catalog_words':len(catalog['vocabularies']),'isolated':True}), flush=True)

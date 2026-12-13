@@ -9,7 +9,6 @@ import android.widget.LinearLayout
 import androidx.core.view.doOnNextLayout
 import androidx.core.widget.doAfterTextChanged
 import com.example.englishlearningapp.R
-import com.example.englishlearningapp.data.model.RecognitionHistoryCodec
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -30,10 +29,12 @@ class WordsFragment : ScreenFragment() {
         loadJob?.cancel()
         loading = true; failure = null; refresh()
         loadJob = viewLifecycleOwner.lifecycleScope.launch {
-            val result = collections.load().fold(
-                onSuccess = { if (filter=="saved") words.loadTopics() else words.loadCatalog(filter) },
-                onFailure = { Result.failure(it) })
-            failure = result.exceptionOrNull()?.message
+            val selectedFilter = filter
+            val catalog = if (selectedFilter == "saved") words.loadTopics() else words.loadCatalog(selectedFilter)
+            failure = catalog.exceptionOrNull()?.message
+            if (catalog.isSuccess && words.topics.none { it.id == selectedFilter && it.isLocked }) {
+                failure = collections.load().exceptionOrNull()?.message
+            }
             loading = false
             refresh()
         }
@@ -49,16 +50,25 @@ class WordsFragment : ScreenFragment() {
         val topic = words.topics.firstOrNull { it.id == filter }
         header("BỘ SƯU TẬP CỦA BẠN",topic?.name ?: "Từ vựng", "Gom những khám phá nhỏ thành vốn từ của bạn.",topic != null)
         if (loading) { notice("Đang tải từ vựng…"); return }
+        if (topic?.isLocked == true) {
+            text("VIP · ${displayPriceVnd(topic.priceVnd)}",16,Palette.orange,bold=true)
+            button("Mở khóa chủ đề") { go(R.id.topicCheckoutFragment,"topic" to topic.id) }
+            return
+        }
         failure?.let { notice(it); button("Thử lại") { load() }; return }
         val search = field("Tìm từ tiếng Anh hoặc nghĩa tiếng Việt",query,viewId=R.id.input_word_search)
         val chips = com.google.android.material.chip.ChipGroup(requireContext()).apply { isSingleSelection = true; isSelectionRequired = true }
         content.addView(chips)
-        val options = listOf("saved" to "Đã lưu","all" to "Tất cả") + words.topics.map { it.id to it.name }
+        val options = listOf("saved" to "Đã lưu","all" to "Tất cả") + words.topics.map { it.id to if (it.isPaid) it.choiceLabel() else it.name }
         options.forEach { (id,label) ->
+            val locked = words.topics.any { it.id == id && it.isLocked }
             val chip = com.google.android.material.chip.Chip(requireContext()).apply {
-                text=label; isCheckable=true; isChecked=filter==id
+                text=label; isCheckable=!locked; isChecked=filter==id
                 setTextColor(Palette.white); chipBackgroundColor=android.content.res.ColorStateList.valueOf(if(filter==id) Palette.elevated else Palette.surface)
-                setOnClickListener { if (filter != id) { filter=id; page=1; hideKeyboard(); load() } }
+                setOnClickListener {
+                    if (locked) go(R.id.topicCheckoutFragment,"topic" to id)
+                    else if (filter != id) { filter=id; page=1; hideKeyboard(); load() }
+                }
             }
             chips.addView(chip)
         }
@@ -130,13 +140,21 @@ class TopicsFragment : ScreenFragment() {
         words.topics.chunked(2).forEach { topics ->
             val gridRow = row()
             topics.forEachIndexed { index, topic ->
+                val subtitle = when {
+                    topic.isLocked -> "VIP · ${displayPriceVnd(topic.priceVnd)}"
+                    topic.isPaid -> "VIP · Đã mở khóa"
+                    else -> "${topic.vocabularyCount} từ vựng"
+                }
                 val card = SquareTopicCard(requireContext()).apply {
                     orientation=LinearLayout.VERTICAL
                     setPadding(dp(12),dp(12),dp(12),dp(12))
                     background=rounded(Palette.surface,dp(20).toFloat())
                     isClickable=true;isFocusable=true
-                    contentDescription="${topic.name}. ${topic.vocabularyCount} từ vựng"
-                    setOnClickListener { go(R.id.wordsFragment,"topic" to topic.id) }
+                    contentDescription="${topic.name}. $subtitle"
+                    setOnClickListener {
+                        val destination = if (topic.isLocked) R.id.topicCheckoutFragment else R.id.wordsFragment
+                        go(destination,"topic" to topic.id)
+                    }
                 }
                 gridRow.addView(card,LinearLayout.LayoutParams(0,-2,1f).apply {
                     if(index == 0) marginEnd=dp(6) else marginStart=dp(6)
@@ -152,7 +170,7 @@ class TopicsFragment : ScreenFragment() {
                     maxLines=2;ellipsize=TextUtils.TruncateAt.END
                     layoutParams=LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=dp(4) }
                 }
-                text("${topic.vocabularyCount} từ vựng",12,Palette.muted,parent=card,center=true).apply {
+                text(subtitle,12,if(topic.isPaid) Palette.orange else Palette.muted,parent=card,center=true).apply {
                     layoutParams=LinearLayout.LayoutParams(-1,-2)
                 }
             }
@@ -205,34 +223,5 @@ class WordDetailFragment : ScreenFragment() {
         button("Luyện tập bằng Flashcard",Palette.purple,outlined=true) { go(R.id.flashcardFragment,"wordId" to word.id) }
         section("Cùng chủ đề")
         words.words.filter { it.topicIds.any { topic -> topic in word.topicIds } && it.id!=word.id }.forEach { wordRow(it) }
-    }
-}
-
-class HistoryFragment : ScreenFragment() {
-    override fun render() {
-        header("NHỮNG KHÁM PHÁ", "Lịch sử nhận diện", "Các từ bạn đã nhận diện bằng ảnh hoặc camera.",true)
-        if(store.history.isEmpty()) {
-            text("◷",64,Palette.blue,center=true)
-            text("Chưa có khám phá nào",22,bold=true,center=true)
-            text("Chọn một ảnh và thử luồng nhận diện đầu tiên.",14,Palette.muted,center=true)
-            button("Khám phá ngay") { go(R.id.cameraFragment) }
-        } else {
-            store.history.asReversed().forEachIndexed { index, entry ->
-                val record=RecognitionHistoryCodec.decode(entry) { words.find(it) ?: words.findByEnglish(it) }
-                    ?: return@forEachIndexed
-                val word=record.vocabularyId?.let { words.find(it) } ?: words.findByEnglish(record.word)
-                tile(word?.symbol ?: "📷", "Lần ${store.history.size-index} • ${record.word}",
-                    listOf(record.timestamp, record.meaning).filter { it.isNotBlank() }.joinToString(" • ")) {
-                    if (word != null) go(R.id.wordDetailFragment, "wordId" to word.id)
-                    else com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
-                        .setTitle(record.word).setMessage(listOf(record.ipa, record.meaning).filter { it.isNotBlank() }.joinToString("\n"))
-                        .setPositiveButton("Nghe phát âm") { _, _ -> speak(record.word) }.setNegativeButton("Đóng",null).show()
-                }
-            }
-            button("Xóa lịch sử",Palette.orange,outlined=true) {
-                com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext()).setTitle("Xóa lịch sử trên máy?")
-                    .setNegativeButton("Hủy",null).setPositiveButton("Xóa") { _, _ -> store.history=emptyList(); refresh() }.show()
-            }
-        }
     }
 }

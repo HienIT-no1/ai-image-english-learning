@@ -59,7 +59,7 @@ def delete_topic(ident: int = Path(gt=0), db: Session = Depends(get_db)):
 
 @router.get("/vocabularies", response_model=list[VocabularyResponse])
 def vocabularies(db: Session = Depends(get_db)):
-    return get_all_vocabularies(db)
+    return get_all_vocabularies(db, unrestricted=True)
 
 @router.post("/vocabularies", response_model=VocabularyResponse, status_code=201)
 def create_word(data: VocabularyInput, db: Session = Depends(get_db)):

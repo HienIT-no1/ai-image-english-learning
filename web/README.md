@@ -58,8 +58,10 @@ Không đặt URL PostgreSQL, mật khẩu database hay JWT secret vào frontend
 - Bắn chữ theo ngẫu nhiên, chủ đề hoặc bộ từ cá nhân; tạm dừng, khôi phục màn,
   lưu điểm, chơi lại và đi tiếp qua API trò chơi hiện tại.
 - Phòng tuyến từ vựng trong Trò chơi: 4 đường, Luyện gõ/Luyện nhớ, boss ba lớp mỗi màn 5, làm chậm, phục hồi và lưu kết quả qua API dùng chung Android.
-- Nhận diện ảnh thật qua `/ai/detect/realtime`: camera liên tục, chọn/kéo thả ảnh,
-  ngưỡng tin cậy và hộp nhận diện. Luồng này không lưu ảnh vào lịch sử.
+- Nhận diện ảnh từ camera hoặc ảnh chọn/kéo thả. Khi đăng nhập, ảnh có từ nhận diện
+  được lưu trên Cloudinary. Lịch sử dùng chung với Android, gồm lưới ảnh 2 cột,
+  từ theo từng ảnh và danh sách tất cả từ đã nhận diện. Khách chưa đăng nhập có
+  thể xem trước một lượt nhận diện.
 - Phát âm bằng SpeechSynthesis của trình duyệt; phụ thuộc giọng tiếng Anh có sẵn.
 - Tiến độ, biểu đồ ngày, SRS và thông báo trong ứng dụng.
 - Quản trị: thống kê, danh sách người dùng, thêm/sửa chủ đề, xóa chủ đề trống,
@@ -96,7 +98,8 @@ Dùng Webpack được Next.js hỗ trợ vì Turbopack trên runtime Windows c�
 phát triển gặp hạn chế IPC loopback. Không cần cài lại hoặc sửa backend.
 
 Kiểm tra trình duyệt dùng **backend thật với database PostgreSQL tạm**, chỉ sao
-chép kho từ; không dùng dữ liệu người học đang có. File
+chép kho từ; không dùng dữ liệu người học đang có. Ảnh trong bài kiểm thử dùng
+Cloudinary giả lập, còn YOLO và PostgreSQL chạy thật. File
 `tests/isolated_backend.py` chạy từ thư mục backend bằng Python trong `.venv`;
 ngừng bằng cách tạo file `web/tests/stop-backend`. Nó tự xóa database tạm.
 
@@ -132,6 +135,7 @@ FastAPI có thể truy cập từ máy chủ Next.js, và dùng HTTPS. Database 
 do backend quản lý. Không thể dùng static export cho lớp `/api` và cookie phiên này.
 
 Camera yêu cầu HTTPS hoặc localhost và quyền của người dùng. Nhận diện cần các
-model/thư viện AI phía backend hoạt động. Chế độ nhận diện ảnh lưu lịch sử,
-quản lý khóa/xóa người dùng và các bảng phân tích admin nâng cao
-chưa có giao diện trong bản web này; app Android và các API hiện có được giữ nguyên.
+model/thư viện AI phía backend hoạt động. Để lưu lịch sử ảnh, backend cần cấu
+hình Cloudinary và chạy `alembic upgrade head`. Ảnh đã lưu từ trước hiển thị được
+nếu đường dẫn còn hoạt động. Kết quả từng từ chỉ gắn với ảnh mới vì các lần lưu
+cũ chưa có dữ liệu liên kết đó.

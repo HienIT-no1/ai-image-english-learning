@@ -67,7 +67,7 @@ def summary(db:Session,user:User)->LearningSummary:
         func.coalesce(func.sum(QuizAttempt.total_questions),0)).where(QuizAttempt.user_id==user.user_id,
         QuizAttempt.completed_at.is_not(None))).one()
     from app.repositories.review_repository import due_count
-    return LearningSummary(today=today,due_count=due_count(db,user.user_id),daily_goal=user.daily_goal or 10,saved_count=len(saved_ids),
+    return LearningSummary(today=today,due_count=due_count(db,user),daily_goal=user.daily_goal or 10,saved_count=len(saved_ids),
         mastered_count=len(mastered),needs_review=len(saved_ids-mastered),review_count=sum(p.review_count for p in progresses),
         today_count=days.get(today,0),current_streak=current,longest_streak=max(longest,user.longest_streak or 0),
         quiz_runs=quizzes[0],quiz_correct=quizzes[1],quiz_total=quizzes[2],

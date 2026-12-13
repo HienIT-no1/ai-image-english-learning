@@ -25,11 +25,25 @@ import retrofit2.http.Path
 
 
 interface ApiService {
+    @POST("payments/orders")
+    suspend fun createTopicOrder(
+        @Body body: TopicOrderRequest,
+        @Header("Authorization") authorization: String,
+    ): Response<TopicOrderDto>
+
+    @GET("payments/orders/{orderRef}")
+    suspend fun getTopicOrder(
+        @Path("orderRef") orderRef: String,
+        @Header("Authorization") authorization: String,
+    ): Response<TopicOrderDto>
+
     @Multipart
     @POST("ai/detect/capture")
     suspend fun detectCapture(
         @Part file: MultipartBody.Part,
-        @Query("conf") conf: Float = 0.35f
+        @Query("conf") conf: Float,
+        @Query("source_type") sourceType: String,
+        @Header("Authorization") authorization: String
     ): Response<CaptureDetectResponseDto>
 
     @Multipart
@@ -38,6 +52,24 @@ interface ApiService {
         @Part file: MultipartBody.Part,
         @Query("conf") conf: Float = 0.35f
     ): Response<RealtimeDetectResponseDto>
+
+    @GET("ai/history")
+    suspend fun recognitionPhotos(
+        @Query("before_id") beforeId: Long?,
+        @Header("Authorization") authorization: String
+    ): Response<RecognitionPhotosDto>
+
+    @GET("ai/history/{id}")
+    suspend fun recognitionPhoto(
+        @Path("id") imageId: Long,
+        @Header("Authorization") authorization: String
+    ): Response<RecognitionPhotoDetailDto>
+
+    @GET("ai/history/words")
+    suspend fun recognitionWords(
+        @Query("offset") offset: Int,
+        @Header("Authorization") authorization: String
+    ): Response<RecognitionWordsDto>
 
     @GET("learning/me/due")
     suspend fun dueWords(@Header("Authorization") auth: String): Response<List<VocabularyDto>>
@@ -104,10 +136,13 @@ interface ApiService {
     suspend fun unsaveWord(@Path("wordId") wordId: Long,@Header("Authorization") authorization: String): Response<CollectionDto>
 
     @GET("topics")
-    suspend fun getTopics(): Response<List<TopicDto>>
+    suspend fun getTopics(@Header("Authorization") authorization: String? = null): Response<List<TopicDto>>
 
     @GET("topics/{topicId}/vocabularies")
-    suspend fun getTopicVocabularies(@Path("topicId") topicId: Long): Response<List<VocabularyDto>>
+    suspend fun getTopicVocabularies(
+        @Path("topicId") topicId: Long,
+        @Header("Authorization") authorization: String? = null,
+    ): Response<List<VocabularyDto>>
 
 
     @POST("auth/register")
@@ -127,7 +162,7 @@ interface ApiService {
 
 
     @GET("vocabularies")
-    suspend fun getVocabularies(): Response<List<VocabularyDto>>
+    suspend fun getVocabularies(@Header("Authorization") authorization: String? = null): Response<List<VocabularyDto>>
 
 
     @GET("vocabularies/{vocabularyId}")

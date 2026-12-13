@@ -1,10 +1,10 @@
 'use client';
 
-import {useEffect,useRef,useState} from 'react';
+import {useCallback,useEffect,useRef,useState} from 'react';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {Layers, Headphones, SpellCheck, ListChecks, Sparkles, RotateCcw, Check, X, Trophy, Volume2, LoaderCircle, Bookmark, Clock3} from 'lucide-react';
-import {api,meaning,speak} from '@/lib/api';
+import {api,meaning,needsTopicPurchase,speak} from '@/lib/api';
 import type {Learning,Quiz,QuizFeedback,QuizType,Word} from '@/lib/types';
 import {AudioButton,Empty,ErrorNotice,Loading,PageHeading,useApp} from './shared';
 
@@ -57,10 +57,19 @@ export function FlashcardPage(){
 }
 
 export function QuizPage(){
-  const {user,refreshPrivate,notify}=useApp();
+  const {user,refresh,refreshPrivate,notify}=useApp();
   const [type,setType]=useState<QuizType>('MIXED'),[count,setCount]=useState(8),[quiz,setQuiz]=useState<Quiz|null>(null),[feedback,setFeedback]=useState<QuizFeedback|null>(null),[answer,setAnswer]=useState(''),[busy,setBusy]=useState(false),[restoring,setRestoring]=useState(true),[error,setError]=useState('');
   const pendingStart=useRef<{type:QuizType;count:number;key:string}|null>(null),pendingAnswer=useRef<{question_id:string;answer:string}|null>(null);
   const storageKey=`lenslearn-quiz-${user?.user_id}`;
+  const reportError=useCallback((error:unknown)=>{
+    if(needsTopicPurchase(error)){
+      localStorage.removeItem(storageKey);
+      pendingStart.current=null;pendingAnswer.current=null;
+      setQuiz(null);setFeedback(null);setAnswer('');
+      void refresh();
+    }
+    setError((error as Error).message);
+  },[storageKey,refresh]);
   useEffect(()=>{
     const kind=new URLSearchParams(window.location.search).get('type') as QuizType;
     if(quizModes.some(m=>m.type===kind))setType(kind);
@@ -70,10 +79,10 @@ export function QuizPage(){
         const saved=JSON.parse(localStorage.getItem(storageKey)||'null');
         if(saved?.attempt_id){const q=await api<Quiz>(`quizzes/${saved.attempt_id}`);if(alive&&!q.completed&&!q.aborted)setQuiz(q);else localStorage.removeItem(storageKey);}
         else if(saved?.key&&saved?.type&&saved?.count){pendingStart.current=saved;if(alive){setType(saved.type);setCount(saved.count);}}
-      }catch(e){if(alive)setError((e as Error).message);}finally{if(alive)setRestoring(false);}
+      }catch(e){if(alive)reportError(e);}finally{if(alive)setRestoring(false);}
     }
     void restore();return()=>{alive=false;};
-  },[storageKey]);
+  },[storageKey,reportError]);
   const start=async()=>{
     if(busy)return;setBusy(true);setError('');
     const request=pendingStart.current??{type,count,key:crypto.randomUUID()};pendingStart.current=request;
@@ -81,7 +90,7 @@ export function QuizPage(){
       localStorage.setItem(storageKey,JSON.stringify(request));
       const q=await api<Quiz>('quizzes',{method:'POST',body:JSON.stringify({quiz_type:request.type,count:request.count,client_session_id:request.key})});
       setQuiz(q);localStorage.setItem(storageKey,JSON.stringify({attempt_id:q.attempt_id}));pendingStart.current=null;setFeedback(null);setAnswer('');
-    }catch(e){setError((e as Error).message);}finally{setBusy(false);}
+    }catch(e){reportError(e);}finally{setBusy(false);}
   };
   const question=quiz?.questions[quiz.answered_count];
   const submit=async()=>{
@@ -90,7 +99,7 @@ export function QuizPage(){
     try{
       const result=await api<{feedback:QuizFeedback;progress:Learning}>(`quizzes/${quiz.attempt_id}/answers`,{method:'POST',body:JSON.stringify(body)});
       setFeedback(result.feedback);pendingAnswer.current=null;await refreshPrivate();
-    }catch(e){setError((e as Error).message);}finally{setBusy(false);}
+    }catch(e){reportError(e);}finally{setBusy(false);}
   };
   const next=async()=>{
     if(!quiz||busy)return;setBusy(true);setError('');
@@ -98,11 +107,11 @@ export function QuizPage(){
       let q=await api<Quiz>(`quizzes/${quiz.attempt_id}`);
       if(q.answered_count>=q.total_questions){q=await api<Quiz>(`quizzes/${q.attempt_id}/complete`,{method:'POST'});localStorage.removeItem(storageKey);await refreshPrivate();}
       setQuiz(q);setFeedback(null);setAnswer('');
-    }catch(e){setError((e as Error).message);}finally{setBusy(false);}
+    }catch(e){reportError(e);}finally{setBusy(false);}
   };
   const abort=async()=>{
     if(!quiz||busy)return;if(!window.confirm('Dừng bài Quiz này? Các câu đã trả lời vẫn được lưu.'))return;
-    setBusy(true);try{await api(`quizzes/${quiz.attempt_id}/abort`,{method:'POST'});localStorage.removeItem(storageKey);setQuiz(null);setFeedback(null);pendingAnswer.current=null;setAnswer('');await refreshPrivate();}catch(e){setError((e as Error).message);}finally{setBusy(false);}
+    setBusy(true);try{await api(`quizzes/${quiz.attempt_id}/abort`,{method:'POST'});localStorage.removeItem(storageKey);setQuiz(null);setFeedback(null);pendingAnswer.current=null;setAnswer('');await refreshPrivate();}catch(e){reportError(e);}finally{setBusy(false);}
   };
   if(restoring)return <Loading text="Đang kiểm tra bài Quiz đang học…"/>;
   if(quiz?.completed)return <div className="completion panel"><div className="completion-icon"><Trophy size={48}/></div><div className="eyebrow">THÊM MỘT BƯỚC TIẾN MỚI</div><h1>Bạn đã hoàn thành thử thách!</h1><div className="quiz-result-score">{quiz.correct_answers}<span> / {quiz.total_questions}</span></div><p>{quiz.correct_answers===quiz.total_questions?'Tuyệt vời! Bạn đã trả lời đúng tất cả.':'Mỗi câu hỏi là một cơ hội để ghi nhớ thêm.'}</p><div className="completion-actions"><button className="button primary" onClick={()=>{setQuiz(null);setError('');setAnswer('');}}>Luyện thêm một bài</button><Link className="button secondary" href="/tien-do">Xem tiến độ</Link></div></div>;

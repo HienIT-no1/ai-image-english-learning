@@ -5,15 +5,15 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from app.models.user import User
 from app.models.topic import Topic
+from app.models.payment import PaymentOrder
 from app.models.vocabulary import Vocabulary, VocabularyMeaning, VocabularyExample
 from app.models.quiz import QuizAttempt
-from app.repositories.topic_repository import list_topics
 from app.repositories.vocabulary_repository import get_vocabulary_by_id
 from app.schemas.admin import AdminSummary, TopicInput, VocabularyInput
-from app.schemas.topic import TopicResponse
 from app.schemas.vocabulary import VocabularyResponse
 from app.repositories.learning_repository import summary as learning_summary
 from app.models.game import GameRun, GameRound
+from app.services.topic_service import get_topics
 
 
 def account(db: Session, ident: int, lock: bool = False):
@@ -75,8 +75,7 @@ def summary(db: Session) -> AdminSummary:
 
 
 def topics(db: Session):
-    return [TopicResponse(topic_id=t.topic_id, name=t.name, slug=t.slug, symbol=t.symbol,
-        vocabulary_count=count) for t, count in list_topics(db)]
+    return get_topics(db, unrestricted=True)
 
 
 def commit(db: Session):
@@ -89,14 +88,23 @@ def commit(db: Session):
 
 def save_topic(db: Session, data: TopicInput, ident: int | None = None):
     if ident is None:
-        topic = Topic(**data.model_dump())
+        topic = Topic(is_paid=False, price_vnd=0)
         db.add(topic)
     else:
-        topic = db.get(Topic, ident)
+        topic = db.scalar(select(Topic).where(Topic.topic_id == ident).with_for_update())
         if topic is None:
             raise HTTPException(404, "Topic not found")
-        for key, value in data.model_dump().items():
-            setattr(topic, key, value)
+
+    is_paid = topic.is_paid if data.is_paid is None else data.is_paid
+    price = (topic.price_vnd if is_paid else 0) if data.price_vnd is None else data.price_vnd
+    if is_paid and not 5_000 <= price <= 100_000_000:
+        raise HTTPException(422, "VIP topic price must be between 5000 and 100000000 VND")
+    if not is_paid and price != 0:
+        raise HTTPException(422, "Free topic price must be zero")
+    for key, value in data.model_dump(exclude={"is_paid", "price_vnd"}).items():
+        setattr(topic, key, value)
+    topic.is_paid = is_paid
+    topic.price_vnd = price
     commit(db)
     return next(t for t in topics(db) if t.topic_id == topic.topic_id)
 
@@ -107,6 +115,8 @@ def delete_topic(db: Session, ident: int):
         raise HTTPException(404, "Topic not found")
     if topic.vocabularies:
         raise HTTPException(409, "Topic still contains vocabulary")
+    if db.scalar(select(PaymentOrder.id).where(PaymentOrder.topic_id == ident).limit(1)) is not None:
+        raise HTTPException(409, "Topic has payment history")
     db.delete(topic)
     commit(db)
     return {"message": "Topic deleted"}
@@ -137,7 +147,7 @@ def save_vocabulary(db: Session, data: VocabularyInput, ident: int | None = None
     else:
         update_primary_word_content(word, data)
     commit(db)
-    return VocabularyResponse.model_validate(get_vocabulary_by_id(db, word.vocabulary_id))
+    return VocabularyResponse.model_validate(get_vocabulary_by_id(db, word.vocabulary_id, unrestricted=True))
 
 
 def replace_word_content(word: Vocabulary, data: VocabularyInput):

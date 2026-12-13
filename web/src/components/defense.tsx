@@ -2,7 +2,8 @@
 
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {LetterShotLayer, useLetterShots} from './letter-shots';
-import {api, meaning, ApiError} from '@/lib/api';
+import {api, meaning, ApiError, needsTopicPurchase} from '@/lib/api';
+import {topicLocked} from '@/lib/payments';
 import type {Game} from '@/lib/types';
 import {DefenseEngine, type DefenseState} from '@/lib/defense-engine';
 import {ErrorNotice, Loading, useApp} from './shared';
@@ -12,7 +13,7 @@ type StartRequest = {client_session_id: string; source: string; learning_mode: s
 type Saved = {request?: StartRequest; runId?: number; state?: DefenseState};
 
 export function DefensePage() {
-  const {user, topics, refreshPrivate} = useApp();
+  const {user, topics, refresh, refreshPrivate} = useApp();
   const [game, setGame] = useState<DefenseGame|null>(null);
   const [source, setSource] = useState('RANDOM');
   const [mode, setMode] = useState('RECALL');
@@ -30,6 +31,19 @@ export function DefensePage() {
   const alive = useRef(true);
   const working = useRef(false);
   const key = `lenslearn-defense-${user?.user_id}`;
+  const reportError = useCallback((error: unknown) => {
+    if (needsTopicPurchase(error)) {
+      current.current = null;
+      engine.current = null;
+      saved.current = {};
+      localStorage.removeItem(key);
+      setGame(null);
+      setSource('RANDOM');
+      setTopic('');
+      void refresh();
+    }
+    setError((error as Error).message);
+  }, [key, refresh]);
   const save = useCallback(() => {
     const snapshot: Saved = {...saved.current, runId: current.current?.run_id ?? saved.current.runId,
       state: engine.current?.state ?? saved.current.state};
@@ -57,13 +71,13 @@ export function DefensePage() {
         if (s.runId) data = await api<DefenseGame>(`games/word-defense/${s.runId}`);
         else if (s.request) data = await api<DefenseGame>('games/word-defense', {method: 'POST', body: JSON.stringify(s.request)});
         if (alive.current && data) accept(data);
-      } catch (e) { if (alive.current) setError((e as Error).message); }
+      } catch (e) { if (alive.current) reportError(e); }
       finally { if (alive.current) setLoading(false); }
     })();
     const hide = () => { if (document.hidden && engine.current) { engine.current.paused = true; save(); render(n => n+1); } };
     document.addEventListener('visibilitychange', hide);
     return () => { alive.current = false; if (engine.current) engine.current.paused = true; save(); document.removeEventListener('visibilitychange', hide); };
-  }, [key, accept, save]);
+  }, [key, accept, save, reportError]);
 
   const action = useCallback(async (operation: () => Promise<DefenseGame>) => {
     if (working.current) return;
@@ -77,11 +91,11 @@ export function DefensePage() {
           saved.current = {};
           localStorage.removeItem(key);
         }
-        setError((e as Error).message);
+        reportError(e);
       }
     }
     finally { working.current = false; if (alive.current) setBusy(false); }
-  }, [accept, refreshPrivate, key]);
+  }, [accept, refreshPrivate, key, reportError]);
   const finish = useCallback(() => {
     const g = current.current, e = engine.current;
     if (!g || !e?.ended) return;
@@ -144,7 +158,7 @@ export function DefensePage() {
       <label>Nguồn từ<select value={source} onChange={event => setSource(event.target.value)} disabled={busy}>
         <option value="RANDOM">Ngẫu nhiên</option><option value="TOPIC">Theo chủ đề</option><option value="SAVED">Đã lưu</option><option value="DIFFICULT">Từ khó</option><option value="REVIEW">Đã lưu và từ khó</option>
       </select></label>
-      {source === 'TOPIC' && <label>Chủ đề<select value={topic} onChange={event => setTopic(event.target.value)}><option value="">Chọn chủ đề</option>{topics.map(t => <option key={t.topic_id} value={t.topic_id}>{t.name}</option>)}</select></label>}
+      {source === 'TOPIC' && <label>Chủ đề<select value={topic} onChange={event => setTopic(event.target.value)}><option value="">Chọn chủ đề</option>{topics.map(t => <option key={t.topic_id} value={t.topic_id} disabled={topicLocked(t)}>{t.name}{topicLocked(t) ? ' · VIP chưa mở' : ''}</option>)}</select></label>}
       <button className="button primary" disabled={busy || (source === 'TOPIC' && !topic)} onClick={start}>Bắt đầu phòng tuyến</button>
     </div> : e ? <>
       <div className="defense-hud"><strong>Màn {game.round.stage} • {e.state.outcomes.length}/{e.words.length} từ • Combo {e.combo} • Lọt {e.misses}/3</strong>
