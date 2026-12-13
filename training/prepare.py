@@ -106,14 +106,25 @@ def normal(text: str) -> str:
     return re.sub(r'[^a-z0-9]+', ' ', text.lower()).strip()
 
 
-def build_catalog(categories: list[dict], annotations: list[dict]) -> dict:
+def load_curated_labels() -> set[str]:
+    path = ROOT / 'everyday_labels.txt'
+    if not path.is_file():
+        return set()
+    return {line.strip() for line in path.read_text(encoding='utf-8').splitlines()
+            if line.strip() and not line.strip().startswith('#')}
+
+
+def build_catalog(categories: list[dict], annotations: list[dict], num_classes: int = 500) -> dict:
     counts = collections.Counter(a['category_id'] for a in annotations)
     protected = set(LEGACY_IDS.values())
+    curated = load_curated_labels()
     ranked = sorted(categories, key=lambda c: (
-        c['id'] not in protected, c['name'] in SPECIALIZED,
+        c['id'] not in protected,
+        bool(curated) and c['name'] not in curated,
+        c['name'] in SPECIALIZED,
         {'f':0, 'c':1, 'r':2}.get(c.get('frequency'), 3),
         -min(counts[c['id']], 2000), c['id']))
-    selected = sorted(ranked[:1000], key=lambda c:c['id'])
+    selected = sorted(ranked[:num_classes], key=lambda c:c['id'])
     oi_rows = list(csv.reader((ROOT / 'data/raw/open_images_boxable.csv').open(encoding='utf-8')))
     oi_index = collections.defaultdict(list)
     for mid, name in oi_rows:
@@ -147,7 +158,7 @@ def build_catalog(categories: list[dict], annotations: list[dict]) -> dict:
         'sources':['https://www.lvisdataset.org/', 'https://storage.googleapis.com/openimages/web/index.html'],
         'notes':['Open Images name matches are candidates, not approved annotation mappings.',
                  'Class IDs are model IDs; never reuse them as database vocabulary_id.',
-                 'No claim of reliable recognition follows merely from having 1000 classes.']}
+                 f'No claim of reliable recognition follows merely from having {len(labels)} classes.']}
 
 
 def select_images(images: list[dict], annotations: list[dict], selected: set[int], quotas: dict,
@@ -251,14 +262,17 @@ def main() -> None:
     parser.add_argument('--profile',choices=PROFILES,default='pilot')
     parser.add_argument('--images',action='store_true')
     parser.add_argument('--workers',type=int,default=8)
+    parser.add_argument('--num-classes',type=int,default=500)
     args=parser.parse_args()
     if args.workers<1 or args.workers>16:
         parser.error('workers must be in 1..16')
+    if args.num_classes<len(LEGACY_IDS):
+        parser.error(f'num-classes must be at least {len(LEGACY_IDS)}')
     root=ROOT/'data/prepared'/args.profile
     manifest_path=root/'manifest.json'
     if not manifest_path.exists():
         train=load_annotations('train')
-        catalog=build_catalog(train['categories'],train['annotations'])
+        catalog=build_catalog(train['categories'],train['annotations'],num_classes=args.num_classes)
         save_json(ROOT/'catalog.json',catalog)
         selected={label['lvis_category_id'] for label in catalog['labels']}
         splits=select_images(train['images'],train['annotations'],selected,PROFILES[args.profile],'train')

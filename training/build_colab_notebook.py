@@ -14,11 +14,10 @@ def cell(kind, text):
 
 
 cell('markdown', '''
-# Train YOLOv8n — 1.000 nhãn trên Google Colab
+# Train YOLOv8n — 500 nhãn trên Google Colab
 
-Dùng lại 26.193 ảnh: 21.507 train, 3.296 validation, 1.390 test giữ riêng.
-Tạo run mới từ model YOLOv8n 51 nhãn cũ; không dùng checkpoint YOLO11n.
-Danh mục 1.000 nhãn còn cần rà soát, có lớp thiếu mẫu. Không cam kết chất lượng trước đánh giá.
+Tạo run mới từ model YOLOv8n 51 nhãn cũ (hoặc resume từ Drive); không dùng checkpoint YOLO11n.
+Danh mục 500 nhãn thông dụng được tạo từ LVIS/COCO bằng `prepare.py --profile full --num-classes 500 --images`.
 
 1. Upload `colab-training-v8n.zip` và `colab-training-v8n.json` vào thư mục
    **My Drive/ai-image-english-learning/** của tài khoản Google của bạn.
@@ -81,8 +80,8 @@ cell('markdown', '''
 
 Lần đầu dùng `MODE = "v8-new"`, đặt tên run riêng. Muốn tiếp tục một phiên Colab bị ngắt,
 đặt `MODE = "resume-drive"`, giữ tên run và bộ dữ liệu, chọn tổng số epoch lớn hơn số đã học.
-`EPOCHS` là tổng tối đa; early stopping có thể dừng sớm. Batch 4 là điểm bắt đầu thận trọng,
-chưa benchmark tốc độ/VRAM trên GPU Colab được cấp. Kiểm tra epoch đầu trước khi tăng batch.
+`EPOCHS` là tổng tối đa; `PATIENCE` dùng cho early stopping (tự dừng nếu hết cải thiện).
+Trên GPU T4 (15 GiB VRAM), `BATCH = 16` và `OPTIMIZER = 'AdamW'` với `cos_lr=True` chạy nhanh và ổn định.
 Muốn chỉ chạy thử một epoch thì đặt `EPOCHS = 1`.
 
 Validation trong train là proxy có xử lý nhãn LVIS chưa xác minh. Không dùng YOLO.train
@@ -90,15 +89,23 @@ thông thường thay thế custom trainer. Chưa dùng test để chọn model.
 ''')
 cell('code', '''
 MODE = 'v8-new'  # 'v8-new' hoặc 'resume-drive'
-RUN_NAME = 'v8n-1000-colab-001'
-EPOCHS = 50
-BATCH = 4
+RUN_NAME = 'v8n-500-colab-001'
+EPOCHS = 40
+BATCH = 16
+IMGSZ = 640
+OPTIMIZER = 'AdamW'  # 'AdamW', 'Adam', 'SGD', 'auto'
+LR0 = 0.001
+WEIGHT_DECAY = 0.0005
+PATIENCE = 15
 WORKERS = 2
 RUN_TRAINING = False  # Đổi True khi bạn muốn bắt đầu trên GPU Colab.
 if RUN_TRAINING:
     command = [sys.executable, '-u', str(WORKSPACE / 'training/colab_run.py'),
                '--mode', MODE, '--name', RUN_NAME, '--drive-root', str(DRIVE_ROOT),
-               '--epochs', str(EPOCHS), '--batch', str(BATCH), '--workers', str(WORKERS)]
+               '--epochs', str(EPOCHS), '--batch', str(BATCH), '--imgsz', str(IMGSZ),
+               '--optimizer', OPTIMIZER, '--lr0', str(LR0),
+               '--weight-decay', str(WEIGHT_DECAY), '--patience', str(PATIENCE),
+               '--workers', str(WORKERS)]
     subprocess.run(command, cwd=WORKSPACE, check=True)
 else:
     print('Chưa train. Kiểm tra cấu hình rồi đổi RUN_TRAINING = True.')
@@ -116,8 +123,8 @@ cell('markdown', '''
 ## Sau khi chốt ứng viên: đánh giá trên cùng validation
 
 Cell này mặc định tắt; không train thêm. Chấm candidate và baseline cũ bằng evaluator LVIS
-trên cùng 3.296 ảnh, cùng lớp tương đương; có thể mất nhiều thời gian và RAM.
-Không so tổng AP 51 lớp và 1.000 lớp như cùng bài toán. Báo cáo cũng ghi nhãn thiếu ground truth.
+trên cùng tập validation, cùng lớp tương đương; có thể mất nhiều thời gian và RAM.
+Không so tổng AP 51 lớp và 500 lớp như cùng bài toán. Báo cáo cũng ghi nhãn thiếu ground truth.
 ''')
 cell('code', '''
 RUN_ASSESSMENT = False

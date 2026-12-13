@@ -47,14 +47,19 @@ def main():
     parser.add_argument('--mode', required=True, choices=['v8-new', 'resume-drive'])
     parser.add_argument('--name', required=True)
     parser.add_argument('--drive-root', type=Path, required=True)
-    parser.add_argument('--epochs', type=int, default=50, help='Total epochs, including saved epochs on resume')
-    parser.add_argument('--batch', type=int, default=4)
+    parser.add_argument('--epochs', type=int, default=40, help='Total epochs, including saved epochs on resume')
+    parser.add_argument('--batch', type=int, default=16)
+    parser.add_argument('--imgsz', type=int, default=640)
+    parser.add_argument('--optimizer', default='AdamW', choices=['AdamW', 'Adam', 'SGD', 'auto'])
+    parser.add_argument('--lr0', type=float, default=0.001)
+    parser.add_argument('--weight-decay', type=float, default=0.0005)
+    parser.add_argument('--patience', type=int, default=15)
     parser.add_argument('--workers', type=int, default=2)
     args = parser.parse_args()
     if Path(args.name).name != args.name or args.name in ('.', '..'):
         parser.error('Use a run name, not a path')
-    if args.epochs < 1 or args.batch < 1 or args.workers < 0:
-        parser.error('Invalid epochs, batch or workers')
+    if args.epochs < 1 or args.batch < 1 or args.imgsz < 32 or args.workers < 0 or args.lr0 <= 0 or args.patience < 1:
+        parser.error('Invalid training hyperparameters')
 
     import importlib.metadata
     import torch
@@ -78,10 +83,11 @@ def main():
     run = ROOT / 'runs' / args.name
     destination = args.drive_root / 'runs' / args.name
     settings = dict(data=str(root / 'data.yaml'), project=str(ROOT / 'runs'), name=args.name,
-                    epochs=args.epochs, imgsz=640, batch=args.batch, workers=args.workers,
+                    epochs=args.epochs, imgsz=args.imgsz, batch=args.batch, workers=args.workers,
                     device=0, amp=True, cache=False, mosaic=0., mixup=0., cutmix=0.,
                     copy_paste=0., close_mosaic=0, seed=42, deterministic=True,
-                    optimizer='AdamW', lr0=.001, weight_decay=.0005, patience=20,
+                    optimizer=args.optimizer, lr0=args.lr0, weight_decay=args.weight_decay,
+                    cos_lr=True, patience=args.patience,
                     save=True, save_period=1, plots=False, max_det=300, exist_ok=True)
     if args.mode == 'resume-drive':
         source = destination / 'weights/last.pt'
@@ -101,7 +107,7 @@ def main():
         if previous['manifest_sha256'] != manifest_hash:
             raise RuntimeError('Resume dataset differs from the previous run')
         if len(saved_model.names) != len(manifest['classes']) or checkpoint.get('optimizer') is None:
-            raise RuntimeError('Resume needs the complete 1000-class optimizer checkpoint')
+            raise RuntimeError(f'Resume needs the complete {len(manifest["classes"])}-class optimizer checkpoint')
         if args.epochs <= checkpoint['epoch'] + 1:
             raise RuntimeError('Total epochs must exceed completed checkpoint epochs')
         # Ultralytics reloads train_args on resume: replace Windows/old-runtime paths
