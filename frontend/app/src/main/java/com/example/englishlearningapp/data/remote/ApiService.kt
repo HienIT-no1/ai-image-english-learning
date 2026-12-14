@@ -20,6 +20,7 @@ import retrofit2.http.PUT
 import retrofit2.http.DELETE
 import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.HTTP
 import retrofit2.http.POST
 import retrofit2.http.Path
 
@@ -70,6 +71,18 @@ interface ApiService {
         @Query("offset") offset: Int,
         @Header("Authorization") authorization: String
     ): Response<RecognitionWordsDto>
+
+    @DELETE("ai/history/{id}")
+    suspend fun deleteRecognitionPhoto(
+        @Path("id") imageId: Long,
+        @Header("Authorization") authorization: String
+    ): Response<RecognitionHistoryDeleteResponse>
+
+    @HTTP(method = "DELETE", path = "ai/history", hasBody = true)
+    suspend fun deleteRecognitionPhotos(
+        @Body body: RecognitionHistoryDeleteRequest,
+        @Header("Authorization") authorization: String
+    ): Response<RecognitionHistoryDeleteResponse>
 
     @GET("learning/me/due")
     suspend fun dueWords(@Header("Authorization") auth: String): Response<List<VocabularyDto>>
@@ -131,7 +144,11 @@ interface ApiService {
     @GET("collections/me")
     suspend fun getMyCollection(@Header("Authorization") authorization: String): Response<CollectionDto>
     @PUT("collections/me/words/{wordId}")
-    suspend fun saveWord(@Path("wordId") wordId: Long,@Header("Authorization") authorization: String): Response<CollectionDto>
+    suspend fun saveWord(
+        @Path("wordId") wordId: Long,
+        @Header("Authorization") authorization: String,
+        @Query("image_id") imageId: Long? = null
+    ): Response<CollectionDto>
     @DELETE("collections/me/words/{wordId}")
     suspend fun unsaveWord(@Path("wordId") wordId: Long,@Header("Authorization") authorization: String): Response<CollectionDto>
 

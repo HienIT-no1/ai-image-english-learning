@@ -8,7 +8,7 @@ import {topicLocked} from '@/lib/payments';
 import type {DetectionResult,Game} from '@/lib/types';
 import {LetterShotLayer, useLetterShots} from './letter-shots';
 import {DefensePage} from './defense';
-import {AudioButton,Empty,ErrorNotice,Loading,PageHeading,useApp} from './shared';
+import {AudioButton,Empty,ErrorNotice,Loading,PageHeading,SaveButton,useApp} from './shared';
 import RecognitionHistory from './recognition-history';
 
 export function RecognitionPage(){
@@ -123,7 +123,7 @@ export function RecognitionPage(){
         : 'Ảnh được gửi đến máy chủ để nhận diện. Đăng nhập để lưu kết quả vào lịch sử.'}</p>
       <button className="button primary full" disabled={!file||busy||camera||(!user&&loading)} onClick={()=>void detect()}>{busy?<LoaderCircle size={19} className="spin"/>:<ScanLine size={19}/>} {busy?'Đang khám phá hình ảnh…':'Khám phá từ trong ảnh'}</button>
     </section><section className="panel recognition-results"><div className="section-heading"><h2>Những từ bạn tìm thấy</h2>{result&&<span className="count-pill">{result.count} vật thể</span>}</div>
-      {busy?<Loading text="Đang tìm những điều thú vị trong ảnh…"/>:result?.detections.length?<div className="detection-list">{result.detections.map((d,i)=>{const word=words.find(w=>w.vocabulary_id===d.vocabulary.vocabulary_id);return <div className="detection-card" key={i}><div className="detection-card-heading"><span className="detected-tag">{Math.round(d.confidence*100)}% phù hợp</span><AudioButton text={d.vocabulary.word}/></div><h3>{d.vocabulary.word}</h3><p>{d.vocabulary.meaning_vi||'Chưa có nghĩa trong kho'}</p>{word?<button className="button small secondary full" onClick={()=>detail(word)}>Xem từ & lưu vào bộ sưu tập</button>:<small className="muted">Nhãn nhận diện: {d.label}</small>}</div>;})}</div>:<Empty title={result?'Chưa tìm thấy vật thể phù hợp':'Mỗi bức ảnh là một bài học'} description={result?'Thử ảnh rõ hơn hoặc giảm ngưỡng tin cậy.':'Kết quả nhận diện sẽ xuất hiện tại đây. Bạn có thể nghe phát âm và khám phá từng từ.'}/>}
+      {busy?<Loading text="Đang tìm những điều thú vị trong ảnh…"/>:result?.detections.length?<div className="detection-list">{result.detections.map((d,i)=>{const word=words.find(w=>w.vocabulary_id===d.vocabulary.vocabulary_id);return <div className="detection-card" key={i}><div className="detection-card-heading"><span className="detected-tag">{Math.round(d.confidence*100)}% phù hợp</span><div className="detection-card-actions">{d.vocabulary.vocabulary_id!==null&&<SaveButton word={{vocabulary_id:d.vocabulary.vocabulary_id,word:d.vocabulary.word}} imageId={result.image_id}/>}<AudioButton text={d.vocabulary.word}/></div></div><h3>{d.vocabulary.word}</h3><p>{d.vocabulary.meaning_vi||'Chưa có nghĩa trong kho'}</p>{word?<button className="button small secondary full" onClick={()=>detail(word)}>Xem từ & lưu vào bộ sưu tập</button>:<small className="muted">Nhãn nhận diện: {d.label}</small>}</div>;})}</div>:<Empty title={result?'Chưa tìm thấy vật thể phù hợp':'Mỗi bức ảnh là một bài học'} description={result?'Thử ảnh rõ hơn hoặc giảm ngưỡng tin cậy.':'Kết quả nhận diện sẽ xuất hiện tại đây. Bạn có thể nghe phát âm và khám phá từng từ.'}/>}
       <div className="photo-tip"><span>✦</span><div><strong>Mẹo nhỏ cho bạn</strong><p>Chọn đồ vật rõ ràng, đủ ánh sáng và ít bị che khuất để nhận diện tốt hơn.</p></div></div>
     </section></div></div></>;
 }

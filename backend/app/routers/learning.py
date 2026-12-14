@@ -20,6 +20,6 @@ def submit_review(data:ReviewRequest,user:User=Depends(get_current_user),db:Sess
 
 @router.get('/due',response_model=list[VocabularyResponse])
 def due(limit:int=Query(default=100,ge=1,le=200),user:User=Depends(get_current_user),db:Session=Depends(get_db)):
+    from app.repositories.collection_repository import attach_collection_images
     from app.repositories.review_repository import due_words
-    from app.schemas.vocabulary import VocabularyResponse
-    return [VocabularyResponse.model_validate(w) for w in due_words(db,user,limit)]
+    return attach_collection_images(db, user.user_id, due_words(db, user, limit))

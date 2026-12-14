@@ -6,8 +6,9 @@ from app.core.auth import get_current_user, get_optional_current_user
 from app.core.database import get_db
 from app.models.user import User
 from app.schemas.ai import (
-    CaptureDetectResponse, RealtimeDetectResponse, RecognitionHistoryPage,
-    RecognitionPhotoDetail, RecognitionWordsPage,
+    CaptureDetectResponse, RealtimeDetectResponse, RecognitionHistoryDeleteRequest,
+    RecognitionHistoryDeleteResponse, RecognitionHistoryPage, RecognitionPhotoDetail,
+    RecognitionWordsPage,
 )
 from app.services import ai_service, recognition_history
 from app.services.ai_detection import MAX_IMAGE_BYTES, InvalidImageError, DetectionUnavailableError
@@ -71,3 +72,21 @@ def history_photo(
     db: Session = Depends(get_db),
 ):
     return recognition_history.photo_detail(db, user.user_id, image_id)
+
+
+@router.delete("/history/{image_id}", response_model=RecognitionHistoryDeleteResponse)
+def delete_history_photo(
+    image_id: int = Path(gt=0),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    return recognition_history.delete_photo(db, user.user_id, image_id)
+
+
+@router.delete("/history", response_model=RecognitionHistoryDeleteResponse)
+def delete_history_photos(
+    payload: RecognitionHistoryDeleteRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    return recognition_history.delete_photos(db, user.user_id, payload)

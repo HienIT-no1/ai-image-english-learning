@@ -5,11 +5,15 @@ import android.text.TextUtils
 import android.view.View
 import android.widget.LinearLayout
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import com.example.englishlearningapp.R
 import com.example.englishlearningapp.data.model.RecognitionHistoryCodec
+import com.example.englishlearningapp.data.model.RecognitionHistoryDeleteResponse
 import com.example.englishlearningapp.data.model.RecognitionPhotoDetailDto
 import com.example.englishlearningapp.data.model.RecognitionPhotosDto
 import com.example.englishlearningapp.data.model.RecognitionWordsDto
+import com.example.englishlearningapp.data.model.Word
+import com.example.englishlearningapp.data.remote.ApiException
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
@@ -24,6 +28,8 @@ abstract class HistoryScreen<T> : ScreenFragment() {
         private set
     protected var loading = false
         private set
+    protected var deleting = false
+        private set
     private var failure: String? = null
     private var retry: (() -> Unit)? = null
     private var loadedOwner: Long? = null
@@ -32,6 +38,7 @@ abstract class HistoryScreen<T> : ScreenFragment() {
         if (loadedOwner != store.userId) data = null
         loadedOwner = store.userId
         loading = false
+        deleting = false
         failure = null
         retry = null
         super.onViewCreated(view, savedInstanceState)
@@ -70,15 +77,61 @@ abstract class HistoryScreen<T> : ScreenFragment() {
         }
     }
 
+    protected fun confirmAndDelete(
+        title: String,
+        action: suspend (String) -> Result<RecognitionHistoryDeleteResponse>,
+        onSuccess: (RecognitionHistoryDeleteResponse) -> Unit
+    ) {
+        if (deleting || !canReadHistory()) return
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(title)
+            .setMessage("Từ vựng đã lưu trong bộ sưu tập vẫn giữ nguyên, nhưng thẻ Flashcard sẽ không còn hiển thị ảnh này.")
+            .setNegativeButton("Hủy", null)
+            .setPositiveButton("Xác nhận xóa") { _, _ ->
+                val token = store.token ?: return@setPositiveButton
+                val owner = store.userId
+                deleting = true
+                refresh()
+                viewLifecycleOwner.lifecycleScope.launch {
+                    val response = action(token)
+                    ensureActive()
+                    if (!isAdded || view == null || owner != store.userId || token != store.token) return@launch
+                    deleting = false
+                    response.onSuccess { deleted ->
+                        collections.load()
+                        onSuccess(deleted)
+                    }.onFailure { err ->
+                        if (err is ApiException && err.status == 404) {
+                            collections.load()
+                            toast("Ảnh này đã được xóa trước đó.")
+                            loadFirst()
+                        } else {
+                            toast(err.message ?: "Không xóa được ảnh. Hãy thử lại.")
+                            refresh()
+                        }
+                    }
+                }
+            }
+            .show()
+    }
+
     protected fun requestStatus() {
         if (loading) notice("Đang tải lịch sử nhận diện…")
+        if (deleting) notice("Đang xóa ảnh…")
         failure?.let { message ->
             notice(message)
             button("Thử lại", outlined = true) { retry?.invoke() }
         }
     }
 
-    protected fun wordCard(vocabularyId: String?, label: String, ipa: String?, meaning: String?, note: String? = null) {
+    protected fun wordCard(
+        vocabularyId: String?,
+        label: String,
+        ipa: String?,
+        meaning: String?,
+        note: String? = null,
+        imageId: Long? = null
+    ) {
         val card = column(color = Palette.surface, padding = 14)
         val summary = listOfNotNull(ipa, meaning).filter { it.isNotBlank() }.joinToString(" • ")
         text(label, 18, bold = true, parent = card)
@@ -94,17 +147,54 @@ abstract class HistoryScreen<T> : ScreenFragment() {
         }.apply {
             layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(8) }
         }
+        val saveTarget = match ?: vocabularyId?.let {
+            Word(
+                id = it,
+                english = label,
+                ipa = ipa.orEmpty(),
+                meaning = meaning.orEmpty(),
+                example = "",
+                translation = "",
+                topic = "objects",
+                symbol = "📦"
+            )
+        }
+        if (saveTarget != null) {
+            val saved = saveTarget.id in store.saved
+            val attachOnly = saved && imageId != null && collections.savedImageId(saveTarget.id) != imageId
+            val saveLabel = when {
+                attachOnly -> "＋ Gắn ảnh vào bộ sưu tập"
+                saved -> "✓ Đã lưu trong bộ sưu tập"
+                else -> "＋ Lưu vào bộ sưu tập"
+            }
+            button(saveLabel, outlined = saved && !attachOnly, parent = card) {
+                toggleSaved(saveTarget, imageId)
+            }
+        }
     }
 }
 
 class HistoryFragment : HistoryScreen<RecognitionPhotosDto>() {
     private var cursors = listOf<Long?>(null)
+    private var selectMode = false
+    private val selectedIds = mutableSetOf<Long>()
     private val pageNumber get() = cursors.size
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        if (data != null && canReadHistory() && !loading) {
+            loadPage(cursors)
+        }
+    }
 
     override fun loadFirst() = loadPage(listOf(null))
 
     private fun loadPage(target: List<Long?>) {
-        fetch({ ai.recognitionPhotos(it, target.last()) }) { cursors = target }
+        fetch({ ai.recognitionPhotos(it, target.last()) }) { page ->
+            cursors = target
+            val visible = page.items.map { it.imageId }.toSet()
+            selectedIds.retainAll(visible)
+        }
     }
 
     override fun render() {
@@ -117,21 +207,78 @@ class HistoryFragment : HistoryScreen<RecognitionPhotosDto>() {
         section("Ảnh nhận diện", "Làm mới") { loadFirst() }
         data?.let { page ->
             if (page.items.isEmpty()) {
+                selectMode = false
+                selectedIds.clear()
                 notice("Bạn chưa có ảnh nhận diện đã lưu.")
                 button("Nhận diện ảnh", outlined = true) { go(R.id.cameraFragment) }
+            } else {
+                if (selectMode) {
+                    val allSelected = page.items.all { it.imageId in selectedIds }
+                    text("Đã chọn ${selectedIds.size} ảnh", 13, Palette.purple, bold = true)
+                    val tools = row()
+                    button(if (allSelected) "Bỏ chọn" else "Chọn tất cả trang", parent = tools, outlined = true) {
+                        if (allSelected) selectedIds.clear() else selectedIds.addAll(page.items.map { it.imageId })
+                        refresh()
+                    }.apply { layoutParams = gridCell(0); isEnabled = !deleting }
+                    button("Hủy", parent = tools, outlined = true) {
+                        selectMode = false
+                        selectedIds.clear()
+                        refresh()
+                    }.apply { layoutParams = gridCell(1); isEnabled = !deleting }
+                    button("Xóa đã chọn (${selectedIds.size})", Palette.red) {
+                        val ids = selectedIds.toList()
+                        confirmAndDelete(
+                            "Xóa ${ids.size} ảnh đã chọn?",
+                            action = { token -> ai.deleteRecognitionPhotos(token, imageIds = ids) },
+                            onSuccess = { deleted ->
+                                selectMode = false
+                                selectedIds.clear()
+                                toast("Đã xóa ${deleted.deletedCount} ảnh khỏi lịch sử nhận diện.")
+                                loadFirst()
+                            }
+                        )
+                    }.apply { isEnabled = !deleting && selectedIds.isNotEmpty() }
+                } else {
+                    val tools = row()
+                    button("Chọn nhiều ảnh", parent = tools, outlined = true) {
+                        selectMode = true
+                        selectedIds.clear()
+                        refresh()
+                    }.apply { layoutParams = gridCell(0); isEnabled = !deleting }
+                    button("Xóa tất cả", Palette.red, parent = tools, outlined = true) {
+                        confirmAndDelete(
+                            "Xóa toàn bộ lịch sử nhận diện?",
+                            action = { token -> ai.deleteRecognitionPhotos(token, deleteAll = true) },
+                            onSuccess = { deleted ->
+                                selectedIds.clear()
+                                toast("Đã xóa toàn bộ ${deleted.deletedCount} ảnh khỏi lịch sử nhận diện.")
+                                loadFirst()
+                            }
+                        )
+                    }.apply { layoutParams = gridCell(1); isEnabled = !deleting }
+                }
             }
             page.items.chunked(2).forEach { items ->
                 val pair = row().apply { gravity = android.view.Gravity.TOP }
                 items.forEachIndexed { index, item ->
                     val date = historyDate(item.createdAt)
                     val count = item.count?.let { "$it vật thể" } ?: "Ảnh đã lưu trước đây"
+                    val isSelected = selectMode && item.imageId in selectedIds
                     val card = LinearLayout(requireContext()).apply {
                         orientation = LinearLayout.VERTICAL
-                        background = rounded(Palette.surface, dp(16).toFloat())
+                        background = rounded(if (isSelected) Palette.elevated else Palette.surface, dp(16).toFloat())
                         setPadding(dp(8), dp(8), dp(8), dp(6))
                         isFocusable = true
                         contentDescription = "Ảnh nhận diện, $date. $count."
-                        setOnClickListener { go(R.id.recognitionPhotoFragment, "imageId" to item.imageId) }
+                        setOnClickListener {
+                            if (deleting) return@setOnClickListener
+                            if (selectMode) {
+                                if (!selectedIds.add(item.imageId)) selectedIds.remove(item.imageId)
+                                refresh()
+                            } else {
+                                go(R.id.recognitionPhotoFragment, "imageId" to item.imageId)
+                            }
+                        }
                     }
                     pair.addView(card, gridCell(index))
                     card.addView(HistoryCloudPhotoView(requireContext(), item.imageUrl, thumbnail = true),
@@ -141,7 +288,21 @@ class HistoryFragment : HistoryScreen<RecognitionPhotosDto>() {
                         ellipsize = TextUtils.TruncateAt.END
                         setPadding(dp(4), dp(6), dp(4), 0)
                     }
-                    text(count, 11, Palette.muted, parent = card).apply { setPadding(dp(4), 0, dp(4), 0) }
+                    text(if (isSelected) "✓ Đã chọn • $count" else count, 11, if (isSelected) Palette.purple else Palette.muted, parent = card).apply {
+                        setPadding(dp(4), 0, dp(4), 0)
+                    }
+                    if (!selectMode) {
+                        button("Xóa ảnh", Palette.red, outlined = true, parent = card) {
+                            confirmAndDelete(
+                                "Xóa ảnh nhận diện này?",
+                                action = { token -> ai.deleteRecognitionPhoto(token, item.imageId) },
+                                onSuccess = {
+                                    toast("Đã xóa ảnh khỏi lịch sử nhận diện.")
+                                    loadFirst()
+                                }
+                            )
+                        }.apply { isEnabled = !deleting }
+                    }
                 }
                 if (items.size == 1) pair.addView(View(requireContext()), gridCell(1))
             }
@@ -150,13 +311,13 @@ class HistoryFragment : HistoryScreen<RecognitionPhotosDto>() {
                 val pager = row()
                 button("Trang trước", parent = pager, outlined = true) { loadPage(cursors.dropLast(1)) }.apply {
                     layoutParams = gridCell(0)
-                    isEnabled = !loading && pageNumber > 1
+                    isEnabled = !loading && !deleting && pageNumber > 1
                 }
                 button("Trang sau", parent = pager, outlined = true) {
                     page.nextBeforeId?.let { loadPage(cursors + it) }
                 }.apply {
                     layoutParams = gridCell(1)
-                    isEnabled = !loading && page.nextBeforeId != null
+                    isEnabled = !loading && !deleting && page.nextBeforeId != null
                 }
             }
         }
@@ -185,6 +346,16 @@ class RecognitionPhotoFragment : HistoryScreen<RecognitionPhotoDetailDto>() {
             val preview = column(color = Palette.surface, padding = 8)
             preview.addView(HistoryCloudPhotoView(requireContext(), photo.imageUrl, thumbnail = false),
                 LinearLayout.LayoutParams(-1, dp(280)))
+            button("Xóa ảnh này", Palette.red, outlined = true) {
+                confirmAndDelete(
+                    "Xóa ảnh nhận diện này?",
+                    action = { token -> ai.deleteRecognitionPhoto(token, photo.imageId) },
+                    onSuccess = {
+                        toast("Đã xóa ảnh khỏi lịch sử nhận diện.")
+                        findNavController().popBackStack()
+                    }
+                )
+            }.apply { isEnabled = !deleting }
             val detected = photo.detections.sortedByDescending { it.confidence }
                 .distinctBy { it.vocabulary.word.trim().lowercase() }
             section("Từ nhận diện trong ảnh (${detected.size})")
@@ -194,8 +365,14 @@ class RecognitionPhotoFragment : HistoryScreen<RecognitionPhotoDetailDto>() {
             }
             detected.forEach { detection ->
                 val word = detection.vocabulary
-                wordCard(word.vocabularyId?.toString(), word.word, word.ipa, word.meaningVi,
-                    "Độ tin cậy ${(detection.confidence * 100).roundToInt()}%")
+                wordCard(
+                    word.vocabularyId?.toString(),
+                    word.word,
+                    word.ipa,
+                    word.meaningVi,
+                    "Độ tin cậy ${(detection.confidence * 100).roundToInt()}%",
+                    imageId = photo.imageId
+                )
             }
         }
         requestStatus()
@@ -221,7 +398,7 @@ class RecognitionWordsFragment : HistoryScreen<RecognitionWordsDto>() {
             section("Từ đã đồng bộ (${page.total})", "Làm mới") { loadFirst() }
             if (page.items.isEmpty()) notice("Bạn chưa có từ nhận diện đã đồng bộ.")
             page.items.forEach { word ->
-                wordCard(word.vocabularyId?.toString(), word.word, word.ipa, word.meaningVi)
+                wordCard(word.vocabularyId?.toString(), word.word, word.ipa, word.meaningVi, imageId = word.imageId)
             }
             if (offset > 0 || offset + page.items.size < page.total) {
                 text("${offset + 1}–${offset + page.items.size} / ${page.total} từ", 12, Palette.muted, center = true)

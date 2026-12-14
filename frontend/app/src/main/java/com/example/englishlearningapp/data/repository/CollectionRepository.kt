@@ -18,14 +18,17 @@ class CollectionRepository(private val api: ApiService, private val store: Learn
     private val changed = MutableStateFlow(0)
     val changes = changed.asStateFlow()
     private var pending: Set<String> = emptySet()
+    private var savedImageIds: Map<String, Long?> = emptyMap()
     var loaded = false
         private set
     fun isSaving(id: String) = id in pending
+    fun savedImageId(id: String): Long? = savedImageIds[id]
     private fun changed() { changed.value++ }
-    fun reset() { loaded = false; pending = emptySet(); catalog.clearAccountData(); changed() }
+    fun reset() { loaded = false; pending = emptySet(); savedImageIds = emptyMap(); catalog.clearAccountData(); changed() }
     private fun apply(data: CollectionDto, token: String) {
         if (store.token != token || store.userId == null) throw CancellationException("Session changed")
         store.saved = data.words.map { it.vocabularyId.toString() }.toSet()
+        savedImageIds = data.words.associate { it.vocabularyId.toString() to it.imageId }
         catalog.setSavedWords(data.words.map { it.toWord() })
         loaded = true; changed()
     }
@@ -36,7 +39,7 @@ class CollectionRepository(private val api: ApiService, private val store: Learn
             apply(api.getMyCollection("Bearer $token").requireData(),token)
         }
     }
-    suspend fun toggle(id: String): Result<Unit> {
+    suspend fun toggle(id: String, imageId: Long? = null): Result<Unit> {
         if (id in pending) return Result.success(Unit)
         val token = store.token ?: return Result.failure(Exception("Hãy đăng nhập để lưu từ."))
         pending = pending + id; changed()
@@ -46,7 +49,12 @@ class CollectionRepository(private val api: ApiService, private val store: Learn
                     if (store.token != token) throw CancellationException("Session changed")
                     val wordId = id.toLongOrNull() ?: error("Từ mẫu này chưa có trong kho từ trên máy chủ.")
                     if (!loaded) apply(api.getMyCollection("Bearer $token").requireData(),token)
-                    val response = if (id in store.saved) api.unsaveWord(wordId,"Bearer $token") else api.saveWord(wordId,"Bearer $token")
+                    val shouldRemove = id in store.saved && (imageId == null || savedImageIds[id] == imageId)
+                    val response = if (shouldRemove) {
+                        api.unsaveWord(wordId, "Bearer $token")
+                    } else {
+                        api.saveWord(wordId, "Bearer $token", imageId)
+                    }
                     apply(response.requireData(),token)
                 }
             }

@@ -90,12 +90,18 @@ open class ScreenFragment : Fragment(R.layout.fragment_screen) {
             }
         }
     }
-    protected fun toggleSaved(word: Word) {
+    protected fun toggleSaved(word: Word, imageId: Long? = null) {
         hideKeyboard()
-        val wasSaved=word.id in store.saved
+        val wasSaved = word.id in store.saved
+        val attachOnly = wasSaved && imageId != null && collections.savedImageId(word.id) != imageId
         viewLifecycleOwner.lifecycleScope.launch {
-            collections.toggle(word.id).onSuccess {
-                toast(if (wasSaved) "Đã bỏ lưu ${word.english}" else "Đã lưu ${word.english}")
+            collections.toggle(word.id, imageId).onSuccess {
+                val message = when {
+                    attachOnly -> "Đã gắn ảnh cho ${word.english}"
+                    wasSaved -> "Đã bỏ lưu ${word.english}"
+                    else -> "Đã lưu ${word.english}"
+                }
+                toast(message)
                 learning.load()
             }.onFailure { toast(it.message ?: "Không lưu được từ. Hãy thử lại.") }
         }

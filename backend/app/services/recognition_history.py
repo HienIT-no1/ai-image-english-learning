@@ -1,11 +1,21 @@
-"""Read the Cloudinary photo references and detection snapshots owned by a learner."""
+"""Read and delete the Cloudinary photo references and detection snapshots owned by a learner."""
+import logging
 from fastapi import HTTPException
-from sqlalchemy import BigInteger, Float, String, cast, column, func, select, true
+from sqlalchemy import BigInteger, Float, String, cast, column, delete, func, select, true
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Session
 
 from app.models.image import Image
-from app.schemas.ai import RecognitionHistoryPage, RecognitionPhotoDetail, RecognitionWordsPage
+from app.schemas.ai import (
+    RecognitionHistoryDeleteRequest,
+    RecognitionHistoryDeleteResponse,
+    RecognitionHistoryPage,
+    RecognitionPhotoDetail,
+    RecognitionWordsPage,
+)
+from app.services.cloudinary_service import ImageStorageError, delete_uploaded_image, extract_public_id
+
+logger = logging.getLogger(__name__)
 
 
 def photo_page(db: Session, user_id: int, before_id: int | None, limit: int) -> RecognitionHistoryPage:
@@ -69,7 +79,7 @@ def word_page(db: Session, user_id: int, offset: int, limit: int) -> Recognition
     latest = ranked.c.rank == 1
     rows = db.execute(
         select(
-            ranked.c.vocabulary_id, ranked.c.word, ranked.c.ipa, ranked.c.meaning_vi,
+            ranked.c.image_id, ranked.c.vocabulary_id, ranked.c.word, ranked.c.ipa, ranked.c.meaning_vi,
             func.count().over().label("total"),
         ).where(latest).order_by(
             ranked.c.image_id.desc(), ranked.c.word, ranked.c.vocabulary_id,
@@ -79,3 +89,37 @@ def word_page(db: Session, user_id: int, offset: int, limit: int) -> Recognition
         db.scalar(select(func.count()).select_from(ranked).where(latest)) if offset else 0
     )
     return RecognitionWordsPage(items=rows, total=total)
+
+
+def _delete_images(db: Session, user_id: int, images: list[Image]) -> RecognitionHistoryDeleteResponse:
+    if not images:
+        return RecognitionHistoryDeleteResponse(deleted_count=0, deleted_ids=[])
+    deleted_ids = [image.image_id for image in images]
+    urls = [image.image_url for image in images]
+    db.execute(delete(Image).where(Image.user_id == user_id, Image.image_id.in_(deleted_ids)))
+    db.commit()
+    for url in urls:
+        public_id = extract_public_id(url)
+        if not public_id:
+            continue
+        try:
+            delete_uploaded_image(public_id)
+        except ImageStorageError as exc:
+            logger.warning("Failed to remove Cloudinary image %s: %s", public_id, exc)
+    return RecognitionHistoryDeleteResponse(deleted_count=len(deleted_ids), deleted_ids=deleted_ids)
+
+
+def delete_photo(db: Session, user_id: int, image_id: int) -> RecognitionHistoryDeleteResponse:
+    image = db.scalar(select(Image).where(Image.user_id == user_id, Image.image_id == image_id))
+    if image is None:
+        raise HTTPException(404, "Ảnh nhận diện không còn hoặc không thuộc tài khoản này.")
+    return _delete_images(db, user_id, [image])
+
+
+def delete_photos(db: Session, user_id: int, request: RecognitionHistoryDeleteRequest) -> RecognitionHistoryDeleteResponse:
+    query = select(Image).where(Image.user_id == user_id)
+    if not request.delete_all:
+        ids = list(dict.fromkeys(request.image_ids))
+        query = query.where(Image.image_id.in_(ids))
+    images = list(db.scalars(query.order_by(Image.image_id.desc())).all())
+    return _delete_images(db, user_id, images)

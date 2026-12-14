@@ -6,11 +6,22 @@ import { Bookmark, Check, Volume2, X, BookOpen, LoaderCircle, RefreshCw, LogIn }
 import { meaning, speak } from '@/lib/api';
 import type { Collection, Learning, Profile, Topic, Word } from '@/lib/types';
 
+export function safeImageUrl(value: string | null | undefined): string {
+  if (!value) return '';
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' || url.username || url.password) return '';
+    return url.href;
+  } catch {
+    return '';
+  }
+}
+
 export type AppState = {
   words: Word[]; topics: Topic[]; user: Profile|null; collection: Collection|null;
   learning: Learning|null; loading: boolean; loadError: string; privateError: string;
   refresh: () => Promise<void>; refreshPrivate: () => Promise<void>;
-  saveWord: (word: Word) => Promise<void>; saving: number|null;
+  saveWord: (word: {vocabulary_id: number; word: string}, imageId?: number | null) => Promise<void>; saving: number|null;
   notify: (message: string, type?: 'success'|'error') => void;
   detail: (word: Word) => void;
 };
@@ -22,11 +33,15 @@ export function AudioButton({text, large=false}:{text:string;large?:boolean}) {
   return <button className={`icon-button ${large?'audio-large':''}`} title={`Nghe phát âm ${text}`} aria-label={`Nghe phát âm ${text}`}
     onClick={e=>{e.stopPropagation();try{speak(text);}catch(error){notify((error as Error).message,'error');}}}><Volume2 size={large?24:18}/></button>;
 }
-export function SaveButton({word}:{word:Word}) {
+export function SaveButton({word, imageId}:{word:{vocabulary_id:number; word:string}; imageId?:number|null}) {
   const {collection,saveWord,saving}=useApp();
-  const saved=!!collection?.words.some(w=>w.vocabulary_id===word.vocabulary_id);
-  return <button className={`icon-button bookmark ${saved?'active':''}`} title={saved?'Bỏ lưu từ':'Lưu từ'} aria-label={`${saved?'Bỏ lưu':'Lưu'} ${word.word}`} aria-pressed={saved}
-    disabled={saving===word.vocabulary_id} onClick={e=>{e.stopPropagation();void saveWord(word);}}>
+  const existing=collection?.words.find(w=>w.vocabulary_id===word.vocabulary_id);
+  const saved=!!existing;
+  const attachOnly=saved&&imageId!=null&&existing?.image_id!==imageId;
+  const title=!saved?'Lưu từ':attachOnly?`Gắn ảnh này cho “${word.word}”`:'Bỏ lưu từ';
+  return <button type="button" className={`icon-button bookmark ${saved?'active':''}`} title={title}
+    aria-label={`${saved?(attachOnly?'Gắn ảnh cho':'Bỏ lưu'):'Lưu'} ${word.word}`} aria-pressed={saved}
+    disabled={saving===word.vocabulary_id} onClick={e=>{e.stopPropagation();void saveWord(word,imageId);}}>
     {saving===word.vocabulary_id?<LoaderCircle size={18} className="spin"/>:<Bookmark size={18} fill={saved?'currentColor':'none'}/>}</button>;
 }
 export function WordRow({word,index}:{word:Word;index?:number}) {

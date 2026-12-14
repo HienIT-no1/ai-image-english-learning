@@ -63,5 +63,8 @@ data class VocabularyDto(
     val examples: List<VocabularyExampleDto>,
 
     val relations: List<VocabularyRelationDto>,
-    val topics: List<TopicDto> = emptyList()
+    val topics: List<TopicDto> = emptyList(),
+    @SerializedName("image_id") val imageId: Long? = null,
+    @SerializedName("image_url") val imageUrl: String? = null,
+    @SerializedName("image_box") val imageBox: BoundingBoxDto? = null
 )

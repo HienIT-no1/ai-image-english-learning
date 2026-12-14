@@ -2,19 +2,21 @@
 
 import {useCallback, useEffect, useRef, useState} from 'react';
 import Link from 'next/link';
-import {ArrowLeft, ArrowRight, BookOpen, ImageOff} from 'lucide-react';
+import {ArrowLeft, ArrowRight, BookOpen, Check, CheckSquare, ImageOff, LoaderCircle, Trash2, X} from 'lucide-react';
 import {api} from '@/lib/api';
 import type {Detection, Word} from '@/lib/types';
-import {AudioButton, Empty, ErrorNotice, Loading, useApp} from './shared';
+import {AudioButton, Empty, ErrorNotice, Loading, safeImageUrl, SaveButton, useApp} from './shared';
 import styles from './recognition-history.module.css';
 
-type RecognizedWord = Detection['vocabulary'];
+type RecognizedWord = Detection['vocabulary'] & {image_id?: number | null};
 type Photo = {image_id: number; image_url: string; created_at: string | null; count: number | null};
 type PhotoDetail = Photo & {detections: Detection[]};
 type PhotoPage = {items: Photo[]; next_before_id: number | null};
 type WordPage = {items: RecognizedWord[]; total: number};
 type HistoryPage<T> = {items: T[]; next: number | null};
+type DeleteResult = {deleted_count: number; deleted_ids: number[]};
 type HistoryView = {kind: 'photos'} | {kind: 'words'} | {kind: 'detail'; photo: Photo};
+type DeleteTarget = {kind: 'single'; imageId: number} | {kind: 'selected'} | {kind: 'all'};
 
 const photoPageSize = 24;
 const wordPageSize = 50;
@@ -68,17 +70,33 @@ function useHistoryPages<T>(loadPage: (position: number, signal: AbortSignal) =>
     void load(0);
     return () => request.current?.abort();
   }, [load]);
+  const removeWhere = useCallback((predicate: (item: T) => boolean) => {
+    let emptyWithMore = false;
+    setItems(previous => {
+      const remaining = previous.filter(item => !predicate(item));
+      emptyWithMore = remaining.length === 0 && next !== null;
+      return remaining;
+    });
+    if (emptyWithMore) void load(0);
+  }, [load, next]);
+  const clearAll = useCallback(() => {
+    setItems([]);
+    setNext(null);
+  }, []);
   return {
     items, loading, error,
     retry: () => void load(lastPosition.current),
     loadMore: next === null ? undefined : () => void load(next),
+    removeWhere,
+    clearAll,
   };
 }
 
 function safePhotoUrl(value: string, thumbnail: boolean) {
+  const safe = safeImageUrl(value);
+  if (!safe) return '';
   try {
-    const url = new URL(value);
-    if (url.protocol !== 'https:' || url.username || url.password) return '';
+    const url = new URL(safe);
     if (thumbnail && url.hostname === 'res.cloudinary.com') {
       url.pathname = url.pathname.replace(/(\/image\/upload\/)(?=v\d+\/)/, '$1c_limit,w_480,h_480,q_auto/');
     }
@@ -105,7 +123,7 @@ function HistoryImage({url, thumbnail = false}: {url: string; thumbnail?: boolea
   </div>;
 }
 
-function HistoryWord({word, confidence}: {word: RecognizedWord; confidence?: number}) {
+function HistoryWord({word, confidence, imageId}: {word: RecognizedWord; confidence?: number; imageId?: number | null}) {
   const {words, detail, notify} = useApp();
   const request = useRef<AbortController | null>(null);
   const [loading, setLoading] = useState(false);
@@ -134,6 +152,7 @@ function HistoryWord({word, confidence}: {word: RecognizedWord; confidence?: num
       {confidence !== undefined && <small>Độ tin cậy {Math.round(confidence * 100)}%</small>}
     </div>
     <div className={styles.wordActions}>
+      {word.vocabulary_id !== null && <SaveButton word={{vocabulary_id: word.vocabulary_id, word: word.word}} imageId={imageId ?? word.image_id}/>}
       <AudioButton text={word.word}/>
       {word.vocabulary_id !== null && <button type="button" className="button small secondary" disabled={loading} onClick={() => void openWord()}>
         Xem từ
@@ -178,23 +197,152 @@ function legacyWords(userId: number) {
   }
 }
 
-function PhotoGrid({hidden, select}: {hidden: boolean; select: (photo: Photo) => void}) {
-  const {items, loading, error, retry, loadMore} = useHistoryPages(loadPhotos);
+function ConfirmDeleteBar({message, busy, onConfirm, onCancel}: {
+  message: string; busy: boolean; onConfirm: () => void; onCancel: () => void;
+}) {
+  return <div className={styles.confirmBar} role="alertdialog" aria-label="Xác nhận xóa ảnh lịch sử">
+    <div>
+      <p><strong>{message}</strong></p>
+      <p className="muted">Từ vựng đã lưu trong bộ sưu tập vẫn giữ nguyên, nhưng thẻ Flashcard sẽ không còn hiển thị ảnh này.</p>
+    </div>
+    <div className={styles.toolbarActions}>
+      <button type="button" className={`button small ${styles.dangerButton}`} disabled={busy} onClick={onConfirm}>
+        {busy ? <LoaderCircle size={15} className="spin"/> : <Trash2 size={15}/>} Xác nhận xóa
+      </button>
+      <button type="button" className="button small secondary" disabled={busy} onClick={onCancel}>Hủy</button>
+    </div>
+  </div>;
+}
+
+function PhotoGrid({hidden, pages, select, onDeleteOne, onDeleteMany, onDeleteAll, deleting}: {
+  hidden: boolean;
+  pages: ReturnType<typeof useHistoryPages<Photo>>;
+  select: (photo: Photo) => void;
+  onDeleteOne: (imageId: number) => Promise<void>;
+  onDeleteMany: (imageIds: number[]) => Promise<void>;
+  onDeleteAll: () => Promise<void>;
+  deleting: boolean;
+}) {
+  const {items, loading, error, retry, loadMore} = pages;
+  const [selectMode, setSelectMode] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
+  const [confirming, setConfirming] = useState<DeleteTarget | null>(null);
+
+  useEffect(() => {
+    const valid = new Set(items.map(item => item.image_id));
+    setSelectedIds(previous => {
+      const next = new Set([...previous].filter(id => valid.has(id)));
+      return next.size === previous.size ? previous : next;
+    });
+  }, [items]);
+
+  const toggleSelection = (imageId: number) => {
+    setSelectedIds(previous => {
+      const next = new Set(previous);
+      if (next.has(imageId)) next.delete(imageId);
+      else next.add(imageId);
+      return next;
+    });
+  };
+
+  const allShownSelected = items.length > 0 && items.every(item => selectedIds.has(item.image_id));
+
+  const executeConfirm = async () => {
+    if (!confirming || deleting) return;
+    if (confirming.kind === 'single') {
+      await onDeleteOne(confirming.imageId);
+    } else if (confirming.kind === 'selected') {
+      await onDeleteMany([...selectedIds]);
+      setSelectMode(false);
+      setSelectedIds(new Set());
+    } else {
+      await onDeleteAll();
+      setSelectMode(false);
+      setSelectedIds(new Set());
+    }
+    setConfirming(null);
+  };
+
   return <div hidden={hidden}>
     <ErrorNotice message={error} retry={retry}/>
-    <div className={`recognition-history-grid ${styles.grid}`}>
-      {items.map(photo => <button key={photo.image_id} type="button" className={styles.card}
-        data-image-id={photo.image_id} onClick={() => select(photo)}
-        aria-label={`Xem ảnh nhận diện #${photo.image_id} · ${formatDate(photo.created_at)}`}>
-        <HistoryImage url={photo.image_url} thumbnail/>
-        <div className={styles.caption}>
-          <div>
-            <strong>{formatDate(photo.created_at)}</strong>
-            <small>{photo.count === null ? 'Ảnh nhận diện cũ' : `${photo.count} vật thể`}</small>
-          </div>
-          <ArrowRight size={17} aria-hidden="true"/>
+    {items.length > 0 && <div className={styles.toolbar}>
+      {selectMode ? <>
+        <span className="count-pill">Đã chọn {selectedIds.size} ảnh</span>
+        <div className={styles.toolbarActions}>
+          <button type="button" className="button small secondary" disabled={deleting}
+            onClick={() => setSelectedIds(allShownSelected ? new Set() : new Set(items.map(item => item.image_id)))}>
+            {allShownSelected ? 'Bỏ chọn hết' : 'Chọn tất cả đang hiện'}
+          </button>
+          <button type="button" className={`button small ${styles.dangerButton}`}
+            disabled={deleting || selectedIds.size === 0}
+            onClick={() => setConfirming({kind: 'selected'})}>
+            <Trash2 size={15}/>Xóa đã chọn ({selectedIds.size})
+          </button>
+          <button type="button" className="button small secondary" disabled={deleting}
+            onClick={() => {setSelectMode(false); setSelectedIds(new Set()); setConfirming(null);}}>
+            <X size={15}/>Hủy chọn
+          </button>
         </div>
-      </button>)}
+      </> : <>
+        <span className="muted">{items.length} ảnh đang hiển thị</span>
+        <div className={styles.toolbarActions}>
+          <button type="button" className="button small secondary" disabled={deleting}
+            onClick={() => {setSelectMode(true); setConfirming(null);}}>
+            <CheckSquare size={15}/>Chọn nhiều ảnh
+          </button>
+          <button type="button" className={`button small ${styles.dangerButton}`} disabled={deleting}
+            onClick={() => setConfirming({kind: 'all'})}>
+            <Trash2 size={15}/>Xóa tất cả
+          </button>
+        </div>
+      </>}
+    </div>}
+    {confirming && <ConfirmDeleteBar
+      busy={deleting}
+      message={
+        confirming.kind === 'single'
+          ? 'Xóa ảnh nhận diện này?'
+          : confirming.kind === 'selected'
+            ? `Xóa ${selectedIds.size} ảnh đã chọn?`
+            : 'Xóa toàn bộ ảnh trong lịch sử nhận diện?'
+      }
+      onConfirm={() => void executeConfirm()}
+      onCancel={() => setConfirming(null)}
+    />}
+    <div className={`recognition-history-grid ${styles.grid}`}>
+      {items.map(photo => {
+        const checked = selectedIds.has(photo.image_id);
+        return <article key={photo.image_id}
+          className={`${styles.card} ${selectMode && checked ? styles.cardSelected : ''}`}
+          data-image-id={photo.image_id}>
+          <button type="button" className={styles.cardBody}
+            onClick={() => selectMode ? toggleSelection(photo.image_id) : select(photo)}
+            aria-pressed={selectMode ? checked : undefined}
+            aria-label={selectMode
+              ? `${checked ? 'Bỏ chọn' : 'Chọn'} ảnh #${photo.image_id} · ${formatDate(photo.created_at)}`
+              : `Xem ảnh nhận diện #${photo.image_id} · ${formatDate(photo.created_at)}`}>
+            <div style={{position: 'relative'}}>
+              {selectMode && <span className={styles.selectBadge} aria-hidden="true"><Check size={16}/></span>}
+              <HistoryImage url={photo.image_url} thumbnail/>
+            </div>
+            <div className={styles.caption}>
+              <div>
+                <strong>{formatDate(photo.created_at)}</strong>
+                <small>{photo.count === null ? 'Ảnh nhận diện cũ' : `${photo.count} vật thể`}</small>
+              </div>
+              {!selectMode && <ArrowRight size={17} aria-hidden="true"/>}
+            </div>
+          </button>
+          {!selectMode && <div className={styles.cardFooter}>
+            <span className="muted">#{photo.image_id}</span>
+            <button type="button" className="icon-button danger" disabled={deleting}
+              aria-label={`Xóa ảnh #${photo.image_id}`} title="Xóa ảnh này"
+              onClick={() => setConfirming({kind: 'single', imageId: photo.image_id})}>
+              <Trash2 size={16}/>
+            </button>
+          </div>}
+        </article>;
+      })}
     </div>
     {loading && <Loading text="Đang tải ảnh nhận diện…"/>}
     {!items.length && !loading && !error && <Empty title="Chưa có ảnh nhận diện" description="Chụp hoặc chọn ảnh và bấm Khám phá từ trong ảnh để lưu ảnh có kết quả vào lịch sử."/>}
@@ -224,10 +372,13 @@ function AllRecognizedWords({userId}: {userId: number}) {
   </>;
 }
 
-function HistoryPhotoDetail({photo}: {photo: Photo}) {
+function HistoryPhotoDetail({photo, deleting, onDelete}: {
+  photo: Photo; deleting: boolean; onDelete: (imageId: number) => Promise<void>;
+}) {
   const [detail, setDetail] = useState<PhotoDetail | null>(null);
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
     async function load() {
@@ -245,7 +396,19 @@ function HistoryPhotoDetail({photo}: {photo: Photo}) {
   return <div className={styles.photoDetail}>
     <HistoryImage url={detail?.image_url ?? photo.image_url}/>
     <div className={styles.words}>
-      <p className="muted">{formatDate(photo.created_at)}</p>
+      <div className={styles.detailActions}>
+        <p className="muted">{formatDate(photo.created_at)}</p>
+        <button type="button" className={`button small ${styles.dangerButton}`} disabled={deleting}
+          onClick={() => setConfirmDelete(true)}>
+          <Trash2 size={15}/>Xóa ảnh này
+        </button>
+      </div>
+      {confirmDelete && <ConfirmDeleteBar
+        busy={deleting}
+        message="Xóa ảnh nhận diện này?"
+        onConfirm={() => void onDelete(photo.image_id)}
+        onCancel={() => setConfirmDelete(false)}
+      />}
       <h3>Từ nhận diện từ ảnh này</h3>
       <ErrorNotice message={error} retry={() => {setError(''); setAttempt(value => value + 1);}}/>
       {!detail && !error && <Loading text="Đang tải chi tiết ảnh…"/>}
@@ -253,37 +416,110 @@ function HistoryPhotoDetail({photo}: {photo: Photo}) {
         {detail.count === null ? 'Ảnh này được lưu trước khi ứng dụng ghi từ theo từng ảnh.' : 'Ảnh này chưa có từ nhận diện.'}
       </p>}
       {!!detections.length && <div className={styles.wordList}>{detections.map(detection =>
-        <HistoryWord key={wordKey(detection.vocabulary)} word={detection.vocabulary} confidence={detection.confidence}/>
+        <HistoryWord key={wordKey(detection.vocabulary)} word={detection.vocabulary} confidence={detection.confidence} imageId={photo.image_id}/>
       )}</div>}
     </div>
   </div>;
 }
 
-export default function RecognitionHistory() {
-  const {user, loading} = useApp();
+function AuthenticatedHistory({userId}: {userId: number}) {
+  const {notify, refreshPrivate} = useApp();
   const [view, setView] = useState<HistoryView>({kind: 'photos'});
+  const [deleting, setDeleting] = useState(false);
   const heading = useRef<HTMLHeadingElement | null>(null);
+  const photoPages = useHistoryPages(loadPhotos);
+
   const switchView = (next: HistoryView) => {
     setView(next);
     requestAnimationFrame(() => heading.current?.focus());
   };
-  return <section id="recognition-history" className={`panel ${styles.panel}`} aria-labelledby="recognition-history-title">
+
+  const deleteOne = async (imageId: number) => {
+    if (deleting) return;
+    setDeleting(true);
+    try {
+      await api<DeleteResult>(`ai/history/${imageId}`, {method: 'DELETE'});
+      photoPages.removeWhere(item => item.image_id === imageId);
+      if (view.kind === 'detail' && view.photo.image_id === imageId) switchView({kind: 'photos'});
+      notify('Đã xóa ảnh khỏi lịch sử nhận diện.');
+      await refreshPrivate();
+    } catch (error) {
+      notify((error as Error).message, 'error');
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  const deleteMany = async (imageIds: number[]) => {
+    if (deleting || !imageIds.length) return;
+    setDeleting(true);
+    try {
+      const result = await api<DeleteResult>('ai/history', {
+        method: 'DELETE',
+        body: JSON.stringify({image_ids: imageIds, delete_all: false}),
+      });
+      const removed = new Set(result.deleted_ids);
+      photoPages.removeWhere(item => removed.has(item.image_id));
+      notify(`Đã xóa ${result.deleted_count} ảnh khỏi lịch sử nhận diện.`);
+      await refreshPrivate();
+    } catch (error) {
+      notify((error as Error).message, 'error');
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  const deleteAll = async () => {
+    if (deleting) return;
+    setDeleting(true);
+    try {
+      const result = await api<DeleteResult>('ai/history', {
+        method: 'DELETE',
+        body: JSON.stringify({delete_all: true}),
+      });
+      photoPages.clearAll();
+      notify(`Đã xóa toàn bộ ${result.deleted_count} ảnh khỏi lịch sử nhận diện.`);
+      await refreshPrivate();
+    } catch (error) {
+      notify((error as Error).message, 'error');
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  return <>
     <div className={styles.header}>
       <h2 id="recognition-history-title" ref={heading} tabIndex={-1}>
         {view.kind === 'words' ? 'Tất cả từ đã nhận diện' : view.kind === 'detail' ? 'Chi tiết ảnh nhận diện' : 'Lịch sử nhận diện'}
       </h2>
-      {user && view.kind === 'photos' && <button type="button" className="button secondary" onClick={() => switchView({kind: 'words'})}>
+      {view.kind === 'photos' && <button type="button" className="button secondary" onClick={() => switchView({kind: 'words'})}>
         <BookOpen size={18}/>Xem tất cả từ đã nhận diện
       </button>}
       {view.kind !== 'photos' && <button type="button" className="button secondary" onClick={() => switchView({kind: 'photos'})}>
         <ArrowLeft size={18}/>Quay lại danh sách ảnh
       </button>}
     </div>
-    {user ? <>
-      <PhotoGrid hidden={view.kind !== 'photos'} select={photo => switchView({kind: 'detail', photo})}/>
-      {view.kind === 'detail' && <HistoryPhotoDetail key={view.photo.image_id} photo={view.photo}/>}
-      {view.kind === 'words' && <AllRecognizedWords userId={user.user_id}/>}
-    </> : loading ? <Loading/> : <Empty title="Đăng nhập để xem lịch sử" description="Ảnh và các từ nhận diện được lưu theo tài khoản."
-      action={<Link className="button primary" href="/dang-nhap">Đăng nhập</Link>}/>}
+    <PhotoGrid
+      hidden={view.kind !== 'photos'}
+      pages={photoPages}
+      select={photo => switchView({kind: 'detail', photo})}
+      onDeleteOne={deleteOne}
+      onDeleteMany={deleteMany}
+      onDeleteAll={deleteAll}
+      deleting={deleting}
+    />
+    {view.kind === 'detail' && <HistoryPhotoDetail key={view.photo.image_id} photo={view.photo} deleting={deleting} onDelete={deleteOne}/>}
+    {view.kind === 'words' && <AllRecognizedWords userId={userId}/>}
+  </>;
+}
+
+export default function RecognitionHistory() {
+  const {user, loading} = useApp();
+  return <section id="recognition-history" className={`panel ${styles.panel}`} aria-labelledby="recognition-history-title">
+    {user ? <AuthenticatedHistory userId={user.user_id}/> : <>
+      <div className={styles.header}><h2 id="recognition-history-title">Lịch sử nhận diện</h2></div>
+      {loading ? <Loading/> : <Empty title="Đăng nhập để xem lịch sử" description="Ảnh và các từ nhận diện được lưu theo tài khoản."
+        action={<Link className="button primary" href="/dang-nhap">Đăng nhập</Link>}/>}
+    </>}
   </section>;
 }

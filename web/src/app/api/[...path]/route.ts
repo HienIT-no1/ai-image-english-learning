@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { allowedPath, historyPath, isMutation, paymentMethod, sameOrigin } from '@/lib/proxy-policy.mjs';
+import { allowedPath, historyMethodAllowed, isMutation, paymentMethod, sameOrigin } from '@/lib/proxy-policy.mjs';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -10,7 +10,7 @@ async function handle(request: NextRequest, context: { params: Promise<{path: st
   const path = parts.join('/');
   if (!allowedPath(path)) return NextResponse.json({detail: 'Không tìm thấy API.'}, {status: 404});
   const payment = paymentMethod(path);
-  if ((payment && request.method !== payment) || (historyPath(path) && request.method !== 'GET') ||
+  if ((payment && request.method !== payment) || !historyMethodAllowed(path, request.method) ||
       (path.startsWith('auth/') && request.method !== (path === 'auth/session' ? 'GET' : 'POST'))) {
     return NextResponse.json({detail:'Phương thức không được hỗ trợ.'}, {status:405});
   }

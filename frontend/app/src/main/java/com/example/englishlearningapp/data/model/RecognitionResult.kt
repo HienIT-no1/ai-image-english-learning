@@ -10,6 +10,7 @@ data class BoundingBoxDto(
 )
 
 data class VocabularyDetailDto(
+    @SerializedName("image_id") val imageId: Long? = null,
     @SerializedName("vocabulary_id") val vocabularyId: Long?,
     @SerializedName("word") val word: String,
     @SerializedName("ipa") val ipa: String?,
@@ -62,3 +63,13 @@ data class RecognitionPhotoDetailDto(
 )
 
 data class RecognitionWordsDto(val items: List<VocabularyDetailDto>, val total: Int)
+
+data class RecognitionHistoryDeleteRequest(
+    @SerializedName("image_ids") val imageIds: List<Long> = emptyList(),
+    @SerializedName("delete_all") val deleteAll: Boolean = false
+)
+
+data class RecognitionHistoryDeleteResponse(
+    @SerializedName("deleted_count") val deletedCount: Int,
+    @SerializedName("deleted_ids") val deletedIds: List<Long>
+)

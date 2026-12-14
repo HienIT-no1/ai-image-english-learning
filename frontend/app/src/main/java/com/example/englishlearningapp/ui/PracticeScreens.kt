@@ -11,6 +11,8 @@ import com.example.englishlearningapp.data.model.*
 import com.example.englishlearningapp.data.mapper.toWord
 import androidx.lifecycle.lifecycleScope
 import android.view.View
+import android.widget.FrameLayout
+import android.widget.LinearLayout
 import kotlinx.coroutines.launch
 import java.util.UUID
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -98,7 +100,17 @@ class FlashcardFragment : ScreenFragment() {
         text("THẺ ${index+1} / ${ids.size}",12,Palette.blue,true)
         progress(index,ids.size,color=Palette.purple)
         val card=column(color=Palette.elevated,padding=26)
-        text(word.symbol,76,parent=card,center=true)
+        val photoUrl = word.imageUrl?.takeIf { it.startsWith("https://", ignoreCase = true) }
+        if (photoUrl != null) {
+            val frame = FrameLayout(requireContext())
+            frame.addView(
+                HistoryCloudPhotoView(requireContext(), photoUrl, thumbnail = false, focusBox = word.imageBox),
+                FrameLayout.LayoutParams(-1, dp(190))
+            )
+            card.addView(frame, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(14) })
+        } else {
+            text(word.symbol,76,parent=card,center=true)
+        }
         text(if (flipped) word.meaning else word.english,30,bold=true,parent=card,center=true)
         text(if (flipped) word.english+"  "+word.ipa else word.ipa,17,Palette.blue,parent=card,center=true)
         if (flipped) text(word.example,16,parent=card,center=true)

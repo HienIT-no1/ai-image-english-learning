@@ -12,6 +12,11 @@ export function paymentMethod(path) {
 export function historyPath(path) {
   return path === 'ai/history' || path.startsWith('ai/history/');
 }
+export function historyMethodAllowed(path, method) {
+  if (!historyPath(path)) return true;
+  if (path === 'ai/history/words') return method === 'GET';
+  return method === 'GET' || method === 'DELETE';
+}
 export function isMutation(method) { return !['GET', 'HEAD', 'OPTIONS'].includes(method); }
 export function sameOrigin(origin, url) {
   if (!origin) return false;

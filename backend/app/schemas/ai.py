@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, model_validator
 
 
 class BoundingBox(BaseModel):
@@ -59,6 +59,7 @@ class RecognitionHistoryPage(BaseModel):
 
 
 class RecognitionHistoryWord(BaseModel):
+    image_id: int | None = None
     vocabulary_id: int | None
     word: str
     ipa: str | None
@@ -68,3 +69,21 @@ class RecognitionHistoryWord(BaseModel):
 class RecognitionWordsPage(BaseModel):
     items: list[RecognitionHistoryWord]
     total: int
+
+
+class RecognitionHistoryDeleteRequest(BaseModel):
+    image_ids: list[int] = Field(default_factory=list, max_length=500)
+    delete_all: bool = False
+
+    @model_validator(mode="after")
+    def validate_selection(self):
+        if any(item <= 0 for item in self.image_ids):
+            raise ValueError("Mã ảnh phải là số nguyên dương.")
+        if not self.delete_all and not self.image_ids:
+            raise ValueError("Hãy chọn ít nhất một ảnh để xóa.")
+        return self
+
+
+class RecognitionHistoryDeleteResponse(BaseModel):
+    deleted_count: int
+    deleted_ids: list[int]

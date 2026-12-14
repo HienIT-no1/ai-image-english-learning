@@ -15,10 +15,12 @@ export type RevenueReport = {
 };
 export type Meaning = { meaning_id?: number; meaning_vi: string; definition_en?: string | null };
 export type Example = { example_id?: number; sentence_en: string; sentence_vi?: string | null };
+export type BoundingBox = {x1: number; y1: number; x2: number; y2: number};
 export type Word = {
   vocabulary_id: number; word: string; ipa?: string | null; part_of_speech?: string | null;
   level?: string | null; audio_url?: string | null; topics: Topic[]; meanings: Meaning[]; examples: Example[];
   relations: { relation_type: string; related_text?: string | null; related_vocabulary_id?: number | null }[];
+  image_id?: number | null; image_url?: string | null; image_box?: BoundingBox | null;
 };
 export type Profile = {
   user_id: number; username: string; email: string; full_name: string | null;
@@ -45,9 +47,12 @@ export type Quiz = {
   questions: { question_id: string; question_type: QuizType; word: Word; options: Word[] }[];
   answers: QuizFeedback[];
 };
-export type Detection = { label: string; confidence: number; box: {x1: number; y1: number; x2: number; y2: number};
+export type Detection = { label: string; confidence: number; box: BoundingBox;
   vocabulary: { vocabulary_id: number | null; word: string; meaning_vi: string | null; ipa?: string | null } };
-export type DetectionResult = { image_width: number; image_height: number; count: number; detections: Detection[] };
+export type DetectionResult = {
+  image_id?: number | null; image_url?: string;
+  image_width: number; image_height: number; count: number; detections: Detection[];
+};
 export type Notice = { notification_id: number; title: string; body: string; created_at: string; read_at: string | null };
 export type Game = { run_id: number; completed: boolean; total_score: number; remaining_count: number; pool_count: number;
   round: { round_id: number; stage: number; words: Word[]; status: string; correct_count: number;

@@ -325,9 +325,14 @@ class RecognitionFragment : ScreenFragment() {
 
                     if (matchedWord != null) {
                         val saved = matchedWord.id in store.saved
-                        button(if (saved) "✓ Đã lưu" else "＋ Lưu vào bộ sưu tập", outlined = saved, parent = card) {
-                            toggleSaved(matchedWord)
-                            refresh()
+                        val attachOnly = saved && currentResult.imageId != null && collections.savedImageId(matchedWord.id) != currentResult.imageId
+                        val label = when {
+                            attachOnly -> "＋ Gắn ảnh này vào bộ sưu tập"
+                            saved -> "✓ Đã lưu"
+                            else -> "＋ Lưu vào bộ sưu tập"
+                        }
+                        button(label, outlined = saved && !attachOnly, parent = card) {
+                            toggleSaved(matchedWord, currentResult.imageId)
                         }
                     }
                 }

@@ -1,4 +1,5 @@
 from pydantic import BaseModel, ConfigDict, Field
+from app.schemas.ai import BoundingBox
 from app.schemas.topic import TopicSummary
 
 
@@ -36,3 +37,6 @@ class VocabularyResponse(BaseModel):
     meanings: list[VocabularyMeaningResponse]
     examples: list[VocabularyExampleResponse]
     relations: list[VocabularyRelationResponse]
+    image_id: int | None = None
+    image_url: str | None = None
+    image_box: BoundingBox | None = None

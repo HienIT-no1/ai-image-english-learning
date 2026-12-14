@@ -30,7 +30,17 @@ class WordRepository(private val api: ApiService? = null, private val store: Lea
         }
     }
     private val topicWords = mutableMapOf<String, List<Word>>()
-    val words: List<Word> get() = readable((cachedWords + savedWords).distinctBy { it.id })
+    val words: List<Word> get() {
+        val savedById = savedWords.associateBy { it.id }
+        return readable((cachedWords + savedWords).distinctBy { it.id }.map { word ->
+            val saved = savedById[word.id]
+            if (saved?.imageUrl != null) word.copy(
+                imageId = saved.imageId,
+                imageUrl = saved.imageUrl,
+                imageBox = saved.imageBox
+            ) else word
+        })
+    }
     val topics: List<Topic> get() = cachedTopics
 
     private fun <T> Response<List<T>>.requiredBody(): List<T> {

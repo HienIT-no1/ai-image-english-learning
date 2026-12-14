@@ -3,6 +3,7 @@ package com.example.englishlearningapp.data.repository
 import android.content.Context
 import android.net.Uri
 import com.example.englishlearningapp.data.model.CaptureDetectResponseDto
+import com.example.englishlearningapp.data.model.RecognitionHistoryDeleteRequest
 import com.example.englishlearningapp.data.remote.ApiService
 import com.example.englishlearningapp.data.remote.apiResult
 import com.example.englishlearningapp.data.remote.requireData
@@ -41,6 +42,12 @@ class AiRepository(private val api: ApiService) {
 
     suspend fun recognitionWords(token: String, offset: Int) =
         apiResult { api.recognitionWords(offset, "Bearer $token").requireData() }
+
+    suspend fun deleteRecognitionPhoto(token: String, imageId: Long) =
+        apiResult { api.deleteRecognitionPhoto(imageId, "Bearer $token").requireData() }
+
+    suspend fun deleteRecognitionPhotos(token: String, imageIds: List<Long> = emptyList(), deleteAll: Boolean = false) =
+        apiResult { api.deleteRecognitionPhotos(RecognitionHistoryDeleteRequest(imageIds, deleteAll), "Bearer $token").requireData() }
 
     suspend fun detectRealtime(imageBytes: ByteArray, conf: Float = 0.60f): Result<com.example.englishlearningapp.data.model.RealtimeDetectResponseDto> = withContext(Dispatchers.IO) {
         try { Result.success(run {

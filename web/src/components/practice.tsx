@@ -6,7 +6,7 @@ import {useRouter} from 'next/navigation';
 import {Layers, Headphones, SpellCheck, ListChecks, Sparkles, RotateCcw, Check, X, Trophy, Volume2, LoaderCircle, Bookmark, Clock3} from 'lucide-react';
 import {api,meaning,needsTopicPurchase,speak} from '@/lib/api';
 import type {Learning,Quiz,QuizFeedback,QuizType,Word} from '@/lib/types';
-import {AudioButton,Empty,ErrorNotice,Loading,PageHeading,useApp} from './shared';
+import {AudioButton,Empty,ErrorNotice,Loading,PageHeading,safeImageUrl,useApp} from './shared';
 
 const quizModes:{type:QuizType;label:string;description:string;icon:typeof Layers}[]=[
   {type:'MIXED',label:'Thử thách tổng hợp',description:'Đa dạng cách hỏi, củng cố cả nghe và ghi nhớ.',icon:Sparkles},
@@ -22,6 +22,43 @@ export function PracticePage(){
     <div className="section-heading section-spaced"><div><h2>Chọn một thử thách Quiz</h2><p>Đáp án và kết quả được chấm, lưu trên hệ thống.</p></div><span className="tag">5 cách luyện tập</span></div>
     <div className="quiz-modes">{quizModes.map((m,i)=><Link className={`panel quiz-mode tone-${i%4}`} href={`/quiz?type=${m.type}`} key={m.type}><span className="stat-icon purple"><m.icon size={26}/></span><h3>{m.label}</h3><p>{m.description}</p><span className="text-link">Bắt đầu luyện tập</span></Link>)}</div>
   </>;
+}
+
+function FlashcardPhoto({word}:{word:Word}) {
+  const url = safeImageUrl(word.image_url);
+  const imgRef = useRef<HTMLImageElement|null>(null);
+  const [dims, setDims] = useState<{w: number; h: number}|null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0 && img.naturalHeight > 0) {
+      setDims({w: img.naturalWidth, h: img.naturalHeight});
+    }
+  }, [url]);
+
+  if (!url || failed) return null;
+
+  let boxStyle: {left: string; top: string; width: string; height: string} | null = null;
+  const box = word.image_box;
+  if (dims && box && box.x2 > box.x1 && box.y2 > box.y1 && box.x2 <= dims.w * 1.05 && box.y2 <= dims.h * 1.05) {
+    const x1 = Math.max(0, Math.min(100, box.x1 / dims.w * 100));
+    const y1 = Math.max(0, Math.min(100, box.y1 / dims.h * 100));
+    const x2 = Math.max(x1, Math.min(100, box.x2 / dims.w * 100));
+    const y2 = Math.max(y1, Math.min(100, box.y2 / dims.h * 100));
+    if (x2 > x1 && y2 > y1) {
+      boxStyle = {left: `${x1}%`, top: `${y1}%`, width: `${x2 - x1}%`, height: `${y2 - y1}%`};
+    }
+  }
+
+  return <span className="flashcard-photo">
+    <span className="flashcard-photo-frame">
+      <img ref={imgRef} src={url} alt={`Ảnh nhận diện của ${word.word}`} referrerPolicy="no-referrer"
+        onLoad={e => setDims({w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight})}
+        onError={() => setFailed(true)}/>
+      {boxStyle && <span className="flashcard-focus-box" style={boxStyle} aria-hidden="true"/>}
+    </span>
+  </span>;
 }
 
 export function FlashcardPage(){
@@ -49,7 +86,7 @@ export function FlashcardPage(){
   if(index>=deck.length)return <div className="completion panel"><div className="completion-icon"><Trophy size={48}/></div><div className="eyebrow">MỖI BƯỚC NHỎ ĐỀU CÓ Ý NGHĨA</div><h1>Bạn đã hoàn thành bộ thẻ!</h1><p>Đã luyện {deck.length} từ · {remembered} từ tự đánh giá đã nhớ.</p><div className="completion-actions"><button className="button primary" onClick={()=>{setIndex(0);setFlipped(false);setRemembered(0);eventKey.current=crypto.randomUUID();}}><RotateCcw size={18}/>Ôn thêm một lượt</button><Link className="button secondary" href="/tien-do">Xem tiến độ</Link></div></div>;
   return <><PageHeading eyebrow="FLIP. LEARN. REMEMBER." title="Một từ mỗi lần lật thẻ" description={source==='due'?'Bộ từ đến hạn ôn tập của bạn.':'Những từ bạn đã chọn cho hành trình của mình.'} action={<span className="count-pill">Thẻ {index+1} / {deck.length}</span>}/>
     <div className="flashcard-container"><div className="linear-progress"><span style={{width:`${index/deck.length*100}%`}}/></div>
-      <button className={`flashcard ${flipped?'flipped':''}`} disabled={busy} onClick={()=>{if(!busy)setFlipped(!flipped);}} aria-label={flipped?'Xem mặt tiếng Anh':'Lật thẻ xem nghĩa'}><span className="flashcard-tag">{flipped?'Ý NGHĨA CỦA TỪ':'BẠN CÓ NHỚ TỪ NÀY?'}</span><span className="flashcard-symbol">{word.topics[0]?.symbol||'Aa'}</span><h2>{flipped?meaning(word):word.word}</h2><p>{flipped?(word.examples[0]?.sentence_en||'Hãy thử tự đặt một câu với từ này.'):word.ipa||word.part_of_speech||'English vocabulary'}</p>{flipped&&word.examples[0]?.sentence_vi&&<small>{word.examples[0].sentence_vi}</small>}<span className="flip-hint"><RotateCcw size={15}/>Chạm để lật thẻ</span></button>
+      <button className={`flashcard ${flipped?'flipped':''}`} disabled={busy} onClick={()=>{if(!busy)setFlipped(!flipped);}} aria-label={flipped?'Xem mặt tiếng Anh':'Lật thẻ xem nghĩa'}><span className="flashcard-tag">{flipped?'Ý NGHĨA CỦA TỪ':'BẠN CÓ NHỚ TỪ NÀY?'}</span><FlashcardPhoto key={`${word.vocabulary_id}:${word.image_url??''}`} word={word}/>{!safeImageUrl(word.image_url)&&<span className="flashcard-symbol">{word.topics[0]?.symbol||'Aa'}</span>}<h2>{flipped?meaning(word):word.word}</h2><p>{flipped?(word.examples[0]?.sentence_en||'Hãy thử tự đặt một câu với từ này.'):word.ipa||word.part_of_speech||'English vocabulary'}</p>{flipped&&word.examples[0]?.sentence_vi&&<small>{word.examples[0].sentence_vi}</small>}<span className="flip-hint"><RotateCcw size={15}/>Chạm để lật thẻ</span></button>
       <div className="flashcard-audio"><AudioButton text={word.word} large/><span>Nghe phát âm</span></div>
       <ErrorNotice message={error} retry={pending.current!==null?()=>void review(pending.current!):undefined}/>
       {flipped?<div className="review-actions"><button className="button secondary" disabled={busy||pending.current!==null} onClick={()=>void review(false)}><RotateCcw size={18}/>Cần ôn lại</button><button className="button green" disabled={busy||pending.current!==null} onClick={()=>void review(true)}>{busy?<LoaderCircle className="spin" size={18}/>:<Check size={19}/>}Đã nhớ từ này</button></div>:<p className="flashcard-instruction">Nghĩ về ý nghĩa của từ, rồi lật thẻ để kiểm tra.</p>}

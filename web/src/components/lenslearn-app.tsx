@@ -69,15 +69,20 @@ export default function LensLearnApp() {
     window.addEventListener('session-expired',expire);return()=>window.removeEventListener('session-expired',expire);
   },[notify,refresh]);
   useEffect(()=>{setMenu(false);setSelected(null);window.speechSynthesis?.cancel();},[pathname]);
-  const saveWord=useCallback(async(word:Word)=>{
+  const saveWord=useCallback(async(word:{vocabulary_id:number;word:string}, imageId?:number|null)=>{
     if(!user){notify('Đăng nhập để lưu từ vào bộ sưu tập.','error');router.push('/dang-nhap');return;}
     if(savingRef.current)return;savingRef.current=true;setSaving(word.vocabulary_id);
     const ticket=generation.current;
-    const saved=!!collection?.words.some(w=>w.vocabulary_id===word.vocabulary_id);
+    const existing=collection?.words.find(w=>w.vocabulary_id===word.vocabulary_id);
+    const attachOnly=!!existing&&imageId!=null&&existing.image_id!==imageId;
+    const remove=!!existing&&!attachOnly;
+    const query=!remove&&imageId!=null?`?image_id=${imageId}`:'';
     try{
-      const c=await api<Collection>(`collections/me/words/${word.vocabulary_id}`,{method:saved?'DELETE':'PUT'});
+      const c=await api<Collection>(`collections/me/words/${word.vocabulary_id}${query}`,{method:remove?'DELETE':'PUT'});
       if(ticket!==generation.current)return;
-      setCollection(c);notify(saved?'Đã bỏ lưu từ.':`Đã lưu “${word.word}” vào bộ sưu tập.`);await refreshPrivate();
+      setCollection(c);
+      notify(remove?'Đã bỏ lưu từ.':attachOnly?`Đã gắn ảnh này cho “${word.word}”.`:`Đã lưu “${word.word}” vào bộ sưu tập.`);
+      await refreshPrivate();
     }catch(e){if(ticket===generation.current)notify((e as Error).message,'error');}
     finally{savingRef.current=false;setSaving(null);}
   },[user,collection,notify,router,refreshPrivate]);

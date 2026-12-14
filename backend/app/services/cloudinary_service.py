@@ -1,4 +1,5 @@
 import io
+import urllib.parse
 from dataclasses import dataclass
 import cloudinary
 import cloudinary.uploader
@@ -14,6 +15,27 @@ class ImageStorageError(RuntimeError):
 class UploadedImage:
     url: str
     public_id: str
+
+def extract_public_id(image_url: str) -> str | None:
+    """Extract Cloudinary public_id from a stored upload URL; return None for non-Cloudinary URLs."""
+    parsed = urllib.parse.urlparse(image_url)
+    if parsed.hostname != "res.cloudinary.com":
+        return None
+    marker = "/image/upload/"
+    if marker not in parsed.path:
+        return None
+    tail = parsed.path.split(marker, 1)[1].lstrip("/")
+    parts = [part for part in tail.split("/") if part]
+    while parts and ("," in parts[0] or ":" in parts[0]):
+        parts.pop(0)
+    if parts and len(parts[0]) > 1 and parts[0][0] == "v" and parts[0][1:].isdigit():
+        parts.pop(0)
+    if not parts:
+        return None
+    joined = urllib.parse.unquote("/".join(parts))
+    stem, dot, _ = joined.rpartition(".")
+    return stem if dot and stem else joined
+
 
 def delete_uploaded_image(public_id: str):
     result=cloudinary.uploader.destroy(public_id,invalidate=True,resource_type="image")
