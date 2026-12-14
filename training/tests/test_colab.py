@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from colab_run import relocate_dataset, sync_run
+from colab_run import relocate_dataset, sync_run, validate_initial_class_count
 
 
 class ColabTests(unittest.TestCase):
@@ -52,6 +52,12 @@ class ColabTests(unittest.TestCase):
             ast.parse(source)
         self.assertTrue(any('RUN_TRAINING = False' in source for source in code))
         self.assertFalse(any('11-resume' in source for source in code))
+
+    def test_v8_new_accepts_51_or_target_class_count_checkpoint(self):
+        validate_initial_class_count('v8-new', 51, 500)
+        validate_initial_class_count('v8-new', 500, 500)
+        with self.assertRaises(RuntimeError):
+            validate_initial_class_count('v8-new', 80, 500)
 
 
 if __name__ == '__main__':

@@ -42,6 +42,14 @@ def sync_run(run, destination):
             temporary.replace(target)
 
 
+def validate_initial_class_count(mode: str, saved_count: int, target_count: int) -> None:
+    """Allow fine-tuning from the legacy 51-label model or a matching target-class checkpoint."""
+    if mode == 'v8-new' and saved_count not in (51, target_count):
+        raise RuntimeError(
+            f'Expected a 51-label or {target_count}-label YOLOv8 checkpoint, got {saved_count}'
+        )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--mode', required=True, choices=['v8-new', 'resume-drive'])
@@ -99,8 +107,7 @@ def main():
         raise RuntimeError('Run exists; choose a new name or resume-drive')
     checkpoint = torch.load(source, map_location='cpu', weights_only=False)
     saved_model = checkpoint.get('ema') or checkpoint.get('model')
-    if args.mode == 'v8-new' and len(saved_model.names) != 51:
-        raise RuntimeError('Expected the original 51-label YOLOv8 checkpoint')
+    validate_initial_class_count(args.mode, len(saved_model.names), len(manifest['classes']))
     if args.mode != 'v8-new':
         previous = json.loads((destination / 'colab-provenance.json').read_text(encoding='utf-8'))
         manifest_hash = hashlib.sha256((root / 'manifest.json').read_bytes()).hexdigest()

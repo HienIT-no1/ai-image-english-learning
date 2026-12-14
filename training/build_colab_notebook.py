@@ -16,7 +16,7 @@ def cell(kind, text):
 cell('markdown', '''
 # Train YOLOv8n — 500 nhãn trên Google Colab
 
-Tạo run mới từ model YOLOv8n 51 nhãn cũ (hoặc resume từ Drive); không dùng checkpoint YOLO11n.
+Tạo run mới từ `backend/weights/best.pt` (51 nhãn cũ hoặc 500 nhãn hiện tại), hoặc resume từ Drive; không dùng checkpoint YOLO11n.
 Danh mục 500 nhãn thông dụng được tạo từ LVIS/COCO bằng `prepare.py --profile full --num-classes 500 --images`.
 
 1. Upload `colab-training-v8n.zip` và `colab-training-v8n.json` vào thư mục
@@ -89,12 +89,12 @@ thông thường thay thế custom trainer. Chưa dùng test để chọn model.
 ''')
 cell('code', '''
 MODE = 'v8-new'  # 'v8-new' hoặc 'resume-drive'
-RUN_NAME = 'v8n-500-colab-001'
+RUN_NAME = 'v8n-500-finetune-001'
 EPOCHS = 40
 BATCH = 16
 IMGSZ = 640
 OPTIMIZER = 'AdamW'  # 'AdamW', 'Adam', 'SGD', 'auto'
-LR0 = 0.001
+LR0 = 0.0003
 WEIGHT_DECAY = 0.0005
 PATIENCE = 15
 WORKERS = 2

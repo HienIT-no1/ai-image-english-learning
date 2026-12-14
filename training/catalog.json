@@ -9651,38 +9651,6 @@
   ],
   "legacy_coverage": [
     {
-      "english": "earbuds",
-      "lvis_category_id": null,
-      "status": "needs_additional_data_or_sense_review",
-      "old_labels": [
-        "airpods_buds"
-      ]
-    },
-    {
-      "english": "charging case",
-      "lvis_category_id": null,
-      "status": "needs_additional_data_or_sense_review",
-      "old_labels": [
-        "airpods_case"
-      ]
-    },
-    {
-      "english": "headphones",
-      "lvis_category_id": null,
-      "status": "needs_additional_data_or_sense_review",
-      "old_labels": [
-        "headphones"
-      ]
-    },
-    {
-      "english": "tablet",
-      "lvis_category_id": null,
-      "status": "needs_additional_data_or_sense_review",
-      "old_labels": [
-        "ipad"
-      ]
-    },
-    {
       "english": "keyboard",
       "lvis_category_id": 296,
       "status": "exact_sense",
@@ -9711,24 +9679,8 @@
       "lvis_category_id": 705,
       "status": "exact_sense",
       "old_labels": [
-        "mouse"
-      ]
-    },
-    {
-      "english": "phone",
-      "lvis_category_id": null,
-      "status": "needs_additional_data_or_sense_review",
-      "old_labels": [
-        "phone"
-      ]
-    },
-    {
-      "english": "game controller",
-      "lvis_category_id": null,
-      "status": "needs_additional_data_or_sense_review",
-      "old_labels": [
-        "playstation_controller",
-        "xbox_controller"
+        "mouse",
+        "computer mouse"
       ]
     },
     {
@@ -9761,14 +9713,6 @@
       "status": "exact_sense",
       "old_labels": [
         "bed"
-      ]
-    },
-    {
-      "english": "board",
-      "lvis_category_id": null,
-      "status": "needs_additional_data_or_sense_review",
-      "old_labels": [
-        "board"
       ]
     },
     {
@@ -9809,14 +9753,6 @@
       "status": "exact_sense",
       "old_labels": [
         "coconut"
-      ]
-    },
-    {
-      "english": "sofa",
-      "lvis_category_id": 982,
-      "status": "exact_sense",
-      "old_labels": [
-        "couch"
       ]
     },
     {
@@ -9940,14 +9876,6 @@
       ]
     },
     {
-      "english": "pomegranate",
-      "lvis_category_id": null,
-      "status": "needs_additional_data_or_sense_review",
-      "old_labels": [
-        "pomegranate"
-      ]
-    },
-    {
       "english": "refrigerator",
       "lvis_category_id": 421,
       "status": "exact_sense",
@@ -9969,14 +9897,6 @@
       "status": "exact_sense",
       "old_labels": [
         "scissors"
-      ]
-    },
-    {
-      "english": "pencil sharpener",
-      "lvis_category_id": 784,
-      "status": "exact_sense",
-      "old_labels": [
-        "sharpener"
       ]
     },
     {
@@ -10020,11 +9940,35 @@
       ]
     },
     {
+      "english": "watermelon",
+      "lvis_category_id": 1172,
+      "status": "exact_sense",
+      "old_labels": [
+        "watermelon"
+      ]
+    },
+    {
+      "english": "pencil sharpener",
+      "lvis_category_id": 784,
+      "status": "exact_sense",
+      "old_labels": [
+        "pencil sharpener"
+      ]
+    },
+    {
+      "english": "sofa",
+      "lvis_category_id": 982,
+      "status": "exact_sense",
+      "old_labels": [
+        "sofa"
+      ]
+    },
+    {
       "english": "television",
       "lvis_category_id": 1077,
       "status": "exact_sense",
       "old_labels": [
-        "tv"
+        "television"
       ]
     },
     {
@@ -10032,15 +9976,3679 @@
       "lvis_category_id": 1162,
       "status": "exact_sense",
       "old_labels": [
-        "water_bottle"
+        "water bottle"
       ]
     },
     {
-      "english": "watermelon",
-      "lvis_category_id": 1172,
-      "status": "exact_sense",
+      "english": "air conditioner",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
       "old_labels": [
-        "watermelon"
+        "air conditioner"
+      ]
+    },
+    {
+      "english": "airplane",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "airplane"
+      ]
+    },
+    {
+      "english": "alarm clock",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "alarm clock"
+      ]
+    },
+    {
+      "english": "alligator",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "alligator"
+      ]
+    },
+    {
+      "english": "almond",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "almond"
+      ]
+    },
+    {
+      "english": "ambulance",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "ambulance"
+      ]
+    },
+    {
+      "english": "apron",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "apron"
+      ]
+    },
+    {
+      "english": "armchair",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "armchair"
+      ]
+    },
+    {
+      "english": "washing machine",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "automatic washer"
+      ]
+    },
+    {
+      "english": "avocado",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "avocado"
+      ]
+    },
+    {
+      "english": "award",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "award"
+      ]
+    },
+    {
+      "english": "ball",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "ball"
+      ]
+    },
+    {
+      "english": "balloon",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "balloon"
+      ]
+    },
+    {
+      "english": "bamboo",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bamboo"
+      ]
+    },
+    {
+      "english": "baseball",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "baseball"
+      ]
+    },
+    {
+      "english": "baseball cap",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "baseball cap"
+      ]
+    },
+    {
+      "english": "basket",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "basket"
+      ]
+    },
+    {
+      "english": "basketball",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "basketball"
+      ]
+    },
+    {
+      "english": "bath mat",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bath mat"
+      ]
+    },
+    {
+      "english": "bath towel",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bath towel"
+      ]
+    },
+    {
+      "english": "bathtub",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bathtub"
+      ]
+    },
+    {
+      "english": "beanie",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "beanie"
+      ]
+    },
+    {
+      "english": "bear",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bear"
+      ]
+    },
+    {
+      "english": "bedspread",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bedspread"
+      ]
+    },
+    {
+      "english": "beef",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "beef (food)"
+      ]
+    },
+    {
+      "english": "bell",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bell"
+      ]
+    },
+    {
+      "english": "bell pepper",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bell pepper"
+      ]
+    },
+    {
+      "english": "belt",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "belt"
+      ]
+    },
+    {
+      "english": "bench",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bench"
+      ]
+    },
+    {
+      "english": "bicycle",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bicycle"
+      ]
+    },
+    {
+      "english": "binder",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "binder"
+      ]
+    },
+    {
+      "english": "bird",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bird"
+      ]
+    },
+    {
+      "english": "birthday cake",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "birthday cake"
+      ]
+    },
+    {
+      "english": "blackberry",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "blackberry"
+      ]
+    },
+    {
+      "english": "blackboard",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "blackboard"
+      ]
+    },
+    {
+      "english": "blanket",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "blanket"
+      ]
+    },
+    {
+      "english": "blender",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "blender"
+      ]
+    },
+    {
+      "english": "blouse",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "blouse"
+      ]
+    },
+    {
+      "english": "blueberry",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "blueberry"
+      ]
+    },
+    {
+      "english": "boat",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "boat"
+      ]
+    },
+    {
+      "english": "boiled egg",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "boiled egg"
+      ]
+    },
+    {
+      "english": "book",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "book"
+      ]
+    },
+    {
+      "english": "bookcase",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bookcase"
+      ]
+    },
+    {
+      "english": "booklet",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "booklet"
+      ]
+    },
+    {
+      "english": "bookmark",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bookmark"
+      ]
+    },
+    {
+      "english": "boot",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "boot"
+      ]
+    },
+    {
+      "english": "bottle",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bottle"
+      ]
+    },
+    {
+      "english": "bottle cap",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bottle cap"
+      ]
+    },
+    {
+      "english": "bottle opener",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bottle opener"
+      ]
+    },
+    {
+      "english": "bowl",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bowl"
+      ]
+    },
+    {
+      "english": "box",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "box"
+      ]
+    },
+    {
+      "english": "bracelet",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bracelet"
+      ]
+    },
+    {
+      "english": "bread",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bread"
+      ]
+    },
+    {
+      "english": "briefcase",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "briefcase"
+      ]
+    },
+    {
+      "english": "broccoli",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "broccoli"
+      ]
+    },
+    {
+      "english": "broom",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "broom"
+      ]
+    },
+    {
+      "english": "bucket",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bucket"
+      ]
+    },
+    {
+      "english": "bulletin board",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bulletin board"
+      ]
+    },
+    {
+      "english": "bun",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bun"
+      ]
+    },
+    {
+      "english": "bunk bed",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bunk bed"
+      ]
+    },
+    {
+      "english": "bus",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "bus (vehicle)"
+      ]
+    },
+    {
+      "english": "business card",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "business card"
+      ]
+    },
+    {
+      "english": "butter",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "butter"
+      ]
+    },
+    {
+      "english": "butterfly",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "butterfly"
+      ]
+    },
+    {
+      "english": "button",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "button"
+      ]
+    },
+    {
+      "english": "taxi",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "cab (taxi)"
+      ]
+    },
+    {
+      "english": "cabinet",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "cabinet"
+      ]
+    },
+    {
+      "english": "cake",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "cake"
+      ]
+    },
+    {
+      "english": "calendar",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "calendar"
+      ]
+    },
+    {
+      "english": "camel",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "camel"
+      ]
+    },
+    {
+      "english": "camera",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "camera"
+      ]
+    },
+    {
+      "english": "camera lens",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "camera lens"
+      ]
+    },
+    {
+      "english": "camper",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "camper (vehicle)"
+      ]
+    },
+    {
+      "english": "can",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "can"
+      ]
+    },
+    {
+      "english": "can opener",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "can opener"
+      ]
+    },
+    {
+      "english": "candle",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "candle"
+      ]
+    },
+    {
+      "english": "candle holder",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "candle holder"
+      ]
+    },
+    {
+      "english": "cap",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "cap (headwear)"
+      ]
+    },
+    {
+      "english": "cappuccino",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "cappuccino"
+      ]
+    },
+    {
+      "english": "car",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "car (automobile)"
+      ]
+    },
+    {
+      "english": "card",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "card"
+      ]
+    },
+    {
+      "english": "carrot",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "carrot"
+      ]
+    },
+    {
+      "english": "cat",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "cat"
+      ]
+    },
+    {
+      "english": "cauliflower",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "cauliflower"
+      ]
+    },
+    {
+      "english": "celery",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "celery"
+      ]
+    },
+    {
+      "english": "cell phone",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "cellular telephone"
+      ]
+    },
+    {
+      "english": "chandelier",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "chandelier"
+      ]
+    },
+    {
+      "english": "chicken",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "chicken (animal)"
+      ]
+    },
+    {
+      "english": "chocolate bar",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "chocolate bar"
+      ]
+    },
+    {
+      "english": "chocolate cake",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "chocolate cake"
+      ]
+    },
+    {
+      "english": "chopping board",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "chopping board"
+      ]
+    },
+    {
+      "english": "chopsticks",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "chopstick"
+      ]
+    },
+    {
+      "english": "Christmas tree",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "christmas tree"
+      ]
+    },
+    {
+      "english": "clip",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "clip"
+      ]
+    },
+    {
+      "english": "clipboard",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "clipboard"
+      ]
+    },
+    {
+      "english": "clothes hamper",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "clothes hamper"
+      ]
+    },
+    {
+      "english": "clothespin",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "clothespin"
+      ]
+    },
+    {
+      "english": "coat",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "coat"
+      ]
+    },
+    {
+      "english": "coat hanger",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "coat hanger"
+      ]
+    },
+    {
+      "english": "coat rack",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "coatrack"
+      ]
+    },
+    {
+      "english": "coffee maker",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "coffee maker"
+      ]
+    },
+    {
+      "english": "coffee table",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "coffee table"
+      ]
+    },
+    {
+      "english": "coin",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "coin"
+      ]
+    },
+    {
+      "english": "comic book",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "comic book"
+      ]
+    },
+    {
+      "english": "cookie",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "cookie"
+      ]
+    },
+    {
+      "english": "cow",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "cow"
+      ]
+    },
+    {
+      "english": "crab",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "crab (animal)"
+      ]
+    },
+    {
+      "english": "cracker",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "cracker"
+      ]
+    },
+    {
+      "english": "crate",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "crate"
+      ]
+    },
+    {
+      "english": "crayon",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "crayon"
+      ]
+    },
+    {
+      "english": "crow",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "crow"
+      ]
+    },
+    {
+      "english": "cup",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "cup"
+      ]
+    },
+    {
+      "english": "cupboard",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "cupboard"
+      ]
+    },
+    {
+      "english": "cupcake",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "cupcake"
+      ]
+    },
+    {
+      "english": "curtain",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "curtain"
+      ]
+    },
+    {
+      "english": "cushion",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "cushion"
+      ]
+    },
+    {
+      "english": "deer",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "deer"
+      ]
+    },
+    {
+      "english": "desk",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "desk"
+      ]
+    },
+    {
+      "english": "dish",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "dish"
+      ]
+    },
+    {
+      "english": "dish towel",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "dishtowel"
+      ]
+    },
+    {
+      "english": "dishwasher",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "dishwasher"
+      ]
+    },
+    {
+      "english": "dispenser",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "dispenser"
+      ]
+    },
+    {
+      "english": "dog",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "dog"
+      ]
+    },
+    {
+      "english": "doll",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "doll"
+      ]
+    },
+    {
+      "english": "dolphin",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "dolphin"
+      ]
+    },
+    {
+      "english": "doorknob",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "doorknob"
+      ]
+    },
+    {
+      "english": "doormat",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "doormat"
+      ]
+    },
+    {
+      "english": "doughnut",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "doughnut"
+      ]
+    },
+    {
+      "english": "drawer",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "drawer"
+      ]
+    },
+    {
+      "english": "dress",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "dress"
+      ]
+    },
+    {
+      "english": "dresser",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "dresser"
+      ]
+    },
+    {
+      "english": "drill",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "drill"
+      ]
+    },
+    {
+      "english": "drum",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "drum (musical instrument)"
+      ]
+    },
+    {
+      "english": "duck",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "duck"
+      ]
+    },
+    {
+      "english": "eagle",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "eagle"
+      ]
+    },
+    {
+      "english": "earphone",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "earphone"
+      ]
+    },
+    {
+      "english": "earring",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "earring"
+      ]
+    },
+    {
+      "english": "easel",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "easel"
+      ]
+    },
+    {
+      "english": "egg",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "egg"
+      ]
+    },
+    {
+      "english": "eggplant",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "eggplant"
+      ]
+    },
+    {
+      "english": "elephant",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "elephant"
+      ]
+    },
+    {
+      "english": "envelope",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "envelope"
+      ]
+    },
+    {
+      "english": "fan",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "fan"
+      ]
+    },
+    {
+      "english": "faucet",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "faucet"
+      ]
+    },
+    {
+      "english": "file cabinet",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "file cabinet"
+      ]
+    },
+    {
+      "english": "fire alarm",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "fire alarm"
+      ]
+    },
+    {
+      "english": "fire engine",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "fire engine"
+      ]
+    },
+    {
+      "english": "fire extinguisher",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "fire extinguisher"
+      ]
+    },
+    {
+      "english": "fireplace",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "fireplace"
+      ]
+    },
+    {
+      "english": "fish",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "fish"
+      ]
+    },
+    {
+      "english": "fish dish",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "fish (food)"
+      ]
+    },
+    {
+      "english": "flag",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "flag"
+      ]
+    },
+    {
+      "english": "flamingo",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "flamingo"
+      ]
+    },
+    {
+      "english": "flashlight",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "flashlight"
+      ]
+    },
+    {
+      "english": "flip-flop",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "flip-flop (sandal)"
+      ]
+    },
+    {
+      "english": "flower arrangement",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "flower arrangement"
+      ]
+    },
+    {
+      "english": "flowerpot",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "flowerpot"
+      ]
+    },
+    {
+      "english": "folding chair",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "folding chair"
+      ]
+    },
+    {
+      "english": "footstool",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "footstool"
+      ]
+    },
+    {
+      "english": "fork",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "fork"
+      ]
+    },
+    {
+      "english": "frisbee",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "frisbee"
+      ]
+    },
+    {
+      "english": "frog",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "frog"
+      ]
+    },
+    {
+      "english": "fruit juice",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "fruit juice"
+      ]
+    },
+    {
+      "english": "frying pan",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "frying pan"
+      ]
+    },
+    {
+      "english": "garbage truck",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "garbage truck"
+      ]
+    },
+    {
+      "english": "garlic",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "garlic"
+      ]
+    },
+    {
+      "english": "gift wrap",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "gift wrap"
+      ]
+    },
+    {
+      "english": "ginger",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "ginger"
+      ]
+    },
+    {
+      "english": "giraffe",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "giraffe"
+      ]
+    },
+    {
+      "english": "glass",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "glass (drink container)"
+      ]
+    },
+    {
+      "english": "globe",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "globe"
+      ]
+    },
+    {
+      "english": "glove",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "glove"
+      ]
+    },
+    {
+      "english": "goat",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "goat"
+      ]
+    },
+    {
+      "english": "goggles",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "goggles"
+      ]
+    },
+    {
+      "english": "goose",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "goose"
+      ]
+    },
+    {
+      "english": "grill",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "grill"
+      ]
+    },
+    {
+      "english": "guitar",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "guitar"
+      ]
+    },
+    {
+      "english": "hair dryer",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "hair dryer"
+      ]
+    },
+    {
+      "english": "hairbrush",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "hairbrush"
+      ]
+    },
+    {
+      "english": "hamburger",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "hamburger"
+      ]
+    },
+    {
+      "english": "hammer",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "hammer"
+      ]
+    },
+    {
+      "english": "hand towel",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "hand towel"
+      ]
+    },
+    {
+      "english": "handbag",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "handbag"
+      ]
+    },
+    {
+      "english": "handkerchief",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "handkerchief"
+      ]
+    },
+    {
+      "english": "hat",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "hat"
+      ]
+    },
+    {
+      "english": "headband",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "headband"
+      ]
+    },
+    {
+      "english": "headset",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "headset"
+      ]
+    },
+    {
+      "english": "heater",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "heater"
+      ]
+    },
+    {
+      "english": "helicopter",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "helicopter"
+      ]
+    },
+    {
+      "english": "helmet",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "helmet"
+      ]
+    },
+    {
+      "english": "highchair",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "highchair"
+      ]
+    },
+    {
+      "english": "honey",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "honey"
+      ]
+    },
+    {
+      "english": "hook",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "hook"
+      ]
+    },
+    {
+      "english": "horse",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "horse"
+      ]
+    },
+    {
+      "english": "hot sauce",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "hot sauce"
+      ]
+    },
+    {
+      "english": "ice cream",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "icecream"
+      ]
+    },
+    {
+      "english": "identity card",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "identity card"
+      ]
+    },
+    {
+      "english": "iPod",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "ipod"
+      ]
+    },
+    {
+      "english": "iron",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "iron (for clothing)"
+      ]
+    },
+    {
+      "english": "ironing board",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "ironing board"
+      ]
+    },
+    {
+      "english": "jacket",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "jacket"
+      ]
+    },
+    {
+      "english": "jam",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "jam"
+      ]
+    },
+    {
+      "english": "jar",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "jar"
+      ]
+    },
+    {
+      "english": "jeans",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "jean"
+      ]
+    },
+    {
+      "english": "jeep",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "jeep"
+      ]
+    },
+    {
+      "english": "jersey",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "jersey"
+      ]
+    },
+    {
+      "english": "jewelry",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "jewelry"
+      ]
+    },
+    {
+      "english": "kettle",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "kettle"
+      ]
+    },
+    {
+      "english": "key",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "key"
+      ]
+    },
+    {
+      "english": "kitchen sink",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "kitchen sink"
+      ]
+    },
+    {
+      "english": "kitchen table",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "kitchen table"
+      ]
+    },
+    {
+      "english": "kite",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "kite"
+      ]
+    },
+    {
+      "english": "kitten",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "kitten"
+      ]
+    },
+    {
+      "english": "knife",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "knife"
+      ]
+    },
+    {
+      "english": "koala",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "koala"
+      ]
+    },
+    {
+      "english": "ladder",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "ladder"
+      ]
+    },
+    {
+      "english": "ladle",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "ladle"
+      ]
+    },
+    {
+      "english": "ladybug",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "ladybug"
+      ]
+    },
+    {
+      "english": "lamb",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "lamb (animal)"
+      ]
+    },
+    {
+      "english": "lamp",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "lamp"
+      ]
+    },
+    {
+      "english": "lamppost",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "lamppost"
+      ]
+    },
+    {
+      "english": "lampshade",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "lampshade"
+      ]
+    },
+    {
+      "english": "lantern",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "lantern"
+      ]
+    },
+    {
+      "english": "lanyard",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "lanyard"
+      ]
+    },
+    {
+      "english": "Lego",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "lego"
+      ]
+    },
+    {
+      "english": "lemon",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "lemon"
+      ]
+    },
+    {
+      "english": "lettuce",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "lettuce"
+      ]
+    },
+    {
+      "english": "license plate",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "license plate"
+      ]
+    },
+    {
+      "english": "light bulb",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "lightbulb"
+      ]
+    },
+    {
+      "english": "lime",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "lime"
+      ]
+    },
+    {
+      "english": "lion",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "lion"
+      ]
+    },
+    {
+      "english": "lizard",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "lizard"
+      ]
+    },
+    {
+      "english": "locker",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "locker"
+      ]
+    },
+    {
+      "english": "lollipop",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "lollipop"
+      ]
+    },
+    {
+      "english": "magazine",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "magazine"
+      ]
+    },
+    {
+      "english": "mailbox",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "mailbox (at home)"
+      ]
+    },
+    {
+      "english": "mandarin",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "mandarin orange"
+      ]
+    },
+    {
+      "english": "map",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "map"
+      ]
+    },
+    {
+      "english": "marker",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "marker"
+      ]
+    },
+    {
+      "english": "mask",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "mask"
+      ]
+    },
+    {
+      "english": "gym mat",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "mat (gym equipment)"
+      ]
+    },
+    {
+      "english": "mattress",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "mattress"
+      ]
+    },
+    {
+      "english": "measuring cup",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "measuring cup"
+      ]
+    },
+    {
+      "english": "meatball",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "meatball"
+      ]
+    },
+    {
+      "english": "microphone",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "microphone"
+      ]
+    },
+    {
+      "english": "milk",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "milk"
+      ]
+    },
+    {
+      "english": "minivan",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "minivan"
+      ]
+    },
+    {
+      "english": "mirror",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "mirror"
+      ]
+    },
+    {
+      "english": "mitten",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "mitten"
+      ]
+    },
+    {
+      "english": "mixer",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "mixer (kitchen tool)"
+      ]
+    },
+    {
+      "english": "money",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "money"
+      ]
+    },
+    {
+      "english": "monkey",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "monkey"
+      ]
+    },
+    {
+      "english": "mop",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "mop"
+      ]
+    },
+    {
+      "english": "scooter",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "motor scooter"
+      ]
+    },
+    {
+      "english": "motorcycle",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "motorcycle"
+      ]
+    },
+    {
+      "english": "mousepad",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "mousepad"
+      ]
+    },
+    {
+      "english": "muffin",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "muffin"
+      ]
+    },
+    {
+      "english": "mug",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "mug"
+      ]
+    },
+    {
+      "english": "mushroom",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "mushroom"
+      ]
+    },
+    {
+      "english": "napkin",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "napkin"
+      ]
+    },
+    {
+      "english": "necklace",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "necklace"
+      ]
+    },
+    {
+      "english": "necktie",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "necktie"
+      ]
+    },
+    {
+      "english": "newspaper",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "newspaper"
+      ]
+    },
+    {
+      "english": "notepad",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "notepad"
+      ]
+    },
+    {
+      "english": "nut",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "nut"
+      ]
+    },
+    {
+      "english": "onion",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "onion"
+      ]
+    },
+    {
+      "english": "orange juice",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "orange juice"
+      ]
+    },
+    {
+      "english": "ottoman",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "ottoman"
+      ]
+    },
+    {
+      "english": "owl",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "owl"
+      ]
+    },
+    {
+      "english": "pad",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "pad"
+      ]
+    },
+    {
+      "english": "padlock",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "padlock"
+      ]
+    },
+    {
+      "english": "paintbrush",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "paintbrush"
+      ]
+    },
+    {
+      "english": "painting",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "painting"
+      ]
+    },
+    {
+      "english": "pajamas",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "pajamas"
+      ]
+    },
+    {
+      "english": "palette",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "palette"
+      ]
+    },
+    {
+      "english": "pan",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "pan (for cooking)"
+      ]
+    },
+    {
+      "english": "pancake",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "pancake"
+      ]
+    },
+    {
+      "english": "paper plate",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "paper plate"
+      ]
+    },
+    {
+      "english": "paper towel",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "paper towel"
+      ]
+    },
+    {
+      "english": "parking meter",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "parking meter"
+      ]
+    },
+    {
+      "english": "parrot",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "parrot"
+      ]
+    },
+    {
+      "english": "pastry",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "pastry"
+      ]
+    },
+    {
+      "english": "pencil box",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "pencil box"
+      ]
+    },
+    {
+      "english": "penguin",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "penguin"
+      ]
+    },
+    {
+      "english": "pepper",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "pepper"
+      ]
+    },
+    {
+      "english": "perfume",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "perfume"
+      ]
+    },
+    {
+      "english": "person",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "person"
+      ]
+    },
+    {
+      "english": "piano",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "piano"
+      ]
+    },
+    {
+      "english": "pickup truck",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "pickup truck"
+      ]
+    },
+    {
+      "english": "pie",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "pie"
+      ]
+    },
+    {
+      "english": "pigeon",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "pigeon"
+      ]
+    },
+    {
+      "english": "pillow",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "pillow"
+      ]
+    },
+    {
+      "english": "pitcher",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "pitcher (vessel for liquid)"
+      ]
+    },
+    {
+      "english": "pizza",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "pizza"
+      ]
+    },
+    {
+      "english": "plastic bag",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "plastic bag"
+      ]
+    },
+    {
+      "english": "plate",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "plate"
+      ]
+    },
+    {
+      "english": "pliers",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "pliers"
+      ]
+    },
+    {
+      "english": "polar bear",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "polar bear"
+      ]
+    },
+    {
+      "english": "police car",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "police cruiser"
+      ]
+    },
+    {
+      "english": "polo shirt",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "polo shirt"
+      ]
+    },
+    {
+      "english": "pony",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "pony"
+      ]
+    },
+    {
+      "english": "soda",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "pop (soda)"
+      ]
+    },
+    {
+      "english": "poster",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "poster"
+      ]
+    },
+    {
+      "english": "pot",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "pot"
+      ]
+    },
+    {
+      "english": "potato",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "potato"
+      ]
+    },
+    {
+      "english": "potholder",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "potholder"
+      ]
+    },
+    {
+      "english": "printer",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "printer"
+      ]
+    },
+    {
+      "english": "projector",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "projector"
+      ]
+    },
+    {
+      "english": "pumpkin",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "pumpkin"
+      ]
+    },
+    {
+      "english": "puppy",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "puppy"
+      ]
+    },
+    {
+      "english": "quilt",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "quilt"
+      ]
+    },
+    {
+      "english": "rabbit",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "rabbit"
+      ]
+    },
+    {
+      "english": "racket",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "racket"
+      ]
+    },
+    {
+      "english": "radiator",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "radiator"
+      ]
+    },
+    {
+      "english": "radio",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "radio receiver"
+      ]
+    },
+    {
+      "english": "raincoat",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "raincoat"
+      ]
+    },
+    {
+      "english": "raspberry",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "raspberry"
+      ]
+    },
+    {
+      "english": "rearview mirror",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "rearview mirror"
+      ]
+    },
+    {
+      "english": "receipt",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "receipt"
+      ]
+    },
+    {
+      "english": "recliner",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "recliner"
+      ]
+    },
+    {
+      "english": "remote control",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "remote control"
+      ]
+    },
+    {
+      "english": "rhinoceros",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "rhinoceros"
+      ]
+    },
+    {
+      "english": "ring",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "ring"
+      ]
+    },
+    {
+      "english": "robe",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "robe"
+      ]
+    },
+    {
+      "english": "rocking chair",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "rocking chair"
+      ]
+    },
+    {
+      "english": "router",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "router (computer equipment)"
+      ]
+    },
+    {
+      "english": "rubber band",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "rubber band"
+      ]
+    },
+    {
+      "english": "salad",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "salad"
+      ]
+    },
+    {
+      "english": "sandal",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "sandal (type of shoe)"
+      ]
+    },
+    {
+      "english": "sandwich",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "sandwich"
+      ]
+    },
+    {
+      "english": "saucer",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "saucer"
+      ]
+    },
+    {
+      "english": "sausage",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "sausage"
+      ]
+    },
+    {
+      "english": "scale",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "scale (measuring instrument)"
+      ]
+    },
+    {
+      "english": "scarf",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "scarf"
+      ]
+    },
+    {
+      "english": "school bus",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "school bus"
+      ]
+    },
+    {
+      "english": "scoreboard",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "scoreboard"
+      ]
+    },
+    {
+      "english": "screwdriver",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "screwdriver"
+      ]
+    },
+    {
+      "english": "scrubbing brush",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "scrubbing brush"
+      ]
+    },
+    {
+      "english": "sculpture",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "sculpture"
+      ]
+    },
+    {
+      "english": "seashell",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "seashell"
+      ]
+    },
+    {
+      "english": "sewing machine",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "sewing machine"
+      ]
+    },
+    {
+      "english": "shampoo",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "shampoo"
+      ]
+    },
+    {
+      "english": "shark",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "shark"
+      ]
+    },
+    {
+      "english": "shaving cream",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "shaving cream"
+      ]
+    },
+    {
+      "english": "sheep",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "sheep"
+      ]
+    },
+    {
+      "english": "shirt",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "shirt"
+      ]
+    },
+    {
+      "english": "shoe",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "shoe"
+      ]
+    },
+    {
+      "english": "shopping bag",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "shopping bag"
+      ]
+    },
+    {
+      "english": "shopping cart",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "shopping cart"
+      ]
+    },
+    {
+      "english": "shorts",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "short pants"
+      ]
+    },
+    {
+      "english": "shoulder bag",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "shoulder bag"
+      ]
+    },
+    {
+      "english": "shower curtain",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "shower curtain"
+      ]
+    },
+    {
+      "english": "shower head",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "shower head"
+      ]
+    },
+    {
+      "english": "signboard",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "signboard"
+      ]
+    },
+    {
+      "english": "skateboard",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "skateboard"
+      ]
+    },
+    {
+      "english": "skirt",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "skirt"
+      ]
+    },
+    {
+      "english": "slipper",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "slipper (footwear)"
+      ]
+    },
+    {
+      "english": "soap",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "soap"
+      ]
+    },
+    {
+      "english": "soccer ball",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "soccer ball"
+      ]
+    },
+    {
+      "english": "sock",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "sock"
+      ]
+    },
+    {
+      "english": "soup",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "soup"
+      ]
+    },
+    {
+      "english": "spatula",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "spatula"
+      ]
+    },
+    {
+      "english": "speaker",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "speaker (stero equipment)"
+      ]
+    },
+    {
+      "english": "glasses",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "spectacles"
+      ]
+    },
+    {
+      "english": "spider",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "spider"
+      ]
+    },
+    {
+      "english": "sponge",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "sponge"
+      ]
+    },
+    {
+      "english": "spoon",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "spoon"
+      ]
+    },
+    {
+      "english": "squirrel",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "squirrel"
+      ]
+    },
+    {
+      "english": "stapler",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "stapler (stapling machine)"
+      ]
+    },
+    {
+      "english": "starfish",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "starfish"
+      ]
+    },
+    {
+      "english": "statue",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "statue (sculpture)"
+      ]
+    },
+    {
+      "english": "steak",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "steak (food)"
+      ]
+    },
+    {
+      "english": "steering wheel",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "steering wheel"
+      ]
+    },
+    {
+      "english": "step stool",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "step stool"
+      ]
+    },
+    {
+      "english": "stereo",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "stereo (sound system)"
+      ]
+    },
+    {
+      "english": "stool",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "stool"
+      ]
+    },
+    {
+      "english": "stop sign",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "stop sign"
+      ]
+    },
+    {
+      "english": "stove",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "stove"
+      ]
+    },
+    {
+      "english": "straw",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "straw (for drinking)"
+      ]
+    },
+    {
+      "english": "street sign",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "street sign"
+      ]
+    },
+    {
+      "english": "streetlight",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "streetlight"
+      ]
+    },
+    {
+      "english": "suit",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "suit (clothing)"
+      ]
+    },
+    {
+      "english": "suitcase",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "suitcase"
+      ]
+    },
+    {
+      "english": "sunflower",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "sunflower"
+      ]
+    },
+    {
+      "english": "sunglasses",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "sunglasses"
+      ]
+    },
+    {
+      "english": "sunhat",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "sunhat"
+      ]
+    },
+    {
+      "english": "sushi",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "sushi"
+      ]
+    },
+    {
+      "english": "sweater",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "sweater"
+      ]
+    },
+    {
+      "english": "sweatshirt",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "sweatshirt"
+      ]
+    },
+    {
+      "english": "swimsuit",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "swimsuit"
+      ]
+    },
+    {
+      "english": "table lamp",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "table lamp"
+      ]
+    },
+    {
+      "english": "tablecloth",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "tablecloth"
+      ]
+    },
+    {
+      "english": "tag",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "tag"
+      ]
+    },
+    {
+      "english": "tank top",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "tank top (clothing)"
+      ]
+    },
+    {
+      "english": "tape",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "tape (sticky cloth or paper)"
+      ]
+    },
+    {
+      "english": "tape measure",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "tape measure"
+      ]
+    },
+    {
+      "english": "tea bag",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "tea bag"
+      ]
+    },
+    {
+      "english": "teacup",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "teacup"
+      ]
+    },
+    {
+      "english": "teakettle",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "teakettle"
+      ]
+    },
+    {
+      "english": "teapot",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "teapot"
+      ]
+    },
+    {
+      "english": "teddy bear",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "teddy bear"
+      ]
+    },
+    {
+      "english": "telephone",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "telephone"
+      ]
+    },
+    {
+      "english": "tennis ball",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "tennis ball"
+      ]
+    },
+    {
+      "english": "tennis racket",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "tennis racket"
+      ]
+    },
+    {
+      "english": "thermos",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "thermos bottle"
+      ]
+    },
+    {
+      "english": "thermostat",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "thermostat"
+      ]
+    },
+    {
+      "english": "thumbtack",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "thumbtack"
+      ]
+    },
+    {
+      "english": "tiger",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "tiger"
+      ]
+    },
+    {
+      "english": "tissue paper",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "tissue paper"
+      ]
+    },
+    {
+      "english": "toast",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "toast (food)"
+      ]
+    },
+    {
+      "english": "toaster oven",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "toaster oven"
+      ]
+    },
+    {
+      "english": "toilet paper",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "toilet tissue"
+      ]
+    },
+    {
+      "english": "tomato",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "tomato"
+      ]
+    },
+    {
+      "english": "tongs",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "tongs"
+      ]
+    },
+    {
+      "english": "toolbox",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "toolbox"
+      ]
+    },
+    {
+      "english": "toothbrush",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "toothbrush"
+      ]
+    },
+    {
+      "english": "toothpaste",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "toothpaste"
+      ]
+    },
+    {
+      "english": "toothpick",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "toothpick"
+      ]
+    },
+    {
+      "english": "towel",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "towel"
+      ]
+    },
+    {
+      "english": "towel rack",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "towel rack"
+      ]
+    },
+    {
+      "english": "toy",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "toy"
+      ]
+    },
+    {
+      "english": "traffic light",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "traffic light"
+      ]
+    },
+    {
+      "english": "trailer truck",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "trailer truck"
+      ]
+    },
+    {
+      "english": "train",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "train (railroad vehicle)"
+      ]
+    },
+    {
+      "english": "trash can",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "trash can"
+      ]
+    },
+    {
+      "english": "tray",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "tray"
+      ]
+    },
+    {
+      "english": "tricycle",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "tricycle"
+      ]
+    },
+    {
+      "english": "tripod",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "tripod"
+      ]
+    },
+    {
+      "english": "trophy",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "trophy cup"
+      ]
+    },
+    {
+      "english": "trousers",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "trousers"
+      ]
+    },
+    {
+      "english": "truck",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "truck"
+      ]
+    },
+    {
+      "english": "turtle",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "turtle"
+      ]
+    },
+    {
+      "english": "typewriter",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "typewriter"
+      ]
+    },
+    {
+      "english": "umbrella",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "umbrella"
+      ]
+    },
+    {
+      "english": "underwear",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "underwear"
+      ]
+    },
+    {
+      "english": "vacuum cleaner",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "vacuum cleaner"
+      ]
+    },
+    {
+      "english": "vase",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "vase"
+      ]
+    },
+    {
+      "english": "vent",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "vent"
+      ]
+    },
+    {
+      "english": "vest",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "vest"
+      ]
+    },
+    {
+      "english": "volleyball",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "volleyball"
+      ]
+    },
+    {
+      "english": "waffle",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "waffle"
+      ]
+    },
+    {
+      "english": "wall clock",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "wall clock"
+      ]
+    },
+    {
+      "english": "wall socket",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "wall socket"
+      ]
+    },
+    {
+      "english": "wallet",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "wallet"
+      ]
+    },
+    {
+      "english": "watch",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "watch"
+      ]
+    },
+    {
+      "english": "water cooler",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "water cooler"
+      ]
+    },
+    {
+      "english": "water faucet",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "water faucet"
+      ]
+    },
+    {
+      "english": "watering can",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "watering can"
+      ]
+    },
+    {
+      "english": "webcam",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "webcam"
+      ]
+    },
+    {
+      "english": "wedding ring",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "wedding ring"
+      ]
+    },
+    {
+      "english": "wheel",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "wheel"
+      ]
+    },
+    {
+      "english": "wheelchair",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "wheelchair"
+      ]
+    },
+    {
+      "english": "whistle",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "whistle"
+      ]
+    },
+    {
+      "english": "windshield wiper",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "windshield wiper"
+      ]
+    },
+    {
+      "english": "wine bottle",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "wine bottle"
+      ]
+    },
+    {
+      "english": "wineglass",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "wineglass"
+      ]
+    },
+    {
+      "english": "wrench",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "wrench"
+      ]
+    },
+    {
+      "english": "yogurt",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "yogurt"
+      ]
+    },
+    {
+      "english": "zebra",
+      "lvis_category_id": null,
+      "status": "needs_additional_data_or_sense_review",
+      "old_labels": [
+        "zebra"
       ]
     }
   ],
