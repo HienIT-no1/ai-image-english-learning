@@ -18,3 +18,14 @@ $env:ANDROID_SERIAL='emulator-5554'
 Unit test: `gradlew.bat :app:testDebugUnitTest`. Kết quả unit test nằm trong `app/build/test-results/`; báo cáo kiểm thử thiết bị nằm trong `app/build/reports/androidTests/` và `app/build/outputs/androidTest-results/`.
 
 Kết thúc test, tạo `web/tests/stop-backend` để helper dừng backend và xóa database tạm. Xóa mapping cổng QA bằng `adb reverse --remove tcp:8011`. Có thể gỡ riêng `com.example.englishlearningapp.qa` sau khi đã lấy báo cáo.
+
+
+## Payment lifecycle regression
+
+After purchasing a VIP topic with `web_test_user` on the disposable QA backend, run:
+
+```powershell
+.\gradlew.bat -PinstrumentedBuildType=qa "-Pandroid.testInstrumentationRunnerArguments.class=com.example.englishlearningapp.PaymentLifecycleTest" :app:connectedQaAndroidTest
+```
+
+The test checks the shared purchase, three activity recreations, and closing a vocabulary screen while its load is pending. It only runs on the `.qa` package/port 8011 and skips when no purchased VIP fixture exists.

@@ -221,10 +221,8 @@ def test_local_signed_return_unlocks_and_updates_revenue_before_redirect(api, sa
     route = "/payments/vnpay/return"
     signed = callback(order)
     monkeypatch.setattr(settings, "VNPAY_SANDBOX_CONFIRM_RETURN", True)
-    # An externally configured return URL cannot use local confirmation mode.
-    client.get(route, params=signed, follow_redirects=False)
-    assert client.get(order_url, headers=buyer).json()["status"] == "PENDING"
-    monkeypatch.setattr(settings, "VNPAY_RETURN_URL", "http://127.0.0.1:8000/payments/vnpay/return")
+    # Sandbox demo confirmation supports a phone reaching the laptop over Wi-Fi.
+    monkeypatch.setattr(settings, "VNPAY_RETURN_URL", "http://192.168.1.10:8000/payments/vnpay/return")
     client.get(route, params=callback(order, vnp_Amount="2000000"), follow_redirects=False)
     client.get(route, params=signed | {"vnp_SecureHash": "0" * 128}, follow_redirects=False)
     client.get(route, params=callback(order, vnp_TransactionStatus="01"), follow_redirects=False)
@@ -257,3 +255,70 @@ def test_android_checkout_shows_browser_confirmation_without_redirect(api, sandb
     assert "Thanh toán thành công" in result.text and "quay lại ứng dụng LensLearn" in result.text
     assert client.get(f"/payments/orders/{order['order_ref']}", headers=buyer).json()["status"] == "PAID"
     assert client.get(f"/topics/{topic}/vocabularies", headers=buyer).status_code == 200
+
+
+@pytest.mark.parametrize('host', ['127.0.0.1', '192.168.1.10', 'pay.lenslearn.example'])
+def test_signed_cancel_return_demo_finalizes_and_allows_retry(api, sandbox, monkeypatch, host):
+    client, engine, _ = api
+    _, buyer = register(client, 'cancel_return_buyer')
+    _, admin_headers = admin(client, engine)
+    topic = make_topic(client, admin_headers, 'vip-cancel-return', 10000)
+    order = client.post('/payments/orders', headers=buyer, json=new_checkout(topic)).json()
+    signed = callback(order, vnp_ResponseCode='24', vnp_TransactionStatus='02', vnp_TransactionNo='0')
+    path = f"/payments/orders/{order['order_ref']}"
+    # Default integration still relies on IPN/QueryDR, not browser navigation.
+    client.get('/payments/vnpay/return', params=signed, follow_redirects=False)
+    assert client.get(path, headers=buyer).json()['status'] == 'PENDING'
+    monkeypatch.setattr(settings, 'VNPAY_SANDBOX_CONFIRM_RETURN', True)
+    monkeypatch.setattr(settings, 'VNPAY_RETURN_URL', f'http://{host}:8000/payments/vnpay/return')
+    bad = signed | {'vnp_SecureHash': '0' * 128}
+    client.get('/payments/vnpay/return/android', params=bad)
+    assert client.get(path, headers=buyer).json()['status'] == 'PENDING'
+    result = client.get('/payments/vnpay/return/android', params=signed)
+    assert 'Thanh toán chưa thành công' in result.text
+    assert client.get(path, headers=buyer).json()['status'] == 'FAILED'
+    assert client.get(f'/topics/{topic}/vocabularies', headers=buyer).status_code == 403
+    assert client.get('/admin/payments/revenue', headers=admin_headers).json()['total_revenue_vnd'] == 0
+    assert client.get('/payments/vnpay/ipn', params=signed).json()['RspCode'] == '02'
+    retry = client.post('/payments/orders', headers=buyer, json=new_checkout(topic)).json()
+    assert retry['status'] == 'PENDING' and retry['order_ref'] != order['order_ref']
+
+
+def test_unfinished_gateway_result_is_not_failed_or_unlocked(api, sandbox):
+    client, engine, _ = api
+    _, buyer = register(client, 'pending_gateway_buyer')
+    _, admin_headers = admin(client, engine)
+    topic = make_topic(client, admin_headers, 'vip-unfinished', 10000)
+    order = client.post('/payments/orders', headers=buyer, json=new_checkout(topic)).json()
+    unfinished = callback(order, vnp_TransactionStatus='01')
+    assert client.get('/payments/vnpay/ipn', params=unfinished).json()['RspCode'] == '99'
+    assert client.get(f"/payments/orders/{order['order_ref']}", headers=buyer).json()['status'] == 'PENDING'
+    assert client.get(f'/topics/{topic}/vocabularies', headers=buyer).status_code == 403
+    assert client.get('/payments/vnpay/ipn', params=callback(order)).json()['RspCode'] == '00'
+
+
+def test_signed_query_failed_transaction_finalizes_without_ipn(api, sandbox, monkeypatch):
+    client, engine, _ = api
+    _, buyer = register(client, 'query_failed_buyer')
+    _, admin_headers = admin(client, engine)
+    topic = make_topic(client, admin_headers, 'vip-query-failed', 10000)
+    order = client.post('/payments/orders', headers=buyer, json=new_checkout(topic)).json()
+    response = {
+        'vnp_ResponseId': '456', 'vnp_Command': 'querydr', 'vnp_ResponseCode': '00',
+        'vnp_Message': 'Success', 'vnp_TmnCode': MERCHANT, 'vnp_TxnRef': order['order_ref'],
+        'vnp_Amount': 1000000, 'vnp_BankCode': 'NCB', 'vnp_TransactionNo': '0',
+        'vnp_TransactionType': '01', 'vnp_TransactionStatus': '01',
+    }
+    def provider(payload):
+        encoded = '|'.join(str(response.get(key, '')) for key in payment_service.QUERY_RESULT_FIELDS)
+        signature = hmac.new(SECRET.encode(), encoded.encode(), hashlib.sha512).hexdigest()
+        return response | {'vnp_SecureHash': signature}
+    monkeypatch.setattr(payment_service, 'request_query', provider)
+    path = f"/payments/orders/{order['order_ref']}"
+    assert client.get(path, headers=buyer).json()['status'] == 'PENDING'
+    response['vnp_TransactionStatus'] = '02'
+    with engine.begin() as c:
+        c.execute(text('UPDATE payment_orders SET last_query_at = NULL'))
+    assert client.get(path, headers=buyer).json()['status'] == 'FAILED'
+    assert client.get(f'/topics/{topic}/vocabularies', headers=buyer).status_code == 403
+    assert client.get('/admin/payments/revenue', headers=admin_headers).json()['total_revenue_vnd'] == 0

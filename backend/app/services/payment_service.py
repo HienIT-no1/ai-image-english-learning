@@ -213,7 +213,7 @@ def query_paid_order(ref: str, created_at: datetime) -> dict[str, str] | None:
     if (
         fields["vnp_ResponseId"] and fields["vnp_Command"] in {"", "querydr"}
         and fields["vnp_TmnCode"] == payload["vnp_TmnCode"] and fields["vnp_TxnRef"] == ref
-        and fields["vnp_ResponseCode"] == fields["vnp_TransactionStatus"] == "00"
+        and fields["vnp_ResponseCode"] == "00" and fields["vnp_TransactionStatus"] in {"00", "02"}
         and fields["vnp_TransactionType"] == "01"
         and isinstance(signature, str) and re.fullmatch(r"[0-9a-fA-F]{128}", signature)
         and hmac.compare_digest(sign("|".join(fields.values())), signature.lower())
@@ -282,6 +282,9 @@ def confirm_order(db: Session, params: dict[str, str]) -> tuple[str, str]:
         state = params.get("vnp_TransactionStatus", "")
         if not re.fullmatch(r"[0-9]{2}", code) or not re.fullmatch(r"[0-9]{2}", state):
             return "99", "Invalid transaction result"
+        # An unfinished transaction must remain pending, not become a failed purchase.
+        if state != "02" and not (code == "00" and state == "00"):
+            return "99", "Transaction not finalized"
         order.response_code = code
         if code == "00" and state == "00":
             transaction = params.get("vnp_TransactionNo", "")
@@ -320,10 +323,9 @@ def browser_result(db: Session, items: list[tuple[str, str]]) -> tuple[str, str]
     ref = order.order_ref
     if (
         settings.VNPAY_SANDBOX_CONFIRM_RETURN and checkout_ready()
-        and urlsplit(settings.VNPAY_RETURN_URL).hostname in {"127.0.0.1", "localhost", "::1"}
-        and params.get("vnp_ResponseCode") == params.get("vnp_TransactionStatus") == "00"
     ):
-        # Local Sandbox demos may reconcile the signed result before redirecting the browser.
+        # Explicit Sandbox demo mode also supports LAN/tunnel return URLs.
+        # Both success and cancellation still require the merchant signature and exact amount.
         confirm_order(db, params)
     # Use the stored status after verification, including an IPN that arrived in parallel.
     status = db.scalar(select(PaymentOrder.status).where(PaymentOrder.order_ref == ref))

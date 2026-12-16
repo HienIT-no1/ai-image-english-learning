@@ -11,6 +11,8 @@ import androidx.core.widget.doAfterTextChanged
 import com.example.englishlearningapp.R
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 
 class WordsFragment : ScreenFragment() {
@@ -28,16 +30,29 @@ class WordsFragment : ScreenFragment() {
     private fun load() {
         loadJob?.cancel()
         loading = true; failure = null; refresh()
+        val requestView = view ?: return
+        val wordRepository = words
+        val collectionRepository = collections
+        val selectedFilter = filter
         loadJob = viewLifecycleOwner.lifecycleScope.launch {
-            val selectedFilter = filter
-            val catalog = if (selectedFilter == "saved") words.loadTopics() else words.loadCatalog(selectedFilter)
-            failure = catalog.exceptionOrNull()?.message
-            if (catalog.isSuccess && words.topics.none { it.id == selectedFilter && it.isLocked }) {
-                failure = collections.load().exceptionOrNull()?.message
+            val catalog = if (selectedFilter == "saved") wordRepository.loadTopics() else wordRepository.loadCatalog(selectedFilter)
+            currentCoroutineContext().ensureActive()
+            if (!isAdded || view !== requestView) return@launch
+            var loadFailure = catalog.exceptionOrNull()?.message
+            if (catalog.isSuccess && wordRepository.topics.none { it.id == selectedFilter && it.isLocked }) {
+                loadFailure = collectionRepository.load().exceptionOrNull()?.message
             }
+            currentCoroutineContext().ensureActive()
+            if (!isAdded || view !== requestView) return@launch
+            failure = loadFailure
             loading = false
             refresh()
         }
+    }
+    override fun onDestroyView() {
+        loadJob?.cancel()
+        loadJob = null
+        super.onDestroyView()
     }
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)

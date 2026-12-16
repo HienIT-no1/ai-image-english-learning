@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     VNPAY_HASH_SECRET: str | None = None
     VNPAY_RETURN_URL: str = "http://127.0.0.1:8000/payments/vnpay/return"
     VNPAY_WEB_RESULT_URL: str = "http://127.0.0.1:3000/chu-de"
-    # The payment service also requires a loopback return URL in this mode.
+    # Explicit Sandbox demo mode: reconcile verified signed returns, including LAN URLs.
     VNPAY_SANDBOX_CONFIRM_RETURN: bool = False
 
     model_config = SettingsConfigDict(

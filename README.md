@@ -823,8 +823,23 @@ Người học đăng nhập trên Android hoặc web, vào **Khám phá chủ �
 3. Thay `pay.example.com` bằng tên miền HTTPS của bạn trỏ tới backend và đăng ký `https://pay.example.com/payments/vnpay/ipn` cho cửa hàng Sandbox. VNPay gửi xác nhận từ máy chủ của họ, nên địa chỉ IPN phải truy cập được từ Internet. Đặt `VNPAY_WEB_RESULT_URL` theo địa chỉ web người học có thể mở trên trình duyệt đang thanh toán.
 4. Tạo một chủ đề VIP trong admin và dùng tài khoản người học để thử mua. Kiểm tra chủ đề đã mở bằng cùng tài khoản trên cả web và Android, rồi xem giao dịch trong trang **Doanh thu**.
 
-Khi demo Sandbox trên cùng một máy, có thể đặt `VNPAY_RETURN_URL=http://127.0.0.1:8000/payments/vnpay/return`, `VNPAY_WEB_RESULT_URL` theo cổng web local và `VNPAY_SANDBOX_CONFIRM_RETURN=true`. Backend khi đó xác minh kết quả thành công có chữ ký ngay khi trình duyệt quay về từ VNPay. Cấu hình này chỉ hoạt động với Return URL loopback. Khi dùng URL công khai, để IPN hoặc QueryDR xác nhận đơn.
+Khi demo Sandbox, đặt `VNPAY_SANDBOX_CONFIRM_RETURN=true`. Backend xác minh chữ ký, merchant, mã đơn và số tiền trước khi ghi nhận kết quả thành công hoặc bị hủy ngay khi trình duyệt quay về. Chế độ này hỗ trợ localhost, IP Wi-Fi của laptop và HTTPS tunnel; chỉ áp dụng cho cổng Sandbox. Khi để `false`, IPN hoặc QueryDR xác nhận đơn. Kết quả giao dịch chưa hoàn tất vẫn giữ trạng thái chờ.
+
+Demo trên laptop: `VNPAY_RETURN_URL=http://127.0.0.1:8000/payments/vnpay/return`, `VNPAY_WEB_RESULT_URL=http://127.0.0.1:3002/chu-de`. Khởi động web với cổng `3002`. Hai giá trị này phải trỏ đến các dịch vụ đang chạy.
+
+Demo trên điện thoại cùng Wi-Fi: thay `127.0.0.1` trong các URL bằng IPv4 của laptop, chạy backend với `--host 0.0.0.0` và web với `--hostname 0.0.0.0`, cho phép các cổng `8000`/`3002` trên Windows Firewall. App phải dùng API URL của laptop. Không dùng localhost của điện thoại. Return URL phải được merchant Sandbox chấp nhận; nếu bị từ chối, dùng HTTPS tunnel đã đăng ký.
+
+Kịch bản thử: admin tạo chủ đề VIP có ít nhất một từ → người học mua chủ đề → chọn thẻ test NCB → xác nhận OTP → quay lại app/web → kiểm tra từ vựng đã mở và doanh thu tăng đúng một lần. Thử hủy một giao dịch khác: chủ đề vẫn khóa, hiển thị thất bại và có thể tạo đơn mới. Trên Android có thể xoay màn hình hoặc đóng/mở lại sau khi mua để kiểm tra trạng thái.
+
+Thẻ test NCB do Sandbox cung cấp: `9704198526191432198`, chủ thẻ `NGUYEN VAN A`, ngày phát hành `07/15`, OTP `123456`. Đây là dữ liệu thử nghiệm, không phải thông tin thẻ thật. Khóa ký chỉ lưu trong `backend/.env`, không đưa vào app hoặc commit lên Git.
 
 [Tài liệu tích hợp VNPay Sandbox](https://sandbox.vnpayment.vn/apis/docs/thanh-toan-pay/pay.html)
 
 Chạy `python -m pytest -q tests/test_topic_payments.py` trong `backend` để kiểm tra luồng ký đơn, xác nhận IPN và thống kê trên database kiểm thử.
+
+
+### Chuẩn bị nhanh chủ đề mua thử
+
+Trong thư mục `backend`, chạy `.\.venv\Scripts\python.exe scripts\seed_payment_demo.py`. Lệnh tạo chủ đề **Demo VIP - Khoa học thú vị**, giá **10.000 VND**, với ba từ riêng và ví dụ. Chạy lại không tạo trùng và không chuyển các chủ đề cũ sang trả phí. Đăng nhập bằng tài khoản người học chưa mua chủ đề này để thử luồng thanh toán; admin dùng trang Doanh thu để kiểm tra.
+
+Để kiểm tra lại backend: `.\.venv\Scripts\python.exe -m pytest -q tests/test_topic_payments.py tests/test_vip_access.py`.

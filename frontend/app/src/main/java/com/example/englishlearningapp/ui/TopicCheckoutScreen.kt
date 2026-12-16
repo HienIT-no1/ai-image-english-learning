@@ -29,7 +29,7 @@ internal fun Topic.choiceLabel(): String = when {
 }
 
 class TopicCheckoutFragment : ScreenFragment() {
-    private data class Session(val userId: Long, val token: String)
+    private data class Session(val userId: Long, val token: String, val requestView: View)
 
     private val topicId get() = arguments?.getString("topic")?.toLongOrNull()
     private val topic get() = words.topics.firstOrNull { it.id == topicId?.toString() }
@@ -95,10 +95,13 @@ class TopicCheckoutFragment : ScreenFragment() {
     }
 
     private fun session(): Session? {
-        if (!store.signedIn) return null
-        val userId = store.userId ?: return null
-        val token = store.token?.takeIf { it.isNotBlank() } ?: return null
-        return Session(userId,token)
+        val currentActivity = activity as? MainActivity ?: return null
+        val currentView = view ?: return null
+        val currentStore = currentActivity.store
+        if (!currentStore.signedIn) return null
+        val userId = currentStore.userId ?: return null
+        val token = currentStore.token?.takeIf { it.isNotBlank() } ?: return null
+        return Session(userId,token,currentView)
     }
 
     private fun isCurrent(expected: Session) = session() == expected
@@ -117,8 +120,10 @@ class TopicCheckoutFragment : ScreenFragment() {
             } catch (e: Exception) {
                 if (isCurrent(current)) message = e.message ?: "Hãy kiểm tra kết nối rồi thử lại."
             } finally {
-                busy = false
-                if (view != null) refresh()
+                if (isCurrent(current)) {
+                    busy = false
+                    refresh()
+                }
             }
         }
     }
