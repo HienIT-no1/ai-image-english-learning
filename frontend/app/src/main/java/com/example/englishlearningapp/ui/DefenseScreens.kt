@@ -94,7 +94,7 @@ class WordDefenseFragment : Fragment() {
     override fun onViewCreated(view: View,state: Bundle?) {
         ownerToken=host.store.token
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner,object: OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() { exit() }
+            override fun handleOnBackPressed() { returnToGames() }
         })
         load()
     }
@@ -134,8 +134,8 @@ class WordDefenseFragment : Fragment() {
         val game=engine ?: return
         val top=LinearLayout(requireContext()).apply { orientation=LinearLayout.HORIZONTAL;gravity=Gravity.CENTER_VERTICAL }
         box.addView(top,LinearLayout.LayoutParams(-1,dp(48)))
-        action("‹",top) { exit() }.apply {
-            contentDescription="Rời phòng tuyến";layoutParams=LinearLayout.LayoutParams(dp(42),dp(44));minWidth=0;minimumWidth=0;setPadding(0,0,0,0)
+        action("‹",top) { returnToGames() }.apply {
+            contentDescription="Quay lại chọn chế độ";layoutParams=LinearLayout.LayoutParams(dp(42),dp(44));minWidth=0;minimumWidth=0;setPadding(0,0,0,0)
         }
         hud=label("",12,Palette.white,top).apply { layoutParams=LinearLayout.LayoutParams(0,-2,1f) }
         slowButton=action("❄",top) {
@@ -270,17 +270,13 @@ class WordDefenseFragment : Fragment() {
         message(value)
         layout?.let { action("Thử lại",it) { retry() };action("Về phòng tuyến",it) { returnToGames() } }
     }
-    private fun exit() {
-        if(engine==null || run?.round?.status!="PLAYING") { returnToGames();return }
-        pause()
-        MaterialAlertDialogBuilder(requireContext()).setTitle("Màn chơi đã tạm dừng")
-            .setMessage("Bạn có thể tiếp tục ngay hoặc quay lại sau. Tiến độ trên máy này được giữ lại.")
-            .setPositiveButton("Tiếp tục") { _,_ -> if(engine?.paused==true) togglePause() }
-            .setNegativeButton("Về trò chơi") { _,_ -> returnToGames() }.show()
-    }
     private fun returnToGames() {
         pause()
-        if(!findNavController().popBackStack(R.id.defenseSetupFragment,false)) findNavController().navigate(R.id.defenseSetupFragment)
+        val navigation = findNavController()
+        if (!navigation.popBackStack(R.id.defenseSetupFragment, false)) {
+            val options = androidx.navigation.NavOptions.Builder().setPopUpTo(R.id.wordDefenseFragment, true).build()
+            navigation.navigate(R.id.defenseSetupFragment, null, options)
+        }
     }
     private fun label(value: String,size: Int,color: Int,parent: LinearLayout): TextView=TextView(requireContext()).apply {
         text=value;textSize=size.toFloat();setTextColor(color);setPadding(dp(4),dp(6),dp(4),dp(6))

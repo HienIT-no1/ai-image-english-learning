@@ -10,7 +10,7 @@ import {ErrorNotice, Loading, useApp} from './shared';
 
 type DefenseGame = Game & {learning_mode: string; checkpoint: boolean};
 type StartRequest = {client_session_id: string; source: string; learning_mode: string; topic_id?: number};
-type Saved = {request?: StartRequest; runId?: number; state?: DefenseState};
+type Saved = {request?: StartRequest; runId?: number; state?: DefenseState; showSetup?: boolean};
 
 export function DefensePage() {
   const {user, topics, refresh, refreshPrivate} = useApp();
@@ -22,12 +22,14 @@ export function DefensePage() {
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [showSetup, setShowSetup] = useState(false);
   const [, render] = useState(0);
   const shots = useLetterShots();
   const field = useRef<HTMLDivElement>(null);
   const engine = useRef<DefenseEngine|null>(null);
   const current = useRef<DefenseGame|null>(null);
   const saved = useRef<Saved>({});
+  const startDraft = useRef<StartRequest|null>(null);
   const alive = useRef(true);
   const working = useRef(false);
   const key = `lenslearn-defense-${user?.user_id}`;
@@ -70,7 +72,14 @@ export function DefensePage() {
         let data: DefenseGame|undefined;
         if (s.runId) data = await api<DefenseGame>(`games/word-defense/${s.runId}`);
         else if (s.request) data = await api<DefenseGame>('games/word-defense', {method: 'POST', body: JSON.stringify(s.request)});
-        if (alive.current && data) accept(data);
+        if (alive.current && data) {
+          setSource(data.source);
+          setTopic(data.topic_id ? String(data.topic_id) : '');
+          setMode(data.learning_mode);
+          setShowSetup(s.showSetup === true);
+          accept(data);
+          if (s.showSetup && engine.current) engine.current.paused = true;
+        }
       } catch (e) { if (alive.current) reportError(e); }
       finally { if (alive.current) setLoading(false); }
     })();
@@ -79,12 +88,12 @@ export function DefensePage() {
     return () => { alive.current = false; if (engine.current) engine.current.paused = true; save(); document.removeEventListener('visibilitychange', hide); };
   }, [key, accept, save, reportError]);
 
-  const action = useCallback(async (operation: () => Promise<DefenseGame>) => {
+  const action = useCallback(async (operation: () => Promise<DefenseGame>, beforeAccept?: () => void) => {
     if (working.current) return;
     working.current = true; setBusy(true); setError('');
     try {
       const response = await operation();
-      if (alive.current) { accept(response); await refreshPrivate(); }
+      if (alive.current) { beforeAccept?.(); accept(response); await refreshPrivate(); }
     } catch (e) {
       if (alive.current) {
         if (!current.current && e instanceof ApiError && e.status < 500) {
@@ -107,7 +116,7 @@ export function DefensePage() {
     let previous = performance.now(), lastSaved = previous;
     const timer = setInterval(() => {
       const now = performance.now(), e = engine.current;
-      if (e && !working.current) {
+      if (e && !working.current && !saved.current.showSetup) {
         e.tick(Math.min(.1, (now-previous)/1000));
         render(n => n+1);
         if (now-lastSaved > 500) { save(); lastSaved = now; }
@@ -118,7 +127,7 @@ export function DefensePage() {
     return () => clearInterval(timer);
   }, [save, finish, error]);
   const fire = useCallback((letter: string) => {
-    if (working.current) return;
+    if (working.current || !engine.current || saved.current.showSetup) return;
     const target = engine.current?.target;
     const card = target ? field.current?.querySelector(`[data-monster="${target.index}"]`) : null;
     const cannon = card?.closest('.defense-lane')?.querySelector('.defense-cannon');
@@ -133,25 +142,40 @@ export function DefensePage() {
   useEffect(() => {
     const keyboard = (event: KeyboardEvent) => {
       if (event.ctrlKey || event.metaKey || event.altKey || /INPUT|SELECT|TEXTAREA/.test((event.target as HTMLElement)?.tagName)) return;
-      if (/^[a-z]$/i.test(event.key)) { event.preventDefault(); fire(event.key); }
+      if (engine.current && !saved.current.showSetup && /^[a-z]$/i.test(event.key)) { event.preventDefault(); fire(event.key); }
     };
     window.addEventListener('keydown', keyboard);
     return () => window.removeEventListener('keydown', keyboard);
   }, [fire]);
   const start = () => {
-    saved.current = {request: saved.current.request && !game ? saved.current.request : {
-      client_session_id: crypto.randomUUID(), source, learning_mode: mode,
-      ...(source === 'TOPIC' ? {topic_id: Number(topic)} : {})}};
+    if (working.current) return;
+    const topicId = source === 'TOPIC' ? Number(topic) : undefined;
+    const previous = startDraft.current ?? (!game ? saved.current.request : undefined);
+    const request = previous?.source === source && previous.learning_mode === mode && previous.topic_id === topicId
+      ? previous : {client_session_id: crypto.randomUUID(), source, learning_mode: mode, topic_id: topicId};
+    startDraft.current = request;
+    if (!game) { saved.current = {request}; save(); }
+    void action(() => api<DefenseGame>('games/word-defense', {method: 'POST', body: JSON.stringify(request)}), () => {
+      saved.current = {};
+      startDraft.current = null;
+      setShowSetup(false);
+    });
+  };
+  const showOptions = (value: boolean) => {
+    if (engine.current) engine.current.paused = value;
+    saved.current.showSetup = value;
     save();
-    void action(() => api<DefenseGame>('games/word-defense', {method: 'POST', body: JSON.stringify(saved.current.request)}));
+    setShowSetup(value);
+    setError('');
   };
   const e = engine.current;
   if (loading) return <Loading text="Đang phục hồi phòng tuyến…"/>;
   return <section className="panel defense-panel">
+    {game && !showSetup && <button type="button" className="button secondary" disabled={busy} onClick={() => showOptions(true)}>‹ Quay lại chọn chế độ</button>}
     <h2>Phòng tuyến từ vựng</h2>
     <p>4 đường • 20 từ mỗi màn • Lọt căn cứ lần thứ 4 sẽ thua • Boss ba lớp mỗi màn thứ 5.</p>
     <ErrorNotice message={error} retry={e?.ended ? finish : undefined}/>
-    {!game ? <div className="game-setup">
+    {(!game || showSetup) ? <div className="game-setup">
       <label>Cách luyện<select value={mode} onChange={event => setMode(event.target.value)} disabled={busy}>
         <option value="RECALL">Luyện nhớ — nghĩa Việt và ô trống</option><option value="TYPING">Luyện gõ — hiện từ tiếng Anh</option>
       </select></label>
@@ -159,7 +183,8 @@ export function DefensePage() {
         <option value="RANDOM">Ngẫu nhiên</option><option value="TOPIC">Theo chủ đề</option><option value="SAVED">Đã lưu</option><option value="DIFFICULT">Từ khó</option><option value="REVIEW">Đã lưu và từ khó</option>
       </select></label>
       {source === 'TOPIC' && <label>Chủ đề<select value={topic} onChange={event => setTopic(event.target.value)}><option value="">Chọn chủ đề</option>{topics.map(t => <option key={t.topic_id} value={t.topic_id} disabled={topicLocked(t)}>{t.name}{topicLocked(t) ? ' · VIP chưa mở' : ''}</option>)}</select></label>}
-      <button className="button primary" disabled={busy || (source === 'TOPIC' && !topic)} onClick={start}>Bắt đầu phòng tuyến</button>
+      <button className="button primary" disabled={busy || (source === 'TOPIC' && !topic)} onClick={start}>{game && !game.completed ? 'Bắt đầu lượt mới' : 'Bắt đầu phòng tuyến'}</button>
+      {game && !game.completed && <button className="button secondary" disabled={busy} onClick={() => showOptions(false)}>Tiếp tục lượt trước</button>}
     </div> : e ? <>
       <div className="defense-hud"><strong>Màn {game.round.stage} • {e.state.outcomes.length}/{e.words.length} từ • Combo {e.combo} • Lọt {e.misses}/3</strong>
         <button className="button secondary" disabled={busy || e.ended} onClick={() => { e.paused = !e.paused; save(); render(n => n+1); }}>{e.paused ? 'Tiếp tục' : 'Tạm dừng'}</button>

@@ -111,7 +111,7 @@ class WordShooterFragment : Fragment() {
     override fun onViewCreated(view: View,state: Bundle?) {
         ownerToken=host.store.token
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner,object: OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() { exit() }
+            override fun handleOnBackPressed() { returnToGames() }
         })
         load()
     }
@@ -150,8 +150,8 @@ class WordShooterFragment : Fragment() {
         val game=engine ?: return
         val row=LinearLayout(requireContext()).apply { orientation=LinearLayout.HORIZONTAL;gravity=Gravity.CENTER_VERTICAL }
         box.addView(row,LinearLayout.LayoutParams(-1,-2))
-        val back=action("‹",row) { exit() }
-        back.contentDescription="Rời màn chơi"
+        val back=action("‹",row) { returnToGames() }
+        back.contentDescription="Quay lại chọn chế độ"
         back.apply {
             layoutParams=LinearLayout.LayoutParams(dp(44),dp(46))
             minWidth=0;minimumWidth=0;setPadding(0,0,0,0)
@@ -278,17 +278,13 @@ class WordShooterFragment : Fragment() {
         message(value)
         layout?.let { action("Thử lại",it) { retry() };action("Về Bắn chữ",it) { returnToGames() } }
     }
-    private fun exit() {
-        if(engine==null || run?.round?.status!="PLAYING") { returnToGames();return }
-        pause()
-        MaterialAlertDialogBuilder(requireContext()).setTitle("Màn chơi đã tạm dừng")
-            .setMessage("Bạn có thể tiếp tục ngay hoặc quay lại sau. Tiến độ trên máy này được giữ lại.")
-            .setPositiveButton("Tiếp tục") { _,_ -> if(engine?.paused==true) togglePause() }
-            .setNegativeButton("Về Bắn chữ") { _,_ -> returnToGames() }.show()
-    }
     private fun returnToGames() {
         pause()
-        if(!findNavController().popBackStack(R.id.wordShooterSetupFragment,false)) findNavController().navigate(R.id.wordShooterSetupFragment)
+        val navigation = findNavController()
+        if (!navigation.popBackStack(R.id.wordShooterSetupFragment, false)) {
+            val options = androidx.navigation.NavOptions.Builder().setPopUpTo(R.id.wordShooterFragment, true).build()
+            navigation.navigate(R.id.wordShooterSetupFragment, null, options)
+        }
     }
     private fun label(value: String,size: Int,color: Int,parent: LinearLayout): TextView=TextView(requireContext()).apply {
         text=value;textSize=size.toFloat();setTextColor(color);setPadding(dp(4),dp(6),dp(4),dp(6))

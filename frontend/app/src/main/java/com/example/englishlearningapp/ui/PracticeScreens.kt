@@ -32,6 +32,7 @@ class PracticeFragment : ScreenFragment() {
         section("Vừa chơi, vừa nhớ")
         tile("✦","Trò chơi","Bắn chữ • Phòng tuyến • Chơi và ôn từ",Palette.orange) { go(R.id.gamesFragment) }
         section("Thử thách Quiz")
+        button("Lịch sử Quiz", outlined=true) { go(R.id.quizHistoryFragment) }
         tile("🍎","Nhìn ảnh chọn từ","Ghép hình minh họa với từ tiếng Anh",Palette.green) { go(R.id.quizFragment,"mode" to "image") }
         tile("▦","Nhìn từ chọn ảnh","Chọn hình minh họa đúng với từ",Palette.purple) { go(R.id.quizFragment,"mode" to "word") }
         tile("♫","Nghe chọn đáp án","Luyện nghe bằng giọng đọc trên thiết bị",Palette.blue) { go(R.id.quizFragment,"mode" to "listen") }
@@ -280,6 +281,7 @@ class QuizResultFragment : ScreenFragment() {
         }
         button("Ôn tập bằng Flashcard",Palette.purple,outlined=true) { go(R.id.flashcardFragment) }
         button("Xem tiến độ học tập",outlined=true) { go(R.id.progressFragment) }
+        button("Lịch sử Quiz",outlined=true) { go(R.id.quizHistoryFragment) }
         val mistakes=arguments?.getStringArrayList("wrongIds")?.distinct() ?: emptyList()
         if (mistakes.isNotEmpty()) {
             section("Từ cần ôn lại")

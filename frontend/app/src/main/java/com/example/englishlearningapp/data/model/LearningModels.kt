@@ -60,6 +60,18 @@ data class QuizFeedbackDto(
     @SerializedName("correct_choice_key") val correctChoiceKey: String,
     val word: VocabularyDto
 )
+data class QuizHistoryEntryDto(
+    @SerializedName("attempt_id") val attemptId: Long,
+    @SerializedName("quiz_type") val quizType: String,
+    @SerializedName("correct_answers") val correctAnswers: Int,
+    @SerializedName("total_questions") val totalQuestions: Int,
+    @SerializedName("answered_count") val answeredCount: Int,
+    @SerializedName("finished_at") val finishedAt: String,
+    val completed: Boolean,
+)
+
+data class QuizHistoryDto(val items: List<QuizHistoryEntryDto>, @SerializedName("has_more") val hasMore: Boolean)
+
 data class QuizAttemptDto(
     @SerializedName("attempt_id") val attemptId: Long,
     @SerializedName("quiz_type") val quizType: String,

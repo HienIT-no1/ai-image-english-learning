@@ -158,6 +158,8 @@ Phiên bản hiện tại: `0007_reminders`. Lệnh upgrade chỉ áp dụng cá
 
 Seed thêm 4 từ mẫu, nghĩa, ví dụ và gắn chủ đề. Chạy lại không tạo trùng hoặc ghi đè nội dung từ đã có. Database dự án đã import có thể dùng kho từ sẵn có.
 
+Migration `0014_vocabulary_packs` tự nạp 10 chủ đề miễn phí, mỗi chủ đề có 30 từ hoặc cụm từ. Dữ liệu nằm trong `backend/migrations/versions/0014_vocabulary_packs.txt`. Mỗi mục có IPA, nghĩa tiếng Việt, định nghĩa tiếng Anh và ví dụ song ngữ. Các mục được xếp mức `INTERMEDIATE` trong LensLearn. Định nghĩa và ví dụ do dự án biên soạn. [Danh mục từ vựng B1 Cambridge English](https://www.cambridgeenglish.org/Images/506887-b1-preliminary-vocabulary-list.pdf)
+
 ### Bước 4 — Chạy backend
 
 Giữ terminal ở **backend**:

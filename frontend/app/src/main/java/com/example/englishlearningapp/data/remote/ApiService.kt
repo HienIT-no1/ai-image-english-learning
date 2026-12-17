@@ -134,6 +134,8 @@ interface ApiService {
     suspend fun startQuiz(@Body body: QuizStartRequest,@Header("Authorization") authorization: String): Response<QuizAttemptDto>
     @GET("quizzes/{id}")
     suspend fun getQuiz(@Path("id") id: Long,@Header("Authorization") authorization: String): Response<QuizAttemptDto>
+    @GET("quizzes/history")
+    suspend fun getQuizHistory(@Query("offset") offset: Int, @Header("Authorization") authorization: String): Response<QuizHistoryDto>
     @POST("quizzes/{id}/answers")
     suspend fun answerQuiz(@Path("id") id: Long,@Body body: QuizAnswerRequest,@Header("Authorization") authorization: String): Response<QuizAnswerResponse>
     @POST("quizzes/{id}/complete")

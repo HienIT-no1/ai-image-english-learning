@@ -1,11 +1,12 @@
 'use client';
 
-import {Suspense, useCallback, useEffect, useRef, useState} from 'react';
+import {Suspense, useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import Link from 'next/link';
 import {usePathname, useRouter} from 'next/navigation';
 import {LayoutDashboard, BookOpen, Layers, Sparkles, ChartNoAxesCombined, Camera, Gamepad2, UserRound, ShieldCheck, Bell, Search, Menu, X, LogOut, ChevronDown, CheckCircle2, AlertCircle, Flame, Compass} from 'lucide-react';
 import {api, ApiError} from '@/lib/api';
 import type {Collection, Learning, Profile, Topic, Word} from '@/lib/types';
+import {topicLocked} from '@/lib/payments';
 import {AppContext, ErrorNotice, Loading, RequireLogin, WordDetail} from './shared';
 import {HomePage, VocabularyPage, TopicsPage} from './vocabulary';
 import {AuthPage, ProfilePage, ProgressPage, NotificationsPage} from './account';
@@ -59,7 +60,16 @@ export default function LensLearnApp() {
     setLoadError([...new Set(errors)].join(' '));setLoading(false);
     if(session.status==='fulfilled')await refreshPrivate();
   },[refreshPrivate]);
-  useEffect(()=>{void refresh();return()=>{generation.current++;};},[refresh]);
+  const inVocabulary = pathname === '/tu-vung';
+  useEffect(() => {
+    void refresh();
+    if (inVocabulary) {
+      const revalidate = () => { if (!document.hidden) void refresh(); };
+      document.addEventListener('visibilitychange', revalidate);
+      return () => { document.removeEventListener('visibilitychange', revalidate); generation.current++; };
+    }
+    return () => { generation.current++; };
+  }, [inVocabulary, refresh]);
   useEffect(()=>{
     const expire=()=>{
       if(!userRef.current)return;
@@ -91,6 +101,17 @@ export default function LensLearnApp() {
     catch(e){notify((e as Error).message,'error');}
   };
   const closeDetail=useCallback(()=>setSelected(null),[]);
+  const catalogWords = useMemo(() => {
+    if (loadError) return [];
+    const accessible = new Set(topics.filter(topic => !topicLocked(topic)).map(topic => topic.topic_id));
+    return words.flatMap(word => {
+      const visibleTopics = word.topics.filter(topic => accessible.has(topic.topic_id));
+      return visibleTopics.length ? [{...word, topics: visibleTopics}] : [];
+    });
+  }, [loadError, topics, words]);
+  const detailWord = selected && inVocabulary
+    ? (loading ? undefined : catalogWords.find(word => word.vocabulary_id === selected.vocabulary_id))
+    : selected;
   const active=pathname==='/flashcard'||pathname==='/quiz'?'/luyen-tap':pathname;
   const currentLabel=navigation.find(n=>n.href===active)?.label||({'/ho-so':'Hồ sơ cá nhân','/quan-tri':'Quản trị','/dang-nhap':'Chào mừng trở lại','/dang-ky':'Bắt đầu hành trình','/thong-bao':'Thông báo'} as Record<string,string>)[pathname]||'LensLearn';
   const authPage=pathname==='/dang-nhap'||pathname==='/dang-ky';
@@ -100,7 +121,7 @@ export default function LensLearnApp() {
       <aside className={`sidebar ${menu?'is-open':''}`}>
         <Link href="/" className="brand"><span className="brand-mark"><BookOpen size={23}/><span/></span><span>Lens<span>Learn</span><small>SEE IT. LEARN IT.</small></span></Link>
         <div className="nav-caption">KHÔNG GIAN HỌC TẬP</div>
-        <nav aria-label="Điều hướng chính">{navigation.map(n=><Link key={n.href} href={n.href} className={`nav-item ${active===n.href?'active':''}`} aria-current={active===n.href?'page':undefined}><n.icon size={20}/><span>{n.label}</span>{n.href==='/tu-vung'&&words.length>0&&<small>{words.length}</small>}</Link>)}</nav>
+        <nav aria-label="Điều hướng chính">{navigation.map(n=><Link key={n.href} href={n.href} className={`nav-item ${active===n.href?'active':''}`} aria-current={active===n.href?'page':undefined}><n.icon size={20}/><span>{n.label}</span>{n.href==='/tu-vung'&&!loading&&catalogWords.length>0&&<small>{catalogWords.length}</small>}</Link>)}</nav>
         <div className="sidebar-bottom"><div className="sidebar-note"><Sparkles size={20}/><strong>Mỗi ngày, một bước tiến.</strong><p>Chỉ vài phút luyện tập cũng tạo nên khác biệt.</p><Link href="/luyen-tap">Bắt đầu học hôm nay</Link></div>
           {user?.role==='ADMIN'&&<Link className={`nav-item ${pathname==='/quan-tri'?'active':''}`} href="/quan-tri"><ShieldCheck size={19}/>Quản trị hệ thống</Link>}
           <Link className={`nav-item ${pathname==='/ho-so'?'active':''}`} href={user?'/ho-so':'/dang-nhap'}><UserRound size={19}/>{user?'Hồ sơ & cài đặt':'Đăng nhập tài khoản'}</Link>
@@ -118,7 +139,7 @@ export default function LensLearnApp() {
           {loadError&&<ErrorNotice message={loadError} retry={()=>void refresh()}/>}
           {privateError&&<ErrorNotice message={privateError} retry={()=>void refreshPrivate()}/>}
           {pathname==='/'&&<HomePage/>}
-          {pathname==='/tu-vung'&&<Suspense fallback={<Loading/>}><VocabularyPage key={user?.user_id ?? 'guest'}/></Suspense>}
+          {inVocabulary&&<Suspense fallback={<Loading/>}><VocabularyPage key={user?.user_id ?? 'guest'} words={catalogWords}/></Suspense>}
           {pathname==='/chu-de'&&<Suspense fallback={<Loading/>}><TopicsPage key={user?.user_id ?? 'guest'}/></Suspense>}
           {pathname==='/luyen-tap'&&<PracticePage/>}
           {pathname==='/flashcard'&&<RequireLogin><FlashcardPage key={user?.user_id}/></RequireLogin>}
@@ -133,7 +154,7 @@ export default function LensLearnApp() {
         </main><footer className="page-footer"><span>LensLearn</span> · Biến thế giới quanh bạn thành bài học. · <Link href="/nguon-du-lieu">Nguồn dữ liệu</Link></footer>
       </div>
     </div>
-    {selected&&<WordDetail word={selected} close={closeDetail}/>}
+    {detailWord&&<WordDetail word={detailWord} close={closeDetail}/>}
     {toast&&<div className={`toast ${toast.type}`} role={toast.type==='error'?'alert':'status'}>{toast.type==='error'?<AlertCircle size={20}/>:<CheckCircle2 size={20}/>}<span>{toast.message}</span><button aria-label="Đóng thông báo" onClick={()=>setToast(null)}><X size={16}/></button></div>}
   </AppContext.Provider>;
 }

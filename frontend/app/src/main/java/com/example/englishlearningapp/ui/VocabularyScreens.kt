@@ -2,6 +2,7 @@ package com.example.englishlearningapp.ui
 
 import android.os.Bundle
 import android.content.Context
+import android.content.res.ColorStateList
 import android.text.TextUtils
 import android.view.Gravity
 import android.view.View
@@ -23,8 +24,8 @@ class WordsFragment : ScreenFragment() {
     private var loading = true
     private var failure: String? = null
     private var loadJob: Job? = null
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
+    override fun onResume() {
+        super.onResume()
         load()
     }
     private fun load() {
@@ -57,13 +58,38 @@ class WordsFragment : ScreenFragment() {
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         query = state?.getString("query") ?: ""
-        filter = state?.getString("filter") ?: arguments?.getString("topic") ?: "saved"
+        filter = arguments?.getString("topic")
+            ?: state?.getString("filter")?.takeIf { it == "saved" || it == "all" }
+            ?: "saved"
         page = state?.getInt("page",1)?.coerceAtLeast(1) ?: 1
     }
     override fun onSaveInstanceState(state: Bundle) { super.onSaveInstanceState(state); state.putString("query",query); state.putString("filter",filter); state.putInt("page",page) }
     override fun render() {
+        val isLibrary = filter == "saved" || filter == "all"
         val topic = words.topics.firstOrNull { it.id == filter }
         header("BỘ SƯU TẬP CỦA BẠN",topic?.name ?: "Từ vựng", "Gom những khám phá nhỏ thành vốn từ của bạn.",topic != null)
+        if (isLibrary) {
+            val filters = row()
+            val options = listOf("saved" to "Đã lưu", "all" to "Tất cả")
+            options.forEachIndexed { index, (id, label) ->
+                val selected = filter == id
+                button(label, if (selected) Palette.blue else Palette.white, parent = filters, outlined = true) {
+                    if (filter != id) {
+                        filter = id
+                        page = 1
+                        hideKeyboard()
+                        load()
+                    }
+                }.apply {
+                    isSelected = selected
+                    backgroundTintList = ColorStateList.valueOf(if (selected) Palette.elevated else Palette.surface)
+                    strokeColor = ColorStateList.valueOf(if (selected) Palette.blue else Palette.line)
+                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                        if (index == 0) marginEnd = dp(4) else marginStart = dp(4)
+                    }
+                }
+            }
+        }
         if (loading) { notice("Đang tải từ vựng…"); return }
         if (topic?.isLocked == true) {
             text("VIP · ${displayPriceVnd(topic.priceVnd)}",16,Palette.orange,bold=true)
@@ -72,22 +98,6 @@ class WordsFragment : ScreenFragment() {
         }
         failure?.let { notice(it); button("Thử lại") { load() }; return }
         val search = field("Tìm từ tiếng Anh hoặc nghĩa tiếng Việt",query,viewId=R.id.input_word_search)
-        val chips = com.google.android.material.chip.ChipGroup(requireContext()).apply { isSingleSelection = true; isSelectionRequired = true }
-        content.addView(chips)
-        val options = listOf("saved" to "Đã lưu","all" to "Tất cả") + words.topics.map { it.id to if (it.isPaid) it.choiceLabel() else it.name }
-        options.forEach { (id,label) ->
-            val locked = words.topics.any { it.id == id && it.isLocked }
-            val chip = com.google.android.material.chip.Chip(requireContext()).apply {
-                text=label; isCheckable=!locked; isChecked=filter==id
-                setTextColor(Palette.white); chipBackgroundColor=android.content.res.ColorStateList.valueOf(if(filter==id) Palette.elevated else Palette.surface)
-                setOnClickListener {
-                    if (locked) go(R.id.topicCheckoutFragment,"topic" to id)
-                    else if (filter != id) { filter=id; page=1; hideKeyboard(); load() }
-                }
-            }
-            chips.addView(chip)
-        }
-        space(14)
         val list = column()
         fun showList() {
             list.removeAllViews()
@@ -98,8 +108,10 @@ class WordsFragment : ScreenFragment() {
             text(if(matches.isEmpty()) "0 từ vựng" else "${offset + 1}–${minOf(offset + pageSize,matches.size)} / ${matches.size} từ vựng",12,Palette.muted,parent=list)
             if(matches.isEmpty()) {
                 text("Chưa có từ phù hợp",22,bold=true,parent=list)
-                text("Thử từ khóa khác hoặc khám phá chủ đề để lưu thêm từ.",14,Palette.muted,parent=list)
-                button("Khám phá chủ đề",parent=list) { go(R.id.topicsFragment) }
+                when {
+                    query.isNotBlank() -> text("Thử từ khóa khác.", 14, Palette.muted, parent = list)
+                    filter == "saved" -> text("Mở mục Tất cả để tìm và lưu từ.", 14, Palette.muted, parent = list)
+                }
             } else {
                 matches.drop(offset).take(pageSize).forEach { wordRow(it,list) }
                 if(pageCount > 1) {
@@ -128,7 +140,7 @@ class WordsFragment : ScreenFragment() {
             val updated=it.toString()
             if(query != updated) { query=updated; page=1; showList() }
         }
-        button("Khám phá theo chủ đề",outlined=true) { go(R.id.topicsFragment) }
+        button("Khám phá theo chủ đề", outlined = true) { go(R.id.topicsFragment) }
     }
 }
 

@@ -141,12 +141,13 @@ function ShooterPage(){
   const arena=useRef<HTMLElement>(null);
   const {user,topics,refresh,refreshPrivate}=useApp();
   const [game,setGame]=useState<Game|null>(null),[source,setSource]=useState('RANDOM'),[topic,setTopic]=useState(''),[results,setResults]=useState<Outcome[]>([]),[input,setInput]=useState(''),[elapsed,setElapsed]=useState(0),[paused,setPaused]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[restoring,setRestoring]=useState(true);
-  const startKey=useRef<string|null>(null),resultsRef=useRef<Outcome[]>([]),gameRef=useRef<Game|null>(null),resolved=useRef(false),inputRef=useRef<HTMLInputElement>(null);
+  const [showSetup,setShowSetup]=useState(false);
+  const startRequest=useRef<{key:string;options:string}|null>(null),resultsRef=useRef<Outcome[]>([]),gameRef=useRef<Game|null>(null),resolved=useRef(false),inputRef=useRef<HTMLInputElement>(null);
   const storeKey=`lenslearn-shooter-${user?.user_id}`;const duration=15000;
   const reportError=useCallback((error:unknown)=>{
     if(needsTopicPurchase(error)){
       localStorage.removeItem(storeKey);
-      startKey.current=null;gameRef.current=null;
+      startRequest.current=null;gameRef.current=null;
       setGame(null);setSource('RANDOM');setTopic('');
       void refresh();
     }
@@ -156,15 +157,15 @@ function ShooterPage(){
   useEffect(()=>{
     let alive=true;
     const restore=async()=>{
-      try{const s=JSON.parse(localStorage.getItem(storeKey)||'null');if(s?.run_id){const g=await api<Game>(`games/word-shooter/${s.run_id}`);if(alive&&!g.completed){setGame(g);gameRef.current=g;if(g.round.round_id===s.round_id&&g.round.status==='PLAYING'){setResults(s.results||[]);resultsRef.current=s.results||[];setElapsed(Math.min(s.elapsed||0,duration));setInput(s.input||'');setPaused(true);}}else localStorage.removeItem(storeKey);}}
+      try{const s=JSON.parse(localStorage.getItem(storeKey)||'null');if(s?.run_id){const g=await api<Game>(`games/word-shooter/${s.run_id}`);if(alive&&!g.completed){setGame(g);gameRef.current=g;setSource(g.source);setTopic(g.topic_id ? String(g.topic_id) : '');setShowSetup(s.showSetup === true);if(g.round.round_id===s.round_id&&g.round.status==='PLAYING'){setResults(s.results||[]);resultsRef.current=s.results||[];setElapsed(Math.min(s.elapsed||0,duration));setInput(s.input||'');setPaused(true);}}else localStorage.removeItem(storeKey);}}
       catch(e){if(alive)reportError(e);}finally{if(alive)setRestoring(false);}
     };void restore();return()=>{alive=false;};
   },[storeKey,reportError]);
   useEffect(()=>{
     if(!game)return;
     if(game.completed){localStorage.removeItem(storeKey);return;}
-    localStorage.setItem(storeKey,JSON.stringify({run_id:game.run_id,round_id:game.round.round_id,results,elapsed,input}));
-  },[game,results,elapsed,input,storeKey]);
+    localStorage.setItem(storeKey,JSON.stringify({run_id:game.run_id,round_id:game.round.round_id,results,elapsed,input,showSetup}));
+  },[game,results,elapsed,input,showSetup,storeKey]);
   const misses=results.filter(r=>r.outcome==='MISSED').length;
   const roundDone=!!game&&(results.length>=game.round.words.length||misses>=4);
   const target=game?.round.words[results.length];
@@ -204,9 +205,14 @@ function ShooterPage(){
   useEffect(()=>{if(elapsed>=duration&&!paused)resolve('MISSED');},[elapsed,paused,resolve]);
   useEffect(()=>{const change=()=>{if(document.hidden)setPaused(true);};document.addEventListener('visibilitychange',change);return()=>document.removeEventListener('visibilitychange',change);},[]);
   const start=async()=>{
-    if(busy)return;setBusy(true);setError('');const key=startKey.current??crypto.randomUUID();startKey.current=key;
-    try{const g=await api<Game>('games/word-shooter',{method:'POST',body:JSON.stringify({client_session_id:key,source,...(source==='TOPIC'?{topic_id:Number(topic)}:{})})});setGame(g);gameRef.current=g;setResults([]);resultsRef.current=[];setElapsed(0);setInput('');setPaused(false);startKey.current=null;}
-    catch(e){if(e instanceof ApiError&&e.status<500)startKey.current=null;reportError(e);}finally{setBusy(false);}
+    if(busy)return;
+    setBusy(true);setError('');
+    const options = source === 'TOPIC' ? {source,topic_id:Number(topic)} : {source};
+    const optionKey = JSON.stringify(options);
+    const key = startRequest.current?.options === optionKey ? startRequest.current.key : crypto.randomUUID();
+    startRequest.current = {key, options:optionKey};
+    try{const g=await api<Game>('games/word-shooter',{method:'POST',body:JSON.stringify({client_session_id:key,...options})});setGame(g);gameRef.current=g;setResults([]);resultsRef.current=[];setElapsed(0);setInput('');setPaused(false);setShowSetup(false);startRequest.current=null;}
+    catch(e){if(e instanceof ApiError&&e.status<500)startRequest.current=null;reportError(e);}finally{setBusy(false);}
   };
   const finish=async()=>{
     if(!game||busy)return;setBusy(true);setError('');
@@ -219,9 +225,10 @@ function ShooterPage(){
     catch(e){reportError(e);}finally{setBusy(false);}
   };
   if(restoring)return <Loading text="Đang khôi phục màn chơi…"/>;
-  return <><PageHeading eyebrow="PLAY. TYPE. REMEMBER." title="Bắn chữ — chạm tới từ mới" description="Gõ đúng từ trước khi nó chạm đáy. Mỗi từ là một cơ hội ghi nhớ." action={game&&game.round.status==='PLAYING'&&!roundDone?<button className="button secondary" onClick={()=>setPaused(p=>!p)}>{paused?<Play size={18}/>:<Pause size={18}/>} {paused?'Tiếp tục':'Tạm dừng'}</button>:undefined}/>
+  return <>{game&&!showSetup&&<div className="admin-tabs"><button type="button" className="button secondary" disabled={busy} onClick={()=>{setPaused(true);setShowSetup(true);setError('');}}>‹ Quay lại chọn chế độ</button></div>}
+    <PageHeading eyebrow="PLAY. TYPE. REMEMBER." title="Bắn chữ — chạm tới từ mới" description="Gõ đúng từ trước khi nó chạm đáy. Mỗi từ là một cơ hội ghi nhớ." action={game&&!showSetup&&game.round.status==='PLAYING'&&!roundDone?<button className="button secondary" onClick={()=>setPaused(p=>!p)}>{paused?<Play size={18}/>:<Pause size={18}/>} {paused?'Tiếp tục':'Tạm dừng'}</button>:undefined}/>
     <ErrorNotice message={error}/>
-    {!game?<section className="panel game-intro"><div className="game-intro-art"><Keyboard size={64}/><span>Aa</span></div><h2>Một bàn phím. Một thử thách mới.</h2><p>Gõ chính xác từ đang rơi. Từ trả lời đúng và kết quả màn chơi được lưu vào tiến độ học của bạn.</p><div className="game-setup"><label>Nguồn từ<select value={source} disabled={busy||!!startKey.current} onChange={e=>setSource(e.target.value)}><option value="RANDOM">Ngẫu nhiên theo trình độ</option><option value="TOPIC">Theo chủ đề</option><option value="SAVED">Từ đã lưu</option><option value="DIFFICULT">Từ hay sai</option><option value="REVIEW">Ôn tập cá nhân</option></select></label>{source==='TOPIC'&&<label>Chủ đề<select value={topic} disabled={busy||!!startKey.current} onChange={e=>setTopic(e.target.value)}><option value="">Chọn một chủ đề</option>{topics.map(t=><option value={t.topic_id} key={t.topic_id} disabled={topicLocked(t)}>{t.symbol} {t.name}{topicLocked(t)?' · VIP chưa mở':''}</option>)}</select></label>}</div><button className="button primary" disabled={busy||(source==='TOPIC'&&!topic)} onClick={()=>void start()}>{busy?<LoaderCircle className="spin" size={18}/>:<Play size={18}/>}Bắt đầu chơi</button><small className="muted">20 từ mỗi màn · 4 lần bỏ lỡ kết thúc màn · Có thể tạm dừng</small></section>
+    {(!game||showSetup)?<section className="panel game-intro"><div className="game-intro-art"><Keyboard size={64}/><span>Aa</span></div><h2>Một bàn phím. Một thử thách mới.</h2><p>Gõ chính xác từ đang rơi. Từ trả lời đúng và kết quả màn chơi được lưu vào tiến độ học của bạn.</p><div className="game-setup"><label>Nguồn từ<select value={source} disabled={busy} onChange={e=>setSource(e.target.value)}><option value="RANDOM">Ngẫu nhiên theo trình độ</option><option value="TOPIC">Theo chủ đề</option><option value="SAVED">Từ đã lưu</option><option value="DIFFICULT">Từ hay sai</option><option value="REVIEW">Ôn tập cá nhân</option></select></label>{source==='TOPIC'&&<label>Chủ đề<select value={topic} disabled={busy} onChange={e=>setTopic(e.target.value)}><option value="">Chọn một chủ đề</option>{topics.map(t=><option value={t.topic_id} key={t.topic_id} disabled={topicLocked(t)}>{t.symbol} {t.name}{topicLocked(t)?' · VIP chưa mở':''}</option>)}</select></label>}</div><button className="button primary" disabled={busy||(source==='TOPIC'&&!topic)} onClick={()=>void start()}>{busy?<LoaderCircle className="spin" size={18}/>:<Play size={18}/>}{game&&!game.completed?"Bắt đầu lượt mới":"Bắt đầu chơi"}</button>{game&&!game.completed&&<button className="button secondary" disabled={busy} onClick={()=>{setShowSetup(false);setPaused(false);}}>Tiếp tục lượt trước</button>}<small className="muted">20 từ mỗi màn · 4 lần bỏ lỡ kết thúc màn · Có thể tạm dừng</small></section>
     :game.completed?<div className="completion panel"><div className="completion-icon"><Trophy size={48}/></div><h1>Hoàn thành chặng chơi!</h1><div className="quiz-result-score">{game.total_score}<span>điểm</span></div><p>Mỗi từ đã gõ là một bước tiến mới.</p><div className="completion-actions"><button className="button primary" onClick={()=>{setGame(null);localStorage.removeItem(storeKey);}}>Chọn chặng mới</button><Link href="/tien-do" className="button secondary">Xem tiến độ</Link></div></div>
     :game.round.status!=='PLAYING'?<div className="completion panel"><div className="completion-icon">{game.round.status==='PASSED'?<Trophy size={48}/>:<RotateCcw size={48}/>}</div><h1>{game.round.status==='PASSED'?'Màn chơi hoàn thành!':'Cùng thử lại nhé!'}</h1><div className="quiz-result-score">{game.round.score}<span>điểm</span></div><p>{game.round.correct_count} từ đúng · {game.round.missed_count} từ bỏ lỡ · Combo cao nhất {game.round.max_combo}</p><button className="button primary" disabled={busy} onClick={()=>void next()}>{busy?<LoaderCircle className="spin" size={18}/>:<Play size={18}/>} {game.round.status==='PASSED'?'Tiếp tục chặng chơi':'Chơi lại màn này'}</button></div>
     :<section ref={arena} className="game-arena"><div className="game-hud"><span>MÀN <strong>{game.round.stage}</strong></span><span>{results.length} / {game.round.words.length} từ</span><span className="game-lives" aria-label={`Còn ${4-misses} lượt bỏ lỡ`}>{[0,1,2,3].map(i=><Heart key={i} size={20} fill={i<4-misses?'currentColor':'none'} className={i<4-misses?'':'lost'}/>)}</span></div>

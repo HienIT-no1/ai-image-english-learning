@@ -107,13 +107,15 @@ class WordRepository(private val api: ApiService? = null, private val store: Lea
             filter in topicWords -> readable(topicWords.getValue(filter))
             else -> words
         }
+        val accessibleTopics = cachedTopics.filterNot { it.isLocked }.map { it.id }.toSet()
         return source.filter { word ->
             val inGroup = when (filter) {
                 "all" -> true
                 "saved" -> word.id in saved
                 else -> filter in word.topicIds
             }
-            inGroup && (normalize(word.english).contains(keyword) || normalize(word.meaning).contains(keyword))
+            inGroup && word.topicIds.any { it in accessibleTopics } &&
+                (normalize(word.english).contains(keyword) || normalize(word.meaning).contains(keyword))
         }
     }
 

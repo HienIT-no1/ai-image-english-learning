@@ -2,7 +2,7 @@
 export function allowedPath(path) {
   if (/^ai\/history(?:\/(?:[1-9]\d*|words))?$/.test(path)) return true;
   if (paymentMethod(path)) return true;
-  return /^(health|auth\/(login|register|logout|session)|users\/me|vocabularies(?:\/\d+)?|topics(?:\/\d+\/vocabularies)?|collections\/me(?:\/words\/\d+)?|learning\/me(?:\/(reviews|due))?|quizzes(?:\/\d+(?:\/(answers|complete|abort))?)?|notifications(?:\/(read-all|reminders|\d+\/read))?|ai\/detect\/(realtime|capture)|games\/word-(?:shooter|defense)(?:\/\d+(?:\/rounds\/\d+\/(?:finish|next)|\/complete)?)?|admin\/(?:summary|users(?:\/\d+(?:\/lock)?)?|topics(?:\/\d+)?|vocabularies(?:\/\d+)?|quizzes(?:\/(?:summary|\d+))?|analytics\/(?:learning|games)))$/.test(path);
+  return /^(health|auth\/(login|register|logout|session)|users\/me|vocabularies(?:\/\d+)?|topics(?:\/\d+\/vocabularies)?|collections\/me(?:\/words\/\d+)?|learning\/me(?:\/(reviews|due))?|quizzes(?:\/(?:history|\d+(?:\/(answers|complete|abort))?))?|notifications(?:\/(read-all|reminders|\d+\/read))?|ai\/detect\/(realtime|capture)|games\/word-(?:shooter|defense)(?:\/\d+(?:\/rounds\/\d+\/(?:finish|next)|\/complete)?)?|admin\/(?:summary|users(?:\/\d+(?:\/lock)?)?|topics(?:\/\d+)?|vocabularies(?:\/\d+)?|quizzes(?:\/(?:summary|\d+))?|analytics\/(?:learning|games)))$/.test(path);
 }
 export function paymentMethod(path) {
   if (path === 'payments/orders') return 'POST';

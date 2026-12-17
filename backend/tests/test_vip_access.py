@@ -64,6 +64,8 @@ def test_vip_pricing_and_purchase_isolation(api):
                      {"u": buyer_id, "t": topic_id, "o": order_id})
     assert topic(buyer_headers)["has_access"]
     assert client.get(path, headers=buyer_headers).json()[0]["vocabulary_id"] == cat
+    assert [word["vocabulary_id"] for word in client.get("/vocabularies", headers=buyer_headers).json()] == [cat]
+    assert client.get("/vocabularies", headers=other_headers).json() == []
     assert client.get(f"/vocabularies/{cat}", headers=buyer_headers).status_code == 200
     assert client.put(f"/collections/me/words/{cat}", headers=buyer_headers).status_code == 200
     assert client.get("/learning/me/due", headers=buyer_headers).json()[0]["vocabulary_id"] == cat
@@ -112,3 +114,4 @@ def test_preexisting_collection_quiz_and_game_respect_current_access(api):
     assert client.get(f"/games/word-defense/{game['run_id']}", headers=learner).status_code == 403
     assert client.get(f"/vocabularies/{free}", headers=learner).json()["relations"] == []
     assert client.get(f"/vocabularies/{cat}", headers=admin_headers).status_code == 200
+    assert cat not in {word["vocabulary_id"] for word in client.get("/vocabularies", headers=learner).json()}

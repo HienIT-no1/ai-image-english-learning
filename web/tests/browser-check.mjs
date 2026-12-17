@@ -206,6 +206,15 @@ try {
   await page.locator('.game-setup select').first().selectOption('SAVED');
   await page.getByRole('button',{name:'Bắt đầu chơi',exact:true}).click();
   await page.locator('.falling-word').waitFor();
+  const firstTarget = await page.locator('.falling-word strong').innerText();
+  await page.getByRole('button',{name:/Quay lại chọn chế độ/}).click();
+  await page.getByLabel('Nguồn từ',{exact:true}).selectOption('RANDOM');
+  assert.equal(await page.locator('.game-arena').count(),0);
+  await page.getByRole('button',{name:'Tiếp tục lượt trước',exact:true}).click();
+  await page.locator('.game-arena').waitFor();
+  const resume = page.getByRole('button',{name:'Tiếp tục chơi',exact:true});
+  if (await resume.isVisible()) await resume.click();
+  assert.equal(await page.locator('.falling-word strong').innerText(),firstTarget);
   for(let i=0;i<2;i++){
     const word=await page.locator('.falling-word strong').innerText();
     await page.getByLabel('Gõ từ đang rơi',{exact:true}).fill(word);

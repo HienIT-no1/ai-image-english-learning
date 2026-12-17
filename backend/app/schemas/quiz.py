@@ -1,4 +1,5 @@
 from typing import Literal
+from datetime import datetime
 from uuid import UUID
 from pydantic import BaseModel,Field,ConfigDict
 from app.schemas.vocabulary import VocabularyResponse
@@ -39,3 +40,18 @@ class QuizResponse(BaseModel):
 class AnswerResponse(BaseModel):
     feedback: QuizFeedback
     progress: LearningSummary
+
+
+class QuizHistoryEntry(BaseModel):
+    attempt_id: int
+    quiz_type: str
+    total_questions: int
+    correct_answers: int
+    answered_count: int
+    finished_at: datetime
+    completed: bool
+
+
+class QuizHistoryPage(BaseModel):
+    items: list[QuizHistoryEntry]
+    has_more: bool

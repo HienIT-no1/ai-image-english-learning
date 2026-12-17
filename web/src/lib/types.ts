@@ -55,5 +55,6 @@ export type DetectionResult = {
 };
 export type Notice = { notification_id: number; title: string; body: string; created_at: string; read_at: string | null };
 export type Game = { run_id: number; completed: boolean; total_score: number; remaining_count: number; pool_count: number;
+  source: string; topic_id: number | null;
   round: { round_id: number; stage: number; words: Word[]; status: string; correct_count: number;
     missed_count: number; max_combo: number; score: number } };

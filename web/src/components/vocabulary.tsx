@@ -6,6 +6,7 @@ import {useSearchParams} from 'next/navigation';
 import {Search, Bookmark, BookOpen, Flame, Target, Layers, Headphones, Camera, Sparkles, ChevronLeft, ChevronRight, Check, Compass, SlidersHorizontal, X} from 'lucide-react';
 import {normalize,meaning} from '@/lib/api';
 import {orderReference,topicLocked} from '@/lib/payments';
+import type {Word} from '@/lib/types';
 import {AudioButton,Empty,Loading,PageHeading,ProgressRing,SaveButton,useApp,WordRow} from './shared';
 import {TopicBadge,TopicPayment} from './topic-payment';
 
@@ -36,12 +37,15 @@ export function HomePage(){
   </div>;
 }
 
-export function VocabularyPage(){
-  const {words,topics,collection,loading,loadError,user}=useApp();
+export function VocabularyPage({words}:{words:Word[]}){
+  const {topics,collection,loading,loadError,user}=useApp();
   const params=useSearchParams(),initialTopic=params.get('topic')||'all',initialSaved=params.get('saved')==='1';
   const [query,setQuery]=useState(''),[topic,setTopic]=useState(initialTopic),[savedOnly,setSavedOnly]=useState(initialSaved),[page,setPage]=useState(1),[sort,setSort]=useState('source');
   useEffect(()=>{setTopic(initialTopic);setSavedOnly(initialSaved);},[initialTopic,initialSaved]);
-  const saved=useMemo(()=>new Set(collection?.words.map(w=>w.vocabulary_id)||[]),[collection]);
+  const saved=useMemo(()=>{
+    const visibleIds = new Set(words.map(word => word.vocabulary_id));
+    return new Set(collection?.words.map(word => word.vocabulary_id).filter(id => visibleIds.has(id)));
+  },[collection,words]);
   const selectedTopic=topics.find(t=>String(t.topic_id)===topic);
   const locked=selectedTopic && topicLocked(selectedTopic);
   const matches=useMemo(()=>{

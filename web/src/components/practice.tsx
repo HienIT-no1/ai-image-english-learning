@@ -8,6 +8,12 @@ import {api,meaning,needsTopicPurchase,speak} from '@/lib/api';
 import type {Learning,Quiz,QuizFeedback,QuizType,Word} from '@/lib/types';
 import {AudioButton,Empty,ErrorNotice,Loading,PageHeading,safeImageUrl,useApp} from './shared';
 
+type QuizHistoryEntry = {
+  attempt_id: number; quiz_type: QuizType; total_questions: number; correct_answers: number;
+  answered_count: number; finished_at: string; completed: boolean;
+};
+type QuizHistoryData = {items: QuizHistoryEntry[]; has_more: boolean};
+
 const quizModes:{type:QuizType;label:string;description:string;icon:typeof Layers}[]=[
   {type:'MIXED',label:'Thử thách tổng hợp',description:'Đa dạng cách hỏi, củng cố cả nghe và ghi nhớ.',icon:Sparkles},
   {type:'IMAGE_TO_WORD',label:'Từ nghĩa đến từ',description:'Đọc nghĩa tiếng Việt và chọn từ tiếng Anh.',icon:ListChecks},
@@ -19,8 +25,51 @@ export function PracticePage(){
   const {collection,learning}=useApp();
   return <><PageHeading eyebrow="PRACTICE MAKES PROGRESS" title="Học theo cách của bạn" description="Lật một thẻ, trả lời một câu. Mỗi lần luyện tập là một bước tiến."/>
     <div className="practice-feature-grid"><Link href="/flashcard" className="practice-feature green-feature"><Layers size={42}/><span className="eyebrow">FLASHCARD</span><h2>Lật thẻ. Ghi nhớ.<br/>Tự tin hơn.</h2><p>Ôn {collection?.words.length??0} từ trong bộ sưu tập. Tự đánh giá để hệ thống lên lịch ôn phù hợp.</p><span className="button white">Bắt đầu Flashcard</span></Link><Link href="/flashcard?source=due" className="practice-feature purple-feature"><Clock3 size={42}/><span className="eyebrow">ĐÚNG LÚC, ĐÚNG TỪ</span><h2>Ôn lại hôm nay,<br/>nhớ lâu ngày mai.</h2><p>{learning?.due_count??0} từ đến hạn ôn. Dành vài phút củng cố những điều bạn đã học.</p><span className="button white">Ôn từ đến hạn</span></Link></div>
-    <div className="section-heading section-spaced"><div><h2>Chọn một thử thách Quiz</h2><p>Đáp án và kết quả được chấm, lưu trên hệ thống.</p></div><span className="tag">5 cách luyện tập</span></div>
+    <div className="section-heading section-spaced"><h2>Chọn một thử thách Quiz</h2><Link href="/quiz?history=1" className="button secondary">Lịch sử Quiz</Link></div>
     <div className="quiz-modes">{quizModes.map((m,i)=><Link className={`panel quiz-mode tone-${i%4}`} href={`/quiz?type=${m.type}`} key={m.type}><span className="stat-icon purple"><m.icon size={26}/></span><h3>{m.label}</h3><p>{m.description}</p><span className="text-link">Bắt đầu luyện tập</span></Link>)}</div>
+  </>;
+}
+
+function QuizMistakes({quiz}: {quiz: Quiz}) {
+  const mistakes = quiz.answers.filter(answer => !answer.is_correct);
+  const count = quiz.completed ? quiz.total_questions : quiz.answered_count;
+  return <section className="panel quiz-question"><h2>Từ trả lời sai</h2>
+    {mistakes.length === 0 ? <p>{count === quiz.correct_answers ? 'Bạn không có câu trả lời sai.' : 'Không có chi tiết câu sai để hiển thị.'}</p> : <ul>{mistakes.map(answer =>
+      <li key={answer.question_id}><strong>{answer.word.word}</strong> · {meaning(answer.word)}
+        <p>Đáp án đúng · {answer.correct_answer}</p><AudioButton text={answer.word.word}/></li>)}</ul>}
+  </section>;
+}
+
+function QuizHistory({back}: {back: () => void}) {
+  const [offset,setOffset] = useState(0), [selected,setSelected] = useState<number|null>(null);
+  const [page,setPage] = useState<QuizHistoryData|null>(null), [quiz,setQuiz] = useState<Quiz|null>(null);
+  const [error,setError] = useState(''), [retry,setRetry] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    setError(''); setQuiz(null); setPage(null);
+    const options = {signal: controller.signal};
+    const request = selected === null
+      ? api<QuizHistoryData>(`quizzes/history?offset=${offset}&limit=20`,options).then(setPage)
+      : api<Quiz>(`quizzes/${selected}`,options).then(setQuiz);
+    void request.catch((error: Error) => { if (!controller.signal.aborted) setError(error.message); });
+    return () => controller.abort();
+  }, [offset,selected,retry]);
+  return <><PageHeading eyebrow="QUIZ" title="Lịch sử Quiz" description="" action={<button className="button secondary" onClick={selected === null ? back : () => setSelected(null)}>{selected === null ? 'Quay lại Quiz' : 'Về lịch sử'}</button>}/>
+    <ErrorNotice message={error} retry={()=>setRetry(value=>value+1)}/>
+    {!page&&!quiz&&!error&&<Loading/>}
+    {quiz&&<><p>{quiz.completed ? 'Hoàn thành' : 'Đã dừng'} · Đúng {quiz.correct_answers}/{quiz.completed ? quiz.total_questions : quiz.answered_count} câu</p><QuizMistakes quiz={quiz}/></>}
+    {page&&<section className="panel quiz-question">
+      {page.items.length === 0 && <p>Chưa có lượt Quiz đã hoàn thành hoặc đã dừng.</p>}
+      {page.items.map(item=><div className="section-heading" key={item.attempt_id}>
+        <div><strong>{quizModes.find(mode=>mode.type===item.quiz_type)?.label ?? 'Quiz'}</strong>
+          <p>{new Date(item.finished_at).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})} · {item.completed ? 'Hoàn thành' : 'Đã dừng'} · Đúng {item.correct_answers}/{item.completed ? item.total_questions : item.answered_count} câu</p></div>
+        <button className="button secondary" onClick={()=>setSelected(item.attempt_id)}>Xem kết quả</button>
+      </div>)}
+      {(offset>0||page.has_more)&&<div className="completion-actions">
+        <button className="button secondary" disabled={offset===0} onClick={()=>setOffset(offset-20)}>Trang trước</button>
+        <button className="button secondary" disabled={!page.has_more} onClick={()=>setOffset(offset+20)}>Trang sau</button>
+      </div>}
+    </section>}
   </>;
 }
 
@@ -98,6 +147,7 @@ export function QuizPage(){
   const [type,setType]=useState<QuizType>('MIXED'),[count,setCount]=useState(8),[quiz,setQuiz]=useState<Quiz|null>(null),[feedback,setFeedback]=useState<QuizFeedback|null>(null),[answer,setAnswer]=useState(''),[busy,setBusy]=useState(false),[restoring,setRestoring]=useState(true),[error,setError]=useState('');
   const pendingStart=useRef<{type:QuizType;count:number;key:string}|null>(null),pendingAnswer=useRef<{question_id:string;answer:string}|null>(null);
   const storageKey=`lenslearn-quiz-${user?.user_id}`;
+  const [showHistory,setShowHistory]=useState(false);
   const reportError=useCallback((error:unknown)=>{
     if(needsTopicPurchase(error)){
       localStorage.removeItem(storageKey);
@@ -108,6 +158,7 @@ export function QuizPage(){
     setError((error as Error).message);
   },[storageKey,refresh]);
   useEffect(()=>{
+    setShowHistory(new URLSearchParams(window.location.search).get('history') === '1');
     const kind=new URLSearchParams(window.location.search).get('type') as QuizType;
     if(quizModes.some(m=>m.type===kind))setType(kind);
     let alive=true;
@@ -150,9 +201,10 @@ export function QuizPage(){
     if(!quiz||busy)return;if(!window.confirm('Dừng bài Quiz này? Các câu đã trả lời vẫn được lưu.'))return;
     setBusy(true);try{await api(`quizzes/${quiz.attempt_id}/abort`,{method:'POST'});localStorage.removeItem(storageKey);setQuiz(null);setFeedback(null);pendingAnswer.current=null;setAnswer('');await refreshPrivate();}catch(e){reportError(e);}finally{setBusy(false);}
   };
+  if(showHistory)return <QuizHistory back={()=>setShowHistory(false)}/>;
   if(restoring)return <Loading text="Đang kiểm tra bài Quiz đang học…"/>;
-  if(quiz?.completed)return <div className="completion panel"><div className="completion-icon"><Trophy size={48}/></div><div className="eyebrow">THÊM MỘT BƯỚC TIẾN MỚI</div><h1>Bạn đã hoàn thành thử thách!</h1><div className="quiz-result-score">{quiz.correct_answers}<span> / {quiz.total_questions}</span></div><p>{quiz.correct_answers===quiz.total_questions?'Tuyệt vời! Bạn đã trả lời đúng tất cả.':'Mỗi câu hỏi là một cơ hội để ghi nhớ thêm.'}</p><div className="completion-actions"><button className="button primary" onClick={()=>{setQuiz(null);setError('');setAnswer('');}}>Luyện thêm một bài</button><Link className="button secondary" href="/tien-do">Xem tiến độ</Link></div></div>;
-  if(!quiz)return <><PageHeading eyebrow="A LITTLE CHALLENGE, A LITTLE GROWTH" title="Sẵn sàng cho một thử thách?" description="Chọn cách luyện tập và số câu phù hợp với bạn."/><ErrorNotice message={error} retry={pendingStart.current?()=>void start():undefined}/><div className="quiz-selection panel"><div className="quiz-choice-grid">{quizModes.map(m=><button disabled={busy||!!pendingStart.current} aria-pressed={type===m.type} className={`quiz-choice ${type===m.type?'selected':''}`} key={m.type} onClick={()=>setType(m.type)}><m.icon size={25}/><div><h3>{m.label}</h3><p>{m.description}</p></div>{type===m.type&&<Check size={19}/>}</button>)}</div><div className="quiz-start-row"><label>Số câu hỏi<select value={count} disabled={busy||!!pendingStart.current} onChange={e=>setCount(Number(e.target.value))}>{[4,8,12,20].map(n=><option value={n} key={n}>{n} câu</option>)}</select></label><button className="button primary" disabled={busy} onClick={()=>void start()}>{busy?<LoaderCircle className="spin" size={18}/>:<Sparkles size={18}/>}Bắt đầu Quiz</button></div><p className="muted">Bài luyện ưu tiên từ đã lưu và dùng những từ có nghĩa trong kho.</p></div></>;
+  if(quiz?.completed)return <><div className="completion panel"><div className="completion-icon"><Trophy size={48}/></div><div className="eyebrow">THÊM MỘT BƯỚC TIẾN MỚI</div><h1>Bạn đã hoàn thành thử thách!</h1><div className="quiz-result-score">{quiz.correct_answers}<span> / {quiz.total_questions}</span></div><p>{quiz.correct_answers===quiz.total_questions?'Tuyệt vời! Bạn đã trả lời đúng tất cả.':'Mỗi câu hỏi là một cơ hội để ghi nhớ thêm.'}</p><div className="completion-actions"><button className="button primary" onClick={()=>{setQuiz(null);setError('');setAnswer('');}}>Luyện thêm một bài</button><button className="button secondary" onClick={()=>setShowHistory(true)}>Lịch sử Quiz</button><Link className="button secondary" href="/tien-do">Xem tiến độ</Link></div></div><QuizMistakes quiz={quiz}/></>;
+  if(!quiz)return <><PageHeading eyebrow="A LITTLE CHALLENGE, A LITTLE GROWTH" title="Sẵn sàng cho một thử thách?" description="Chọn cách luyện tập và số câu phù hợp với bạn." action={<button className="button secondary" onClick={()=>setShowHistory(true)}>Lịch sử Quiz</button>}/><ErrorNotice message={error} retry={pendingStart.current?()=>void start():undefined}/><div className="quiz-selection panel"><div className="quiz-choice-grid">{quizModes.map(m=><button disabled={busy||!!pendingStart.current} aria-pressed={type===m.type} className={`quiz-choice ${type===m.type?'selected':''}`} key={m.type} onClick={()=>setType(m.type)}><m.icon size={25}/><div><h3>{m.label}</h3><p>{m.description}</p></div>{type===m.type&&<Check size={19}/>}</button>)}</div><div className="quiz-start-row"><label>Số câu hỏi<select value={count} disabled={busy||!!pendingStart.current} onChange={e=>setCount(Number(e.target.value))}>{[4,8,12,20].map(n=><option value={n} key={n}>{n} câu</option>)}</select></label><button className="button primary" disabled={busy} onClick={()=>void start()}>{busy?<LoaderCircle className="spin" size={18}/>:<Sparkles size={18}/>}Bắt đầu Quiz</button></div><p className="muted">Bài luyện ưu tiên từ đã lưu và dùng những từ có nghĩa trong kho.</p></div></>;
   if(!question)return <div className="panel completion"><h2>Bạn đã trả lời hết các câu hỏi.</h2><ErrorNotice message={error}/><button className="button primary" disabled={busy} onClick={()=>void next()}>Hoàn thành bài Quiz</button></div>;
   const isListening=question.question_type==='LISTENING',fill=question.question_type==='FILL_BLANK',englishToMeaning=question.question_type==='WORD_TO_IMAGE';
   return <><PageHeading eyebrow="FOCUS ON ONE WORD" title="Thử thách từ vựng" description={quizModes.find(m=>m.type===quiz.quiz_type)?.label||'Quiz'} action={<button className="button small secondary" disabled={busy} onClick={()=>void abort()}>Dừng bài</button>}/>

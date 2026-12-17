@@ -22,7 +22,8 @@ def isolated_db():
         c.execute(text(f'CREATE DATABASE "{name}"'))
     test_url = url.set(database=name)
     engine = create_engine(test_url)
-    def migrate(target="head"):
+    # Functional fixtures seed their own small catalog. Test the bundled catalog explicitly at head.
+    def migrate(target="0013_payment_status_lookup"):
         env = dict(os.environ, DATABASE_URL=test_url.render_as_string(hide_password=False))
         result = subprocess.run([sys.executable, "-m", "alembic", "upgrade", target],
             env=env, cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True)
@@ -51,6 +52,33 @@ def test_fresh_database_and_repeated_upgrade(isolated_db):
         assert c.execute(text("SELECT count(*) FROM topics")).scalar_one() == 6
         assert c.execute(text("SELECT word FROM vocabularies WHERE vocabulary_id=:id"), {"id": ident}).scalar_one() == "cat"
         assert c.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0013_payment_status_lookup"
+
+
+def test_vocabulary_pack_migration_keeps_existing_entries_and_imports_complete_packs(isolated_db):
+    engine, migrate = isolated_db
+    migrate()
+    with engine.begin() as c:
+        airport_id = c.scalar(text("INSERT INTO vocabularies (word, level) VALUES ('Airport', 'BEGINNER') RETURNING vocabulary_id"))
+        c.execute(text("INSERT INTO vocabulary_meanings (vocabulary_id, meaning_vi) VALUES (:id, 'sân bay')"), {"id": airport_id})
+    migrate("head")
+    migrate("head")
+    with engine.connect() as c:
+        counts = c.execute(text("""
+            SELECT t.slug, count(*) FROM topics t JOIN vocabulary_topics vt USING (topic_id)
+            WHERE t.slug LIKE 'pack-%' AND NOT t.is_paid GROUP BY t.slug
+        """)).all()
+        assert len(counts) == 10 and {count for _, count in counts} == {30}
+        assert c.scalar(text("SELECT count(*) FROM vocabularies")) == 300
+        assert c.scalar(text("SELECT vocabulary_id FROM vocabularies WHERE word = 'Airport'")) == airport_id
+        assert c.scalar(text("SELECT level FROM vocabularies WHERE vocabulary_id = :id"), {"id": airport_id}) == "BEGINNER"
+        assert c.scalar(text("""
+            SELECT count(*) FROM vocabularies v WHERE v.ipa IS NOT NULL AND v.part_of_speech IS NOT NULL
+              AND v.level IS NOT NULL AND EXISTS (
+                SELECT 1 FROM vocabulary_meanings m WHERE m.vocabulary_id = v.vocabulary_id AND m.definition_en IS NOT NULL
+              ) AND EXISTS (
+                SELECT 1 FROM vocabulary_examples e WHERE e.vocabulary_id = v.vocabulary_id AND e.sentence_vi IS NOT NULL
+              )
+        """)) == 300
 
 def test_adopt_legacy_data_and_api(isolated_db):
     engine, migrate = isolated_db

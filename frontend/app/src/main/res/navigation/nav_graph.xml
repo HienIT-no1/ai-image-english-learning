@@ -17,6 +17,7 @@
  <fragment android:id="@+id/flashcardFragment" android:name="com.example.englishlearningapp.ui.FlashcardFragment" android:label="flashcard" />
  <fragment android:id="@+id/quizFragment" android:name="com.example.englishlearningapp.ui.QuizFragment" android:label="quiz" />
  <fragment android:id="@+id/quizResultFragment" android:name="com.example.englishlearningapp.ui.QuizResultFragment" android:label="quizResult" />
+ <fragment android:id="@+id/quizHistoryFragment" android:name="com.example.englishlearningapp.ui.QuizHistoryFragment" android:label="quizHistory" />
  <fragment android:id="@+id/progressFragment" android:name="com.example.englishlearningapp.ui.ProgressFragment" android:label="progress" />
  <fragment android:id="@+id/profileFragment" android:name="com.example.englishlearningapp.ui.ProfileFragment" android:label="profile" />
  <fragment android:id="@+id/settingsFragment" android:name="com.example.englishlearningapp.ui.SettingsFragment" android:label="settings" />

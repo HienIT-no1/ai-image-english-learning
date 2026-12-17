@@ -1,0 +1,310 @@
+# airport-journey|Đi máy bay|✈️
+airport|ˈeəpɔːt|sân bay|a place where aircraft take off and land|We reached the airport before sunrise.|Chúng tôi đến sân bay trước khi mặt trời mọc.
+terminal|ˈtɜːmɪnəl|nhà ga sân bay|a building where air passengers start or end their trips|Our flight leaves from Terminal Two.|Chuyến bay của chúng tôi khởi hành từ nhà ga số hai.
+runway|ˈrʌnweɪ|đường băng|a long strip used by aircraft to take off or land|The plane waited beside the runway.|Máy bay chờ bên cạnh đường băng.
+boarding pass|ˈbɔːdɪŋ pɑːs|thẻ lên máy bay|a document that lets a passenger enter an aircraft|Keep your boarding pass on your phone.|Hãy lưu thẻ lên máy bay trên điện thoại.
+departure|dɪˈpɑːtʃə|sự khởi hành|the act or time of leaving a place|The screen shows the departure time.|Màn hình hiển thị giờ khởi hành.
+arrival|əˈraɪvəl|sự đến nơi|the act or time of reaching a place|We checked the arrival time online.|Chúng tôi kiểm tra giờ đến trên mạng.
+gate|ɡeɪt|cửa ra máy bay|the airport area where passengers board a flight|A notice directed us to the new gate.|Một thông báo chỉ chúng tôi tới cửa ra máy bay mới.
+aisle seat|ˈaɪl siːt|ghế cạnh lối đi|a seat next to the passage between rows|I chose an aisle seat so I could stretch my legs.|Tôi chọn ghế cạnh lối đi để có thể duỗi chân.
+window seat|ˈwɪndəʊ siːt|ghế cạnh cửa sổ|a seat beside a window|From my window seat, I could see the coast.|Từ ghế cạnh cửa sổ, tôi có thể nhìn thấy bờ biển.
+seat belt|ˈsiːt belt|dây an toàn|a strap that holds a person safely in a seat|Please fasten your seat belt before takeoff.|Vui lòng thắt dây an toàn trước khi cất cánh.
+overhead locker|ˌəʊvəhed ˈlɒkə|ngăn hành lý phía trên|a storage compartment above passenger seats|She put her backpack in the overhead locker.|Cô ấy đặt ba lô vào ngăn hành lý phía trên.
+hand luggage|ˈhænd ˌlʌɡɪdʒ|hành lý xách tay|bags that a passenger carries into the cabin|My hand luggage fits under the seat.|Hành lý xách tay của tôi vừa dưới ghế.
+checked baggage|ˌtʃekt ˈbæɡɪdʒ|hành lý ký gửi|luggage handed to the airline before boarding|Checked baggage is included in this fare.|Hành lý ký gửi đã được tính trong giá vé này.
+baggage claim|ˈbæɡɪdʒ kleɪm|khu nhận hành lý|the area where passengers collect checked luggage|We met our guide near baggage claim.|Chúng tôi gặp hướng dẫn viên gần khu nhận hành lý.
+carousel|ˌkærəˈsel|băng chuyền hành lý|a moving belt that delivers bags to passengers|Our suitcase appeared on the last carousel.|Va li của chúng tôi xuất hiện trên băng chuyền cuối cùng.
+security check|sɪˈkjʊərəti tʃek|kiểm tra an ninh|a screening for items that passengers cannot carry|The security check took less than ten minutes.|Việc kiểm tra an ninh mất chưa đến mười phút.
+passport control|ˈpɑːspɔːt kənˌtrəʊl|khu kiểm tra hộ chiếu|a checkpoint where officials inspect passports|There was a short queue at passport control.|Có một hàng chờ ngắn ở khu kiểm tra hộ chiếu.
+customs|ˈkʌstəmz|hải quan|the service that checks goods entering a country|We declared the gifts at customs.|Chúng tôi khai báo quà tặng với hải quan.
+airline|ˈeəlaɪn|hãng hàng không|a company that operates passenger flights|The airline sent me a new boarding pass.|Hãng hàng không gửi tôi thẻ lên máy bay mới.
+cabin crew|ˈkæbɪn kruː|tổ tiếp viên|airline staff who look after passengers during a flight|The cabin crew handed out water.|Tổ tiếp viên phát nước cho hành khách.
+pilot|ˈpaɪlət|phi công|a person who operates an aircraft|The pilot announced that we were about to land.|Phi công thông báo chúng tôi sắp hạ cánh.
+cockpit|ˈkɒkpɪt|buồng lái|the part of an aircraft where the pilots sit|Only authorized crew may enter the cockpit.|Chỉ thành viên phi hành đoàn được phép mới có thể vào buồng lái.
+takeoff|ˈteɪkɒf|sự cất cánh|the moment when an aircraft leaves the ground|Takeoff was smooth despite the wind.|Máy bay cất cánh êm dù có gió.
+landing|ˈlændɪŋ|sự hạ cánh|the act of bringing an aircraft down to the ground|The weather cleared before landing.|Thời tiết quang đãng hơn trước khi hạ cánh.
+delay|dɪˈleɪ|sự chậm trễ|a period of waiting beyond the planned time|A short delay gave us time to get coffee.|Một chút chậm trễ giúp chúng tôi có thời gian mua cà phê.
+connecting flight|kəˈnektɪŋ flaɪt|chuyến bay nối chuyến|a flight taken after another flight on the same journey|We had an hour to catch our connecting flight.|Chúng tôi có một giờ để kịp chuyến bay nối chuyến.
+layover|ˈleɪəʊvə|thời gian quá cảnh|the waiting time between flights on a journey|We ate lunch during our layover.|Chúng tôi ăn trưa trong thời gian quá cảnh.
+boarding|ˈbɔːdɪŋ|việc lên máy bay|the process of passengers entering an aircraft|Boarding starts forty minutes before departure.|Việc lên máy bay bắt đầu bốn mươi phút trước giờ khởi hành.
+turbulence|ˈtɜːbjələns|nhiễu động không khí|irregular air movement that can shake an aircraft|The crew paused service during turbulence.|Tiếp viên tạm dừng phục vụ khi máy bay gặp nhiễu động không khí.
+emergency exit|ɪˈmɜːdʒənsi ˈeɡzɪt|lối thoát hiểm|a way out used in a dangerous situation|She located the nearest emergency exit.|Cô ấy xác định lối thoát hiểm gần nhất.
+# workplace-routines|Công việc văn phòng|💼
+agenda|əˈdʒendə|chương trình họp|a list of items to discuss at a meeting|Please add the budget to the agenda.|Vui lòng thêm ngân sách vào chương trình họp.
+deadline|ˈdedlaɪn|hạn chót|the latest time something must be done|We submitted the report before the deadline.|Chúng tôi nộp báo cáo trước hạn chót.
+appointment|əˈpɔɪntmənt|cuộc hẹn|an arranged time to meet someone|I have an appointment with a supplier at noon.|Tôi có cuộc hẹn với nhà cung cấp vào buổi trưa.
+briefing|ˈbriːfɪŋ|buổi phổ biến thông tin|a short meeting where people receive instructions or updates|The team attended a briefing before the event.|Nhóm tham dự buổi phổ biến thông tin trước sự kiện.
+minutes|ˈmɪnɪts|biên bản cuộc họp|the written record of what happened at a meeting|I sent the minutes to everyone who attended.|Tôi gửi biên bản cho tất cả những người tham dự.
+colleague|ˈkɒliːɡ|đồng nghiệp|a person you work with|A colleague helped me check the figures.|Một đồng nghiệp giúp tôi kiểm tra các số liệu.
+supervisor|ˈsuːpəvaɪzə|người giám sát|someone who oversees the work of others|Ask your supervisor before changing the schedule.|Hãy hỏi người giám sát trước khi thay đổi lịch.
+department|dɪˈpɑːtmənt|phòng ban|a division responsible for a particular area of work|The finance department approved the request.|Phòng tài chính đã phê duyệt yêu cầu.
+workload|ˈwɜːkləʊd|khối lượng công việc|the amount of work a person must do|We shared the workload during the busy season.|Chúng tôi chia sẻ khối lượng công việc trong mùa cao điểm.
+assignment|əˈsaɪnmənt|nhiệm vụ được giao|a piece of work given to someone|Her first assignment was to organize the files.|Nhiệm vụ đầu tiên của cô ấy là sắp xếp hồ sơ.
+priority|praɪˈɒrəti|việc ưu tiên|something that should be dealt with first|Customer requests take priority this morning.|Các yêu cầu của khách hàng được ưu tiên sáng nay.
+progress report|ˈprəʊɡres rɪˌpɔːt|báo cáo tiến độ|a document describing how much work has been completed|The progress report explains the recent delay.|Báo cáo tiến độ giải thích sự chậm trễ gần đây.
+proposal|prəˈpəʊzəl|bản đề xuất|a plan put forward for consideration|Our proposal includes three options.|Bản đề xuất của chúng tôi đưa ra ba phương án.
+feedback|ˈfiːdbæk|ý kiến phản hồi|comments intended to help someone improve|The client gave helpful feedback on the design.|Khách hàng góp ý hữu ích về thiết kế.
+draft|drɑːft|bản nháp|an early version of a written document|I will revise the draft after lunch.|Tôi sẽ sửa bản nháp sau bữa trưa.
+template|ˈtempleɪt|mẫu có sẵn|a reusable pattern for creating a document|Use this template for the monthly report.|Dùng mẫu này cho báo cáo hằng tháng.
+spreadsheet|ˈspredʃiːt|bảng tính|a digital document organized into rows and columns|Enter the totals in the spreadsheet.|Hãy nhập các tổng số vào bảng tính.
+attachment|əˈtætʃmənt|tệp đính kèm|a file sent together with a message|The invoice is in the attachment.|Hóa đơn nằm trong tệp đính kèm.
+memo|ˈmeməʊ|thông báo nội bộ|a short written message within an organization|The memo explains the new office hours.|Thông báo nội bộ giải thích giờ làm việc mới.
+stationery|ˈsteɪʃənəri|văn phòng phẩm|writing materials and other office supplies|We keep spare stationery in this drawer.|Chúng tôi để văn phòng phẩm dự phòng trong ngăn kéo này.
+stapler|ˈsteɪplə|dập ghim|a tool that fastens sheets of paper with metal staples|I borrowed a stapler from reception.|Tôi mượn một chiếc dập ghim ở quầy lễ tân.
+paper clip|ˈpeɪpə klɪp|kẹp giấy|a small bent wire for holding papers together|Hold the receipts together with a paper clip.|Hãy dùng kẹp giấy để kẹp các biên lai lại.
+filing cabinet|ˈfaɪlɪŋ ˌkæbɪnət|tủ hồ sơ|a cabinet used for storing organized documents|Old contracts are in the filing cabinet.|Các hợp đồng cũ nằm trong tủ hồ sơ.
+photocopier|ˈfəʊtəʊkɒpiə|máy photocopy|a machine that makes copies of printed pages|The photocopier needs more paper.|Máy photocopy cần thêm giấy.
+noticeboard|ˈnəʊtɪsbɔːd|bảng thông báo|a board displaying messages for people to read|The new timetable is on the noticeboard.|Lịch mới được dán trên bảng thông báo.
+name badge|ˈneɪm bædʒ|thẻ tên|a label worn to show a person's name|Visitors receive a name badge at the entrance.|Khách nhận thẻ tên ở lối vào.
+shift|ʃɪft|ca làm việc|a scheduled period of work|My evening shift ends at nine.|Ca tối của tôi kết thúc lúc chín giờ.
+overtime|ˈəʊvətaɪm|giờ làm thêm|time worked beyond regular working hours|We needed overtime to finish the inventory.|Chúng tôi cần làm thêm giờ để hoàn tất việc kiểm kê.
+annual leave|ˌænjuəl ˈliːv|nghỉ phép năm|paid time away from work each year|She booked annual leave for August.|Cô ấy đăng ký nghỉ phép năm vào tháng Tám.
+handover|ˈhændəʊvə|việc bàn giao|the transfer of duties or information to another person|The handover took place before my holiday.|Việc bàn giao diễn ra trước kỳ nghỉ của tôi.
+# restaurant-orders|Gọi món tại nhà hàng|🍽️
+menu|ˈmenjuː|thực đơn|a list of food and drinks available|Could we see the menu, please?|Cho chúng tôi xem thực đơn được không?
+starter|ˈstɑːtə|món khai vị|a small dish served before the main meal|We ordered soup as a starter.|Chúng tôi gọi súp làm món khai vị.
+main course|ˌmeɪn ˈkɔːs|món chính|the largest or most important dish of a meal|The main course arrived just after the salad.|Món chính được mang ra ngay sau món salad.
+side dish|ˈsaɪd dɪʃ|món ăn kèm|a smaller dish served alongside the main food|We shared a side dish of roasted vegetables.|Chúng tôi chia nhau một món rau củ nướng ăn kèm.
+dessert|dɪˈzɜːt|món tráng miệng|a usually sweet dish eaten after the main meal|I saved room for dessert.|Tôi để bụng dành chỗ cho món tráng miệng.
+portion|ˈpɔːʃən|khẩu phần|an amount of food for one person|The lunch portion was smaller than the dinner portion.|Khẩu phần bữa trưa nhỏ hơn khẩu phần bữa tối.
+ingredient|ɪnˈɡriːdiənt|nguyên liệu|one of the foods used to make a dish|Ginger is the main ingredient in this sauce.|Gừng là nguyên liệu chính trong nước sốt này.
+seasoning|ˈsiːzənɪŋ|gia vị nêm|something added to food to give it more flavor|The cook tasted the broth before adding seasoning.|Đầu bếp nếm nước dùng trước khi nêm gia vị.
+dressing|ˈdresɪŋ|nước trộn salad|a sauce served on salad|Could you serve the dressing separately?|Bạn có thể để riêng nước trộn salad được không?
+broth|brɒθ|nước dùng|a light liquid made by cooking food in water|The broth tasted of mushrooms.|Nước dùng có vị nấm.
+garnish|ˈɡɑːnɪʃ|đồ trang trí món ăn|a small amount of food added for decoration|A slice of lime came as a garnish.|Món ăn được trang trí bằng một lát chanh xanh.
+buffet|ˈbʊfeɪ|tiệc tự chọn|a meal where guests serve themselves from several dishes|Hot dishes are on the left side of the buffet.|Các món nóng nằm bên trái quầy tiệc tự chọn.
+special|ˈspeʃəl|món đặc biệt|a dish offered for a limited time|Today’s special is baked fish.|Món đặc biệt hôm nay là cá nướng.
+takeaway|ˈteɪkəweɪ|đồ ăn mang đi|food bought to eat somewhere else|We picked up a takeaway on our way home.|Chúng tôi mua đồ ăn mang đi trên đường về nhà.
+reservation|ˌrezəˈveɪʃən|việc đặt bàn|an arrangement to hold a table in advance|I made a reservation for six people.|Tôi đặt bàn trước cho sáu người.
+counter|ˈkaʊntə|quầy phục vụ|a long surface where customers order or pay|You can order at the counter.|Bạn có thể gọi món tại quầy.
+server|ˈsɜːvə|nhân viên phục vụ|someone who brings food and drinks to diners|Our server brought an extra plate.|Nhân viên phục vụ mang thêm một chiếc đĩa.
+diner|ˈdaɪnə|thực khách|a person eating a meal in a restaurant|Each diner received a glass of water.|Mỗi thực khách được phục vụ một ly nước.
+cutlery|ˈkʌtləri|dao thìa nĩa|knives, forks, and spoons used for eating|The cutlery was wrapped in a cloth napkin.|Dao thìa nĩa được bọc trong một chiếc khăn ăn bằng vải.
+napkin|ˈnæpkɪn|khăn ăn|a piece of paper or cloth used during a meal|I placed the napkin on my lap.|Tôi đặt khăn ăn lên đùi.
+chopsticks|ˈtʃɒpstɪks|đũa|two slender sticks used together to eat food|The noodles are easier to eat with chopsticks.|Món mì dễ ăn hơn khi dùng đũa.
+tray|treɪ|khay|a flat object for carrying food or drinks|Several cups were balanced on the tray.|Một số chiếc cốc được đặt cân bằng trên khay.
+saucer|ˈsɔːsə|đĩa lót tách|a small plate that goes under a cup|She set the cup back on its saucer.|Cô ấy đặt tách trở lại đĩa lót.
+jug|dʒʌɡ|bình có vòi rót|a container with a handle and a pouring lip|Bring a jug of water for the group.|Hãy mang một bình nước cho cả nhóm.
+refill|ˈriːfɪl|lần châm thêm|another serving added to the same container|My tea came with a free refill.|Trà của tôi được châm thêm miễn phí một lần.
+bill|bɪl|hóa đơn thanh toán|a statement of what a customer must pay|Could we have the bill when you have a moment?|Khi nào rảnh, bạn cho chúng tôi xin hóa đơn nhé?
+service charge|ˈsɜːvɪs tʃɑːdʒ|phí phục vụ|an extra amount charged for staff service|The bill already includes a service charge.|Hóa đơn đã bao gồm phí phục vụ.
+tip|tɪp|tiền boa|extra money given for good service|They left a tip for their server.|Họ để lại tiền boa cho nhân viên phục vụ.
+food allergy|ˈfuːd ˌælədʒi|dị ứng thực phẩm|a harmful reaction to a particular food|Tell the server about any food allergy.|Hãy báo cho nhân viên phục vụ nếu bạn bị dị ứng thực phẩm.
+vegan option|ˈviːɡən ˌɒpʃən|lựa chọn thuần chay|a dish made without animal products|The vegan option comes with beans and rice.|Món thuần chay được phục vụ cùng đậu và cơm.
+# clinic-visit|Đi khám bệnh|🩺
+clinic|ˈklɪnɪk|phòng khám|a place providing medical care|The clinic closes at six.|Phòng khám đóng cửa lúc sáu giờ.
+receptionist|rɪˈsepʃənɪst|nhân viên tiếp tân|someone who greets visitors|The receptionist checked my appointment.|Nhân viên tiếp tân kiểm tra lịch hẹn của tôi.
+waiting room|ˈweɪtɪŋ ruːm|phòng chờ|a room for people waiting to be seen|We sat in the waiting room.|Chúng tôi ngồi trong phòng chờ.
+patient|ˈpeɪʃənt|bệnh nhân|a person receiving medical care|The nurse called the next patient.|Y tá gọi bệnh nhân tiếp theo.
+checkup|ˈtʃekʌp|buổi khám sức khỏe|an examination of general health|I booked a checkup for Friday.|Tôi đặt lịch khám sức khỏe vào thứ Sáu.
+symptom|ˈsɪmptəm|triệu chứng|a noticeable sign of illness|She wrote down each symptom.|Cô ấy ghi lại từng triệu chứng.
+fever|ˈfiːvə|cơn sốt|a body temperature above normal|The fever started last night.|Cơn sốt bắt đầu từ tối qua.
+cough|kɒf|cơn ho|a sudden noisy release of air from the throat|A cough kept him awake.|Cơn ho khiến anh ấy không ngủ được.
+sore throat|ˌsɔː ˈθrəʊt|đau họng|pain or irritation in the throat|I woke up with a sore throat.|Tôi thức dậy với cổ họng đau rát.
+headache|ˈhedeɪk|cơn đau đầu|pain in the head|She told the doctor about her headache.|Cô ấy nói với bác sĩ về cơn đau đầu.
+stomachache|ˈstʌməkeɪk|cơn đau bụng|pain in the stomach area|He had a stomachache after lunch.|Anh ấy bị đau bụng sau bữa trưa.
+rash|ræʃ|vết phát ban|an area of irritated skin|A rash appeared on her arm.|Một vết phát ban xuất hiện trên tay cô ấy.
+bruise|bruːz|vết bầm|a dark mark caused by injury under the skin|The bruise on his knee faded.|Vết bầm trên đầu gối anh ấy mờ dần.
+sprain|spreɪn|bong gân|an injury to tissue supporting a joint|The doctor examined the ankle sprain.|Bác sĩ kiểm tra chỗ bong gân ở mắt cá.
+swelling|ˈswelɪŋ|chỗ sưng|an area enlarged by illness or injury|The nurse noted swelling around the wrist.|Y tá ghi nhận tình trạng sưng quanh cổ tay.
+thermometer|θəˈmɒmɪtə|nhiệt kế|a device for measuring temperature|She wiped the thermometer after use.|Cô ấy lau nhiệt kế sau khi dùng.
+blood pressure|ˈblʌd ˌpreʃə|huyết áp|the force of blood against vessel walls|The doctor measured my blood pressure.|Bác sĩ đo huyết áp cho tôi.
+pulse|pʌls|mạch đập|the beat felt as blood moves in an artery|He checked her pulse at the wrist.|Anh ấy bắt mạch ở cổ tay cô ấy.
+blood test|ˈblʌd test|xét nghiệm máu|an examination of a sample of blood|The blood test results arrived on Monday.|Kết quả xét nghiệm máu có vào thứ Hai.
+x-ray|ˈeks reɪ|ảnh chụp X-quang|an image made with rays that pass through the body|The x-ray showed a small fracture.|Ảnh X-quang cho thấy một vết nứt xương nhỏ.
+diagnosis|ˌdaɪəɡˈnəʊsɪs|chẩn đoán|an identification of a medical condition|The doctor explained the diagnosis.|Bác sĩ giải thích chẩn đoán.
+prescription|prɪˈskrɪpʃən|đơn thuốc|written medical instructions for supplying medicine|She collected her prescription at the clinic.|Cô ấy nhận đơn thuốc tại phòng khám.
+pharmacy|ˈfɑːməsi|nhà thuốc|a shop that supplies medicines|The pharmacy is next to the clinic.|Nhà thuốc nằm cạnh phòng khám.
+pharmacist|ˈfɑːməsɪst|dược sĩ|a professional who supplies medicines|Ask the pharmacist about the label.|Hãy hỏi dược sĩ về nhãn thuốc.
+tablet|ˈtæblət|viên nén|medicine formed into a small solid piece|The label gives the strength of each tablet.|Nhãn ghi hàm lượng của từng viên nén.
+ointment|ˈɔɪntmənt|thuốc mỡ|a thick substance used on the skin|The box held a tube of ointment.|Trong hộp có một tuýp thuốc mỡ.
+bandage|ˈbændɪdʒ|băng y tế|material wrapped around an injured body part|The nurse changed the bandage.|Y tá thay băng.
+referral|rɪˈfɜːrəl|giấy chuyển khám|a request for another clinician to see a patient|The specialist asked for a referral.|Bác sĩ chuyên khoa yêu cầu giấy chuyển khám.
+follow-up|ˈfɒləʊ ʌp|lần tái khám|a later visit to check a condition again|We arranged a follow-up for next month.|Chúng tôi hẹn tái khám vào tháng tới.
+medical history|ˌmedɪkəl ˈhɪstəri|tiền sử bệnh|information about a person’s previous health|The form asks for your medical history.|Biểu mẫu hỏi về tiền sử bệnh của bạn.
+# digital-basics|Công nghệ số|💻
+keyboard|ˈkiːbɔːd|bàn phím|a set of keys for entering text|I cleaned the keyboard.|Tôi lau bàn phím.
+touchscreen|ˈtʌtʃskriːn|màn hình cảm ứng|a screen operated by touch|Tap the icon on the touchscreen.|Chạm biểu tượng trên màn hình cảm ứng.
+trackpad|ˈtrækpæd|bàn di chuột cảm ứng|a touch surface for moving a pointer|Use the trackpad to scroll down.|Dùng bàn di chuột cảm ứng để cuộn xuống.
+charger|ˈtʃɑːdʒə|bộ sạc|a device that puts energy into a battery|I left my charger at home.|Tôi để bộ sạc ở nhà.
+adapter|əˈdæptə|bộ chuyển đổi|a device connecting equipment with different fittings|This adapter fits the new port.|Bộ chuyển đổi này vừa với cổng mới.
+cable|ˈkeɪbəl|dây cáp|wire carrying power or signals|Plug the cable into the monitor.|Cắm dây cáp vào màn hình.
+router|ˈruːtə|bộ định tuyến|equipment directing data between networks|The router is beside the shelf.|Bộ định tuyến ở cạnh kệ.
+hotspot|ˈhɒtspɒt|điểm phát Wi-Fi|a place or device providing wireless internet|I connected my laptop to a hotspot.|Tôi kết nối máy tính với một điểm phát Wi-Fi.
+signal|ˈsɪɡnəl|tín hiệu|a transmission carrying information|The signal is stronger by the window.|Tín hiệu mạnh hơn cạnh cửa sổ.
+browser|ˈbraʊzə|trình duyệt|software for opening websites|Open the link in your browser.|Mở liên kết trong trình duyệt.
+bookmark|ˈbʊkmɑːk|dấu trang|a saved link to a page|I added a bookmark for the course page.|Tôi thêm dấu trang cho trang khóa học.
+tab|tæb|thẻ trình duyệt|a section showing one page in a window|Close the unused tab.|Đóng thẻ trình duyệt không dùng.
+address bar|əˈdres bɑː|thanh địa chỉ|the browser field for a web address|Paste the link into the address bar.|Dán liên kết vào thanh địa chỉ.
+homepage|ˈhəʊmpeɪdʒ|trang chủ|the main page of a website|The homepage lists recent announcements.|Trang chủ liệt kê các thông báo gần đây.
+username|ˈjuːzəneɪm|tên đăng nhập|a name identifying an account|Enter your username to sign in.|Nhập tên đăng nhập để vào tài khoản.
+passcode|ˈpɑːskəʊd|mã mở khóa|a code used to unlock a service or device|The device asks for a passcode.|Thiết bị yêu cầu mã mở khóa.
+notification|ˌnəʊtɪfɪˈkeɪʃən|thông báo|a message that alerts a user|I received a notification about the update.|Tôi nhận được thông báo về bản cập nhật.
+settings|ˈsetɪŋz|phần cài đặt|options controlling how a device behaves|Change the language in settings.|Đổi ngôn ngữ trong phần cài đặt.
+folder|ˈfəʊldə|thư mục|a digital container for organizing files|Save the photos in a separate folder.|Lưu ảnh vào một thư mục riêng.
+filename|ˈfaɪlneɪm|tên tệp|the name identifying a file|Choose a short filename.|Chọn tên tệp ngắn.
+download|ˈdaʊnləʊd|tệp tải xuống|a file received over a network|Find the download in your browser.|Tìm tệp tải xuống trong trình duyệt.
+upload|ˈʌpləʊd|tệp tải lên|a file sent to a remote service|The latest upload contains four photos.|Tệp tải lên mới nhất chứa bốn bức ảnh.
+backup|ˈbækʌp|bản sao lưu|a copy kept in case the original is lost|Make a backup before replacing the drive.|Tạo bản sao lưu trước khi thay ổ đĩa.
+storage|ˈstɔːrɪdʒ|dung lượng lưu trữ|space used to keep digital data|The photos use most of the storage.|Ảnh dùng gần hết dung lượng lưu trữ.
+screenshot|ˈskriːnʃɒt|ảnh chụp màn hình|an image of what a screen displays|Include a screenshot in your report.|Đính kèm ảnh chụp màn hình vào báo cáo.
+shortcut|ˈʃɔːtkʌt|phím tắt|a key combination that performs an action quickly|This shortcut opens search.|Phím tắt này mở ô tìm kiếm.
+update|ˈʌpdeɪt|bản cập nhật|a version that changes or improves software|The update fixed a display problem.|Bản cập nhật sửa lỗi hiển thị.
+bug|bʌɡ|lỗi phần mềm|a flaw in how software works|The team found a bug in the calendar.|Nhóm phát hiện một lỗi trong ứng dụng lịch.
+offline mode|ˌɒflaɪn ˈməʊd|chế độ ngoại tuyến|a way to use a service without internet|The notes are available in offline mode.|Ghi chú có thể xem ở chế độ ngoại tuyến.
+webcam|ˈwebkæm|camera họp trực tuyến|a camera used to send video over a network|I covered the webcam after the meeting.|Tôi che camera sau cuộc họp.
+# shopping-payments|Mua sắm và đổi trả|🛍️
+shopper|ˈʃɒpə|người mua sắm|a person looking for or buying goods|A shopper asked where to find tea.|Một người mua sắm hỏi mua trà ở đâu.
+cashier|kæˈʃɪə|thu ngân|a person taking payments in a shop|The cashier handed me my change.|Thu ngân đưa tôi tiền thừa.
+checkout|ˈtʃekaʊt|quầy thanh toán|a place where customers pay for goods|We waited at the checkout.|Chúng tôi chờ ở quầy thanh toán.
+shopping basket|ˈʃɒpɪŋ ˌbɑːskɪt|giỏ mua hàng|a container for carrying goods in a shop|I put the bread in my shopping basket.|Tôi đặt bánh mì vào giỏ mua hàng.
+trolley|ˈtrɒli|xe đẩy hàng|a wheeled cart for carrying purchases|We returned the trolley to the entrance.|Chúng tôi trả xe đẩy về lối vào.
+shelf|ʃelf|kệ hàng|a flat surface used to display goods|The tea is on the top shelf.|Trà nằm trên kệ cao nhất.
+price tag|ˈpraɪs tæɡ|nhãn giá|a label showing an item’s price|The price tag had fallen off.|Nhãn giá đã rơi ra.
+barcode|ˈbɑːkəʊd|mã vạch|a scannable pattern identifying an item|The scanner read the barcode.|Máy quét đọc mã vạch.
+receipt|rɪˈsiːt|biên lai|a record showing that a payment was made|Keep the receipt in case you return the item.|Giữ biên lai phòng khi bạn trả lại món hàng.
+discount|ˈdɪskaʊnt|khoản giảm giá|an amount taken off the usual price|Members get a discount on Fridays.|Thành viên được giảm giá vào thứ Sáu.
+coupon|ˈkuːpɒn|phiếu giảm giá|a ticket or code giving a lower price|The coupon expires tomorrow.|Phiếu giảm giá hết hạn ngày mai.
+voucher|ˈvaʊtʃə|phiếu mua hàng|a document exchangeable for goods or services|I used a voucher to pay for the book.|Tôi dùng phiếu mua hàng để mua cuốn sách.
+sale|seɪl|đợt giảm giá|a period when items sell below their usual price|The winter sale starts Monday.|Đợt giảm giá mùa đông bắt đầu thứ Hai.
+bargain|ˈbɑːɡɪn|món hời|something bought for a good price|The used coat was a bargain.|Chiếc áo khoác cũ là một món hời.
+refund|ˈriːfʌnd|khoản hoàn tiền|money paid back to a customer|I received a refund for the faulty kettle.|Tôi được hoàn tiền cho chiếc ấm bị lỗi.
+exchange|ɪksˈtʃeɪndʒ|việc đổi hàng|replacement of one purchase with another item|The store approved an exchange.|Cửa hàng đồng ý đổi hàng.
+return policy|rɪˈtɜːn ˌpɒləsi|chính sách trả hàng|rules for giving purchases back to a seller|Read the return policy before buying.|Đọc chính sách trả hàng trước khi mua.
+warranty|ˈwɒrənti|bảo hành|a promise to repair or replace a product under stated conditions|The headphones have a two-year warranty.|Tai nghe được bảo hành hai năm.
+stock|stɒk|hàng trong kho|goods available from a seller|The blue model is back in stock.|Mẫu màu xanh đã có hàng trở lại.
+selection|sɪˈlekʃən|các mặt hàng để chọn|a range of items to choose from|The shop has a wide selection of teas.|Cửa hàng có nhiều loại trà để lựa chọn.
+size chart|ˈsaɪz tʃɑːt|bảng kích cỡ|a table showing clothing or shoe measurements|Check the size chart before ordering.|Kiểm tra bảng kích cỡ trước khi đặt hàng.
+fitting room|ˈfɪtɪŋ ruːm|phòng thử đồ|a room for trying on clothes|The fitting room is at the back.|Phòng thử đồ ở phía sau.
+brand|brænd|thương hiệu|a name identifying a company’s products|I tried a different brand of soap.|Tôi thử xà phòng của một thương hiệu khác.
+packaging|ˈpækɪdʒɪŋ|bao bì|material that holds or protects goods|The packaging is easy to recycle.|Bao bì dễ tái chế.
+label|ˈleɪbəl|nhãn sản phẩm|printed information attached to a product|Read the label for washing instructions.|Đọc hướng dẫn giặt trên nhãn.
+delivery fee|dɪˈlɪvəri fiː|phí giao hàng|a charge for delivering an order|The delivery fee appears before payment.|Phí giao hàng hiện trước khi thanh toán.
+tracking number|ˈtrækɪŋ ˌnʌmbə|mã theo dõi đơn|an identifier used to follow a shipment|I copied the tracking number from the email.|Tôi sao chép mã theo dõi đơn từ email.
+cash|kæʃ|tiền mặt|money in notes or coins|This stall only takes cash.|Gian hàng này chỉ nhận tiền mặt.
+card reader|ˈkɑːd ˌriːdə|máy đọc thẻ|a device that reads a payment card|Hold your card near the card reader.|Đưa thẻ lại gần máy đọc thẻ.
+change|tʃeɪndʒ|tiền thừa|money returned after an overpayment|Count your change before leaving.|Đếm tiền thừa trước khi rời đi.
+# sports-training|Thể thao và tập luyện|🏅
+warm-up|ˈwɔːm ʌp|khởi động|light activity that prepares the body for exercise|We did a short warm-up before practice.|Chúng tôi khởi động ngắn trước buổi tập.
+stretch|stretʃ|động tác giãn cơ|a movement that extends a muscle|The trainer demonstrated a calf stretch.|Huấn luyện viên làm mẫu động tác giãn bắp chân.
+workout|ˈwɜːkaʊt|buổi tập thể lực|a session of physical exercise|My workout lasted half an hour.|Buổi tập của tôi kéo dài nửa giờ.
+coach|kəʊtʃ|huấn luyện viên|a person who trains athletes|The coach drew a diagram of the play.|Huấn luyện viên vẽ sơ đồ pha bóng.
+teammate|ˈtiːmmeɪt|đồng đội|someone on the same team|A teammate passed me the ball.|Một đồng đội chuyền bóng cho tôi.
+opponent|əˈpəʊnənt|đối thủ|a person or team you compete against|Her opponent started the match strongly.|Đối thủ của cô ấy vào trận rất tốt.
+referee|ˌrefəˈriː|trọng tài|an official who enforces the rules of a match|The referee stopped play.|Trọng tài cho dừng trận đấu.
+spectator|spekˈteɪtə|khán giả|a person watching an event in person|Each spectator received a program.|Mỗi khán giả nhận được một tờ chương trình.
+stadium|ˈsteɪdiəm|sân vận động|a large venue with seats around a sports area|We left the stadium after the final whistle.|Chúng tôi rời sân vận động sau tiếng còi mãn cuộc.
+court|kɔːt|sân thi đấu|a marked area for sports such as tennis|The tennis court was still wet.|Sân quần vợt vẫn còn ướt.
+pitch|pɪtʃ|sân bóng|a marked outdoor playing field|The players walked onto the pitch.|Các cầu thủ bước ra sân bóng.
+track|træk|đường chạy|a marked route used for racing|She ran two laps of the track.|Cô ấy chạy hai vòng đường chạy.
+lane|leɪn|làn thi đấu|one of the parallel sections assigned to racers|I swam in lane four.|Tôi bơi ở làn số bốn.
+scoreboard|ˈskɔːbɔːd|bảng điểm|a display showing the score during a game|The scoreboard showed a tie.|Bảng điểm cho thấy hai đội đang hòa.
+tournament|ˈtʊənəmənt|giải đấu|an event made up of several matches|Eight teams entered the tournament.|Tám đội tham gia giải đấu.
+championship|ˈtʃæmpiənʃɪp|giải vô địch|a competition to decide a champion|Our team reached the championship final.|Đội chúng tôi vào tới chung kết giải vô địch.
+semi-final|ˌsemiˈfaɪnəl|trận bán kết|a match that decides who advances to the final|They won their semi-final on Saturday.|Họ thắng trận bán kết vào thứ Bảy.
+medal|ˈmedəl|huy chương|a metal award given for an achievement|She earned a silver medal.|Cô ấy giành huy chương bạc.
+trophy|ˈtrəʊfi|cúp vô địch|an object awarded to a competition winner|The captain held up the trophy.|Đội trưởng giơ cao chiếc cúp.
+draw|drɔː|trận hòa|a game ending with equal scores|The match ended in a draw.|Trận đấu kết thúc với tỷ số hòa.
+victory|ˈvɪktəri|chiến thắng|success in defeating an opponent|The players celebrated their first victory.|Các cầu thủ ăn mừng chiến thắng đầu tiên.
+defeat|dɪˈfiːt|thất bại|a failure to win a contest|The team learned from the defeat.|Đội rút kinh nghiệm từ thất bại.
+penalty|ˈpenəlti|quả phạt|an advantage awarded after a rule is broken|The referee awarded a penalty.|Trọng tài cho hưởng một quả phạt.
+whistle|ˈwɪsəl|còi|a small tool that makes a sharp sound when blown|The referee blew the whistle.|Trọng tài thổi còi.
+racket|ˈrækɪt|vợt|a framed tool used to strike a ball or shuttlecock|She brought a spare racket.|Cô ấy mang theo một cây vợt dự phòng.
+shuttlecock|ˈʃʌtəlkɒk|quả cầu lông|a light object struck in badminton|The shuttlecock landed outside the line.|Quả cầu lông rơi ngoài vạch.
+helmet|ˈhelmɪt|mũ bảo hiểm|a hard covering that protects the head|He checked the fit of his helmet.|Anh ấy kiểm tra xem mũ bảo hiểm có vừa không.
+goggles|ˈɡɒɡəlz|kính bảo hộ|eyewear that shields the eyes|I put on goggles before swimming.|Tôi đeo kính bơi trước khi xuống nước.
+jersey|ˈdʒɜːzi|áo thi đấu|a shirt worn by an athlete or team member|Her jersey has the number seven.|Áo thi đấu của cô ấy mang số bảy.
+finish line|ˈfɪnɪʃ laɪn|vạch đích|the line marking the end of a race|We cheered as she crossed the finish line.|Chúng tôi reo hò khi cô ấy qua vạch đích.
+# home-repairs|Sửa chữa trong nhà|🛠️
+toolbox|ˈtuːlbɒks|hộp dụng cụ|a box for carrying tools|The toolbox is under the sink.|Hộp dụng cụ nằm dưới bồn rửa.
+hammer|ˈhæmə|búa|a tool with a heavy head for striking things|I used a hammer to hang the frame.|Tôi dùng búa để treo khung ảnh.
+screwdriver|ˈskruːdraɪvə|tua vít|a tool for turning screws|Choose a screwdriver that fits the head.|Chọn tua vít vừa với đầu vít.
+spanner|ˈspænə|cờ lê|a tool for turning nuts or bolts|She loosened the nut with a spanner.|Cô ấy nới đai ốc bằng cờ lê.
+pliers|ˈplaɪəz|kìm|a tool with jaws for gripping objects|I gripped the wire with pliers.|Tôi kẹp dây bằng kìm.
+drill|drɪl|máy khoan|a tool for making holes|The drill made a hole in the wood.|Máy khoan tạo một lỗ trên gỗ.
+drill bit|ˈdrɪl bɪt|mũi khoan|the cutting part fitted into a drill|We replaced the worn drill bit.|Chúng tôi thay mũi khoan đã mòn.
+saw|sɔː|cưa|a tool with teeth for cutting material|He used a saw to shorten the board.|Anh ấy dùng cưa để cắt ngắn tấm ván.
+tape measure|ˈteɪp ˌmeʒə|thước dây|a flexible marked strip for measuring lengths|Check the width with a tape measure.|Đo chiều rộng bằng thước dây.
+spirit level|ˈspɪrɪt ˌlevəl|thước thủy|a tool for checking whether a surface is level|A spirit level helped us align the shelf.|Thước thủy giúp chúng tôi căn cho kệ cân bằng.
+ladder|ˈlædə|thang|a structure with steps used for climbing|We brought a ladder to reach the ceiling.|Chúng tôi mang thang để với tới trần nhà.
+stepladder|ˈsteplædə|thang chữ A|a short self-supporting folding ladder|The stepladder fits inside the cupboard.|Chiếc thang chữ A vừa trong tủ.
+nail|neɪl|đinh|a pointed metal pin driven into a material|The nail went into the wooden frame.|Chiếc đinh xuyên vào khung gỗ.
+screw|skruː|vít|a threaded fastener turned into material|One screw was missing from the bracket.|Giá đỡ bị thiếu một con vít.
+bolt|bəʊlt|bu lông|a threaded fastener usually held by a nut|Tighten the bolt after aligning the holes.|Siết bu lông sau khi căn các lỗ cho thẳng.
+washer|ˈwɒʃə|vòng đệm|a small flat ring placed under a nut or bolt|The washer goes under the bolt head.|Vòng đệm nằm dưới đầu bu lông.
+hinge|hɪndʒ|bản lề|a joint that lets a door or lid swing|The top hinge squeaked when the door opened.|Bản lề trên kêu cót két khi cửa mở.
+latch|lætʃ|chốt cửa|a device that holds a door or gate closed|Slide the latch to open the gate.|Trượt chốt để mở cổng.
+bracket|ˈbrækɪt|giá đỡ|a fitting that supports something attached to a surface|Each shelf needs two brackets.|Mỗi kệ cần hai giá đỡ.
+wall plug|ˈwɔːl plʌɡ|tắc kê nhựa|an insert that helps a screw grip a wall|I fitted a wall plug before inserting the screw.|Tôi lắp tắc kê trước khi vặn vít.
+sandpaper|ˈsændpeɪpə|giấy nhám|rough paper used to smooth surfaces|Sandpaper removed the rough edge.|Giấy nhám làm nhẵn cạnh thô.
+paintbrush|ˈpeɪntbrʌʃ|cọ sơn|a brush used to apply paint|Clean the paintbrush after use.|Rửa cọ sơn sau khi dùng.
+paint roller|ˈpeɪnt ˌrəʊlə|con lăn sơn|a cylinder used to spread paint over a surface|The paint roller covered the wall quickly.|Con lăn phủ sơn lên tường nhanh chóng.
+sealant|ˈsiːlənt|chất trám kín|a material used to close gaps and stop leaks|We applied sealant around the sink.|Chúng tôi bôi chất trám kín quanh bồn rửa.
+grout|ɡraʊt|vữa chà ron|material used to fill joints between tiles|The grout between the tiles had cracked.|Vữa giữa các viên gạch đã nứt.
+tile|taɪl|gạch ốp lát|a flat piece used to cover a surface|We replaced the broken tile.|Chúng tôi thay viên gạch bị vỡ.
+leak|liːk|chỗ rò rỉ|an opening where liquid or gas escapes|He found a leak near the tap.|Anh ấy tìm thấy chỗ rò gần vòi nước.
+pipe|paɪp|ống dẫn|a tube for carrying liquid or gas|The pipe runs behind the wall.|Ống dẫn chạy sau bức tường.
+fuse|fjuːz|cầu chì|a device that cuts a circuit if too much current flows|The electrician replaced the fuse.|Thợ điện thay cầu chì.
+circuit breaker|ˈsɜːkɪt ˌbreɪkə|cầu dao tự động|a switch that protects an electrical circuit|The circuit breaker switched off.|Cầu dao tự động đã ngắt.
+# hotel-stays|Lưu trú tại khách sạn|🏨
+hotel|həʊˈtel|khách sạn|a place offering rooms for paying guests|The hotel is near the station.|Khách sạn nằm gần nhà ga.
+hostel|ˈhɒstəl|nhà nghỉ tập thể|low-cost accommodation with shared facilities|The hostel has a shared kitchen.|Nhà nghỉ tập thể có bếp chung.
+guesthouse|ˈɡesthaʊs|nhà khách|a small place offering rooms for travelers|We stayed in a small guesthouse.|Chúng tôi ở tại một nhà khách nhỏ.
+lobby|ˈlɒbi|sảnh|an entrance hall in a large building|Wait for us in the hotel lobby.|Hãy đợi chúng tôi ở sảnh khách sạn.
+front desk|ˌfrʌnt ˈdesk|quầy lễ tân|the counter where guests check in and ask for help|Leave your key at the front desk.|Để chìa khóa tại quầy lễ tân.
+concierge|ˌkɒnsiˈeəʒ|nhân viên hỗ trợ khách|a hotel worker who helps guests make arrangements|The concierge booked a taxi.|Nhân viên hỗ trợ khách đã đặt một chiếc taxi.
+check-in|ˈtʃek ɪn|thủ tục nhận phòng|the process of registering on arrival|Check-in starts at two.|Thủ tục nhận phòng bắt đầu lúc hai giờ.
+check-out|ˈtʃek aʊt|thủ tục trả phòng|the process of leaving and settling a hotel stay|Check-out took just a minute.|Việc trả phòng chỉ mất một phút.
+key card|ˈkiː kɑːd|thẻ mở cửa phòng|a card used to unlock a door|Use the key card to open your room.|Dùng thẻ để mở cửa phòng.
+single room|ˈsɪŋɡəl ruːm|phòng đơn|a room intended for one guest|I booked a single room for one night.|Tôi đặt phòng đơn một đêm.
+twin room|ˈtwɪn ruːm|phòng hai giường đơn|a room containing two separate single beds|We requested a twin room.|Chúng tôi yêu cầu phòng có hai giường đơn.
+double room|ˈdʌbəl ruːm|phòng giường đôi|a room with a bed for two people|The double room faces the garden.|Phòng giường đôi nhìn ra vườn.
+suite|swiːt|phòng hạng suite|a group of connected rooms rented together|The suite has a separate sitting area.|Phòng suite có khu vực ngồi riêng.
+dormitory|ˈdɔːmɪtəri|phòng ngủ tập thể|a large shared sleeping room|The dormitory contains six beds.|Phòng ngủ tập thể có sáu giường.
+room rate|ˈruːm reɪt|giá phòng|the amount charged for a room per night|Breakfast is included in the room rate.|Bữa sáng đã bao gồm trong giá phòng.
+deposit|dɪˈpɒzɪt|tiền đặt cọc|money paid in advance to secure a booking|We paid a deposit to reserve the room.|Chúng tôi đặt cọc để giữ phòng.
+vacancy|ˈveɪkənsi|phòng còn trống|a room available for guests|The guesthouse had one vacancy.|Nhà khách còn một phòng trống.
+housekeeping|ˈhaʊskiːpɪŋ|dịch vụ buồng phòng|the service responsible for cleaning rooms|Housekeeping brought extra towels.|Bộ phận buồng phòng mang thêm khăn.
+room service|ˈruːm ˌsɜːvɪs|dịch vụ tại phòng|hotel delivery of food or drinks to a guestroom|We ordered tea through room service.|Chúng tôi gọi trà qua dịch vụ tại phòng.
+laundry service|ˈlɔːndri ˌsɜːvɪs|dịch vụ giặt là|a service that washes guests’ clothes|The laundry service closes on Sundays.|Dịch vụ giặt là nghỉ vào Chủ nhật.
+wake-up call|ˈweɪk ʌp kɔːl|cuộc gọi báo thức|a hotel phone call arranged to wake a guest|I requested a wake-up call at six.|Tôi yêu cầu gọi báo thức lúc sáu giờ.
+safe|seɪf|két sắt|a locked container for valuables|We put our passports in the room safe.|Chúng tôi cất hộ chiếu trong két sắt của phòng.
+minibar|ˈmɪnibɑː|tủ đồ uống nhỏ|a small hotel-room refrigerator stocked with drinks|The minibar contained juice and water.|Tủ đồ uống nhỏ có nước ép và nước lọc.
+bathrobe|ˈbɑːθrəʊb|áo choàng tắm|a loose garment worn after bathing|A bathrobe was hanging behind the door.|Một chiếc áo choàng tắm treo sau cửa.
+slippers|ˈslɪpəz|dép đi trong phòng|soft shoes worn indoors|There were slippers beside the bed.|Có dép đi trong phòng đặt cạnh giường.
+pillowcase|ˈpɪləʊkeɪs|vỏ gối|a removable cover for a pillow|The pillowcase felt fresh and clean.|Vỏ gối có cảm giác mới giặt và sạch sẽ.
+bedsheet|ˈbedʃiːt|ga trải giường|a piece of fabric covering a mattress|The room attendant changed the bedsheet.|Nhân viên buồng phòng thay ga giường.
+balcony|ˈbælkəni|ban công|an outdoor platform above ground level|We watched the sea from the balcony.|Chúng tôi ngắm biển từ ban công.
+elevator|ˈelɪveɪtə|thang máy|a machine carrying people between floors|Take the elevator to the fourth floor.|Đi thang máy lên tầng bốn.
+amenity|əˈmiːnəti|tiện nghi|a feature that makes a place more comfortable|A gym is one useful amenity at the hotel.|Phòng tập là một tiện nghi hữu ích ở khách sạn.
+# green-living|Sống xanh và tái chế|♻️
+recycling|ˌriːˈsaɪklɪŋ|việc tái chế|processing used materials so they can be used again|Our building collects paper for recycling.|Tòa nhà thu gom giấy để tái chế.
+waste sorting|ˈweɪst ˌsɔːtɪŋ|phân loại rác|separating discarded materials into groups|The signs explain waste sorting.|Các biển hướng dẫn cách phân loại rác.
+compost|ˈkɒmpɒst|phân ủ hữu cơ|decomposed organic matter used to enrich soil|Mix a little compost into the garden soil.|Trộn một ít phân ủ vào đất vườn.
+compost bin|ˈkɒmpɒst bɪn|thùng ủ phân|a container for turning organic waste into compost|We put vegetable scraps in the compost bin.|Chúng tôi bỏ rau củ thừa vào thùng ủ phân.
+landfill|ˈlændfɪl|bãi chôn lấp rác|a site where waste is buried|Less food waste goes to landfill now.|Hiện nay ít rác thực phẩm bị đưa đến bãi chôn lấp hơn.
+litter|ˈlɪtə|rác vứt bừa bãi|small pieces of waste left in public places|Volunteers collected litter along the path.|Tình nguyện viên nhặt rác dọc lối đi.
+collection point|kəˈlekʃən pɔɪnt|điểm thu gom|a place where materials are gathered for pickup|Take used batteries to the collection point.|Mang pin đã dùng đến điểm thu gom.
+reusable bag|ˌriːˈjuːzəbəl bæɡ|túi dùng nhiều lần|a bag intended to be used repeatedly|I keep a reusable bag in my backpack.|Tôi để một túi dùng nhiều lần trong ba lô.
+refill station|ˈriːfɪl ˌsteɪʃən|điểm châm thêm|a place where containers can be filled again|The gym installed a water refill station.|Phòng tập lắp một điểm châm thêm nước.
+recycling bin|riːˈsaɪklɪŋ bɪn|thùng chứa rác tái chế|a container for reusable material collected for processing|Put dry paper in the recycling bin.|Bỏ giấy khô vào thùng chứa rác tái chế.
+food waste|ˈfuːd weɪst|thực phẩm bỏ đi|food discarded instead of eaten|We froze leftovers to reduce food waste.|Chúng tôi đông lạnh đồ ăn thừa để giảm lãng phí thực phẩm.
+leftovers|ˈleftəʊvəz|đồ ăn thừa|food remaining after a meal|I packed the leftovers for lunch.|Tôi gói đồ ăn thừa để dùng vào bữa trưa.
+glass jar|ˈɡlɑːs dʒɑː|lọ thủy tinh|a glass container with a wide opening|We reused the glass jar for spices.|Chúng tôi dùng lại lọ thủy tinh để đựng gia vị.
+aluminium can|ˌæləˈmɪniəm kæn|lon nhôm|a thin aluminium container for food or drinks|Rinse the aluminium can before recycling it.|Tráng lon nhôm trước khi đem tái chế.
+cardboard|ˈkɑːdbɔːd|bìa cứng|thick paper used for containers|Flatten the cardboard before collection.|Hãy ép bìa cứng phẳng trước khi thu gom.
+paperboard|ˈpeɪpəbɔːd|giấy bìa|stiff heavy paper used for boxes or covers|The cereal box is made of paperboard.|Hộp ngũ cốc làm bằng giấy bìa.
+solar panel|ˈsəʊlə ˌpænəl|tấm pin mặt trời|a panel that turns sunlight into usable energy|A solar panel powers the garden lights.|Một tấm pin mặt trời cấp điện cho đèn vườn.
+wind turbine|ˈwɪnd ˌtɜːbaɪn|tuabin gió|a machine using the wind to generate power|The wind turbine turns slowly on calm days.|Tuabin gió quay chậm vào những ngày lặng gió.
+renewable energy|rɪˌnjuːəbəl ˈenədʒi|năng lượng tái tạo|energy from sources naturally replenished|The town buys renewable energy for its offices.|Thị trấn mua năng lượng tái tạo cho các văn phòng.
+energy saving|ˈenədʒi ˌseɪvɪŋ|việc tiết kiệm năng lượng|the practice of reducing energy use|Energy saving begins with small daily choices.|Tiết kiệm năng lượng bắt đầu từ những lựa chọn nhỏ hằng ngày.
+insulation|ˌɪnsjəˈleɪʃən|lớp cách nhiệt|material that slows the movement of heat|Roof insulation keeps the rooms warmer.|Lớp cách nhiệt trên mái giữ các phòng ấm hơn.
+water meter|ˈwɔːtə ˌmiːtə|đồng hồ nước|a device measuring how much water is used|Check the water meter at the end of the month.|Kiểm tra đồng hồ nước vào cuối tháng.
+rain barrel|ˈreɪn ˌbærəl|thùng hứng nước mưa|a large container that collects rainwater|We use a rain barrel to water the garden.|Chúng tôi dùng thùng hứng nước mưa để tưới vườn.
+community garden|kəˈmjuːnəti ˌɡɑːdən|vườn cộng đồng|a shared place where neighbors grow plants|Neighbors planted herbs in the community garden.|Hàng xóm trồng rau thơm trong vườn cộng đồng.
+seedling|ˈsiːdlɪŋ|cây con|a young plant grown from a seed|Each seedling needs space to grow.|Mỗi cây con cần có chỗ để phát triển.
+mulch|mʌltʃ|lớp phủ gốc cây|material spread over soil to protect it|Mulch helped the soil stay moist.|Lớp phủ gốc giúp đất giữ ẩm.
+pollinator|ˈpɒlɪneɪtə|loài thụ phấn|an animal that transfers pollen between flowers|Bees are a common pollinator in gardens.|Ong là loài thụ phấn phổ biến trong vườn.
+habitat|ˈhæbɪtæt|môi trường sống|the natural place where an organism lives|The pond provides habitat for frogs.|Ao tạo môi trường sống cho ếch.
+air quality|ˈeə ˌkwɒləti|chất lượng không khí|a measure of how clean the air is|The station monitors local air quality.|Trạm theo dõi chất lượng không khí tại địa phương.
+carbon footprint|ˌkɑːbən ˈfʊtprɪnt|dấu chân carbon|the greenhouse gases linked to an activity or person|Taking the train can reduce your carbon footprint.|Đi tàu có thể giúp giảm dấu chân carbon của bạn.

@@ -19,6 +19,14 @@ class QuizRepository(private val api: ApiService,private val store: LearningStor
     }
     private fun token() = store.token ?: error("Hãy đăng nhập để làm Quiz.")
     private fun check(expected: String) { if (store.token!=expected) throw CancellationException("Session changed") }
+    suspend fun history(offset: Int): Result<QuizHistoryDto> = apiResult {
+        val expected = token()
+        api.getQuizHistory(offset, "Bearer $expected").requireData().also { check(expected) }
+    }
+    suspend fun historyDetail(id: Long): Result<QuizAttemptDto> = apiResult {
+        val expected = token()
+        api.getQuiz(id, "Bearer $expected").requireData().also { check(expected) }
+    }
     private fun remember(data: QuizAttemptDto) {
         catalog.remember(data.questions.flatMap { listOf(it.word)+it.options })
     }

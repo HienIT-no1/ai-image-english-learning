@@ -2,7 +2,7 @@ from datetime import datetime,timezone
 from uuid import UUID,uuid4
 import random
 from fastapi import HTTPException
-from sqlalchemy import select
+from sqlalchemy import func, or_, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 from app.models.quiz import QuizAttempt,QuizAnswer
@@ -13,9 +13,23 @@ from app.repositories.topic_access import PURCHASE_REQUIRED, locked_vocabulary_i
 from app.repositories.vocabulary_repository import get_all_vocabularies
 from app.repositories.learning_repository import record_event,summary
 from app.schemas.quiz import QuizStart,QuizSubmit,QuizResponse,QuizFeedback,AnswerResponse
+from app.schemas.quiz import QuizHistoryEntry, QuizHistoryPage
 from app.schemas.vocabulary import VocabularyResponse
 
 KINDS=['IMAGE_TO_WORD','WORD_TO_IMAGE','LISTENING','FILL_BLANK']
+
+
+def history(db: Session, user_id: int, offset: int, limit: int) -> QuizHistoryPage:
+    end_time = func.coalesce(QuizAttempt.completed_at, QuizAttempt.aborted_at).label("finished_at")
+    answered = select(func.count(QuizAnswer.answer_id)).where(
+        QuizAnswer.attempt_id == QuizAttempt.attempt_id
+    ).correlate(QuizAttempt).scalar_subquery().label("answered_count")
+    rows = db.execute(select(
+        QuizAttempt.attempt_id, QuizAttempt.quiz_type, QuizAttempt.total_questions, QuizAttempt.correct_answers,
+        answered, end_time, QuizAttempt.completed_at.is_not(None).label("completed"),
+    ).where(QuizAttempt.user_id == user_id, or_(QuizAttempt.completed_at.is_not(None), QuizAttempt.aborted_at.is_not(None)))
+        .order_by(end_time.desc(), QuizAttempt.attempt_id.desc()).offset(offset).limit(limit + 1)).mappings().all()
+    return QuizHistoryPage(items=[QuizHistoryEntry.model_validate(row) for row in rows[:limit]], has_more=len(rows) > limit)
 
 def owned(db:Session,user_id:int,attempt_id:int,lock=False)->QuizAttempt:
     query=select(QuizAttempt).where(QuizAttempt.attempt_id==attempt_id,QuizAttempt.user_id==user_id)

@@ -65,7 +65,7 @@ def main():
             src.execute(text('SET TRANSACTION READ ONLY'))
             catalog = {table: [dict(r) for r in src.execute(text(f'SELECT * FROM public.{table}')).mappings()] for table in names}
         with test.begin() as c:
-            c.execute(text('TRUNCATE vocabulary_topics,topics CASCADE'))
+            c.execute(text('TRUNCATE topics,vocabularies CASCADE'))
             metadata = MetaData()
             for table in names:
                 target = Table(table, metadata, autoload_with=c)

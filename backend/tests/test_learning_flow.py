@@ -101,6 +101,14 @@ def test_quiz_server_scoring_retry_resume_and_ownership(api, monkeypatch, kind):
     result = client.post(base+"/complete", headers=ha)
     assert result.status_code == 200
     assert result.json()["completed"] and result.json()["correct_answers"] == 3
+    history = client.get("/quizzes/history?limit=1", headers=ha).json()
+    assert not history["has_more"] and len(history["items"]) == 1
+    entry = history["items"][0]
+    assert entry["attempt_id"] == quiz["attempt_id"] and entry["completed"]
+    assert (entry["answered_count"], entry["correct_answers"]) == (4, 3)
+    assert client.get("/quizzes/history", headers=hb).json()["items"] == []
+    assert client.get("/quizzes/history").status_code == 401
+    assert len([answer for answer in client.get(base, headers=ha).json()["answers"] if not answer["is_correct"]]) == 1
     assert client.post(base+"/complete", headers=ha).json() == result.json()
     data = client.get("/learning/me", headers=ha).json()
     assert (data["quiz_runs"], data["quiz_correct"], data["quiz_total"], data["today_count"], data["review_count"]) == (1, 3, 4, 5, 5)
@@ -120,6 +128,7 @@ def test_abort_and_empty_catalog(api):
     quiz = client.post("/quizzes", headers=ha, json=request).json()
     base = f"/quizzes/{quiz['attempt_id']}"
     assert client.post(base+"/abort", headers=ha).json()["aborted"]
+    assert client.get("/quizzes/history", headers=ha).json()["items"][0]["completed"] is False
     assert client.post(base+"/abort", headers=ha).status_code == 200
     assert client.post(base+"/answers", headers=ha, json={"question_id": quiz["questions"][0]["question_id"], "answer": "cat"}).status_code == 409
     assert client.post(base+"/complete", headers=ha).status_code == 409
