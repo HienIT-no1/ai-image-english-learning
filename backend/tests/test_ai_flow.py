@@ -161,3 +161,27 @@ def test_cloudinary_errors_do_not_expose_provider_credentials(monkeypatch):
     monkeypatch.setattr(cloudinary_service.cloudinary.uploader,'upload',fail)
     with pytest.raises(ImageStorageError) as error:cloudinary_service.upload_image_bytes(photo())
     assert 'DO-NOT-EXPOSE' not in str(error.value)
+
+
+def test_capture_bakes_exif_orientation_before_cloud_upload(api,detections,monkeypatch):
+    client,_,_=api
+    _,headers=register(client,'ai_exif')
+    raw_buf=io.BytesIO()
+    img=Image.new('RGB',(40,20),'white')
+    exif=img.getexif()
+    exif[0x0112]=6  # EXIF Rotate 90 CW -> upright dimensions should be (20, 40)
+    img.save(raw_buf,'JPEG',exif=exif)
+
+    uploaded=[]
+    def fake_upload(data,**kwargs):
+        uploaded.append(data)
+        return UploadedImage('https://example.test/upright.jpg','qa/upright')
+    monkeypatch.setattr(ai_service,'upload_image_bytes',fake_upload)
+
+    result=client.post('/ai/detect/capture',headers=headers,files={'file':('rotated.jpg',raw_buf.getvalue(),'image/jpeg')})
+    assert result.status_code==200
+    assert result.json()['image_width']==20 and result.json()['image_height']==40
+    assert len(uploaded)==1
+    with Image.open(io.BytesIO(uploaded[0])) as saved_img:
+        assert saved_img.size==(20,40)
+        assert saved_img.getexif().get(0x0112,1)==1

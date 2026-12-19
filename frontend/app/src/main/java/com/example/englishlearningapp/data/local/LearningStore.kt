@@ -125,6 +125,9 @@ class LearningStore(private val context: Context) {
     var activeQuiz: String?
         get() = prefs.getString("active_quiz",null)
         set(value) { prefs.edit().putString("active_quiz",value).apply() }
+    var activeQuizMode: String?
+        get() = prefs.getString("active_quiz_mode", null)
+        set(value) { prefs.edit().putString("active_quiz_mode", value).apply() }
     var pendingQuizAnswer: String?
         get() = prefs.getString("pending_quiz_answer",null)
         set(value) { prefs.edit().putString("pending_quiz_answer",value).apply() }

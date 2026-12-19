@@ -43,6 +43,30 @@ def decode_image(data: bytes) -> np.ndarray:
     except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError) as exc:
         raise InvalidImageError("Không đọc được ảnh. Hãy chọn một file ảnh hợp lệ.") from exc
 
+
+def normalize_image_orientation(data: bytes) -> bytes:
+    """Bake non-normal EXIF orientation into pixel data so cloud uploads stay upright everywhere."""
+    if not data or len(data) > MAX_IMAGE_BYTES:
+        return data
+    try:
+        with Image.open(io.BytesIO(data)) as image:
+            orientation = image.getexif().get(0x0112, 1)
+            if orientation in (None, 1):
+                return data
+            fmt = (image.format or "JPEG").upper()
+            transposed = ImageOps.exif_transpose(image)
+            if fmt == "JPEG" and transposed.mode not in ("RGB", "L"):
+                transposed = transposed.convert("RGB")
+            out = io.BytesIO()
+            save_kwargs: dict[str, object] = {"format": fmt if fmt in {"JPEG", "PNG", "WEBP"} else "JPEG"}
+            if save_kwargs["format"] == "JPEG":
+                save_kwargs["quality"] = 92
+            transposed.save(out, **save_kwargs)
+            normalized = out.getvalue()
+            return normalized if len(normalized) <= MAX_IMAGE_BYTES else data
+    except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError):
+        return data
+
 @lru_cache(maxsize=2)
 def _load_model(filename):
     path = BASE_DIR / "weights" / filename

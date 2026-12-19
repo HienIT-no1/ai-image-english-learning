@@ -10,7 +10,7 @@ from app.models.user import User
 from app.models.vocabulary import Vocabulary, VocabularyMeaning
 from app.repositories.topic_access import locked_vocabulary_ids
 from app.schemas.ai import BoundingBox, DetectionItem, VocabularyDetail
-from app.services.ai_detection import decode_image, detect_candidates
+from app.services.ai_detection import decode_image, detect_candidates, normalize_image_orientation
 from app.services.cloudinary_service import upload_image_bytes, delete_uploaded_image, ImageStorageError
 
 logger=logging.getLogger(__name__)
@@ -586,7 +586,8 @@ def capture_and_save(image_bytes: bytes, user_id: int, db: Session, conf: float=
               "count":len(detections),"detections":detections}
     if not detections:return response
     try:
-        asset=upload_image_bytes(image_bytes,folder="app_img_eng")
+        upload_bytes=normalize_image_orientation(image_bytes)
+        asset=upload_image_bytes(upload_bytes,folder="app_img_eng")
     except Exception:
         db.rollback();raise
     try:

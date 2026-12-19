@@ -1,11 +1,21 @@
 package com.example.englishlearningapp.ui
 
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Bundle
+import android.speech.RecognitionListener
+import android.speech.RecognizerIntent
+import android.speech.SpeechRecognizer
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
 import com.example.englishlearningapp.R
+import com.example.englishlearningapp.data.model.PronunciationMatcher
+import com.example.englishlearningapp.data.model.PronunciationResult
 import com.example.englishlearningapp.data.model.Word
 import com.example.englishlearningapp.data.model.*
 import com.example.englishlearningapp.data.mapper.toWord
@@ -37,6 +47,7 @@ class PracticeFragment : ScreenFragment() {
         tile("▦","Nhìn từ chọn ảnh","Chọn hình minh họa đúng với từ",Palette.purple) { go(R.id.quizFragment,"mode" to "word") }
         tile("♫","Nghe chọn đáp án","Luyện nghe bằng giọng đọc trên thiết bị",Palette.blue) { go(R.id.quizFragment,"mode" to "listen") }
         tile("✎","Điền từ còn thiếu","Nhìn hình và viết lại từ tiếng Anh",Palette.orange) { go(R.id.quizFragment,"mode" to "fill") }
+        tile("🎙️","Luyện phát âm","Đọc to từ tiếng Anh để kiểm tra phát âm",Palette.purple) { go(R.id.quizFragment,"mode" to "speak") }
         button("Thử thách tổng hợp • 8 câu",Palette.green) { go(R.id.quizFragment,"mode" to "mixed") }
         notice("Câu hỏi lấy từ kho từ trên máy chủ, ưu tiên từ đã lưu. Bắt đầu dạng khác sẽ dừng bài Quiz đang làm. Hình minh họa hiện dùng biểu tượng và nghĩa tiếng Việt.")
     }
@@ -148,13 +159,135 @@ class QuizFragment : ScreenFragment() {
     private var loading=true
     private var sending=false
     private var failure: String?=null
+    private var listening=false
+    private var speechPartial=""
+    private var speechError: String?=null
+    private var pronunciationResult: PronunciationResult?=null
+    private var speechRecognizer: SpeechRecognizer?=null
+    private var pendingSpeechWord: String?=null
     private val mode get()=arguments?.getString("mode") ?: "mixed"
+    private val isSpeakMode get()=mode=="speak"
+    private val micPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) {
+            pendingSpeechWord?.let { startListening(it) }
+        } else {
+            speechError = "Bạn chưa cấp quyền Micro. Hãy bật quyền Micro để luyện phát âm."
+            if (view != null) refresh()
+        }
+        pendingSpeechWord = null
+    }
     override fun onViewCreated(view: View,savedInstanceState: Bundle?) {
         super.onViewCreated(view,savedInstanceState)
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner,object: OnBackPressedCallback(true) {
             override fun handleOnBackPressed() { confirmExit() }
         })
         load()
+    }
+    override fun onDestroyView() {
+        destroyRecognizer()
+        super.onDestroyView()
+    }
+    private fun destroyRecognizer() {
+        listening = false
+        speechRecognizer?.runCatching {
+            cancel()
+            destroy()
+        }
+        speechRecognizer = null
+    }
+    private fun startOrStopListening(targetWord: String) {
+        if (listening) {
+            listening = false
+            speechRecognizer?.runCatching { stopListening() }
+            refresh()
+            return
+        }
+        if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            pendingSpeechWord = targetWord
+            micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+            return
+        }
+        startListening(targetWord)
+    }
+    private fun startListening(targetWord: String) {
+        if (!SpeechRecognizer.isRecognitionAvailable(requireContext())) {
+            speechError = "Thiết bị chưa hỗ trợ nhận diện giọng nói. Bạn có thể bấm Bỏ qua để tiếp tục."
+            refresh()
+            return
+        }
+        destroyRecognizer()
+        speechError = null
+        speechPartial = ""
+        pronunciationResult = null
+        val recognizer = SpeechRecognizer.createSpeechRecognizer(requireContext())
+        speechRecognizer = recognizer
+        recognizer.setRecognitionListener(object : RecognitionListener {
+            override fun onReadyForSpeech(params: Bundle?) {
+                if (!isAdded || view == null) return
+                listening = true
+                refresh()
+            }
+            override fun onBeginningOfSpeech() {}
+            override fun onRmsChanged(rmsdB: Float) {}
+            override fun onBufferReceived(buffer: ByteArray?) {}
+            override fun onEndOfSpeech() {
+                if (!isAdded || view == null) return
+                listening = false
+                refresh()
+            }
+            override fun onError(error: Int) {
+                if (!isAdded || view == null) return
+                listening = false
+                speechError = when (error) {
+                    SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT ->
+                        "Chưa nghe rõ từ bạn nói. Hãy bấm nói lại gần micro hơn."
+                    SpeechRecognizer.ERROR_AUDIO -> "Lỗi thu âm từ micro."
+                    SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT ->
+                        "Cần kết nối mạng để nhận diện giọng nói trên thiết bị này."
+                    SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS ->
+                        "Chưa có quyền Micro."
+                    else -> "Không nhận diện được giọng nói (mã $error). Hãy thử lại."
+                }
+                refresh()
+            }
+            override fun onPartialResults(partialResults: Bundle?) {
+                if (!isAdded || view == null) return
+                val partial = partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull().orEmpty()
+                if (partial.isNotBlank()) {
+                    speechPartial = partial
+                    refresh()
+                }
+            }
+            override fun onResults(results: Bundle?) {
+                if (!isAdded || view == null) return
+                listening = false
+                val candidates = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION).orEmpty()
+                val match = PronunciationMatcher.evaluate(targetWord, candidates)
+                pronunciationResult = match
+                speechPartial = ""
+                if (match.isCorrect) {
+                    speechError = null
+                    answer(PronunciationMatcher.submissionAnswer(targetWord, match))
+                } else {
+                    refresh()
+                }
+            }
+            override fun onEvent(eventType: Int, params: Bundle?) {}
+        })
+        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-US")
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "en-US")
+            putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+            putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
+        }
+        listening = true
+        refresh()
+        runCatching { recognizer.startListening(intent) }.onFailure {
+            destroyRecognizer()
+            speechError = "Không khởi động được micro nhận diện giọng nói."
+            refresh()
+        }
     }
     private fun load() {
         loading=true;failure=null;refresh()
@@ -183,18 +316,54 @@ class QuizFragment : ScreenFragment() {
         progress(index,data.totalQuestions,color=Palette.green)
         val prompt=column(color=Palette.elevated,padding=24)
         prompt.id=R.id.quiz_prompt;prompt.tag=question.questionId
-        text(when(kind) {
-            "WORD_TO_IMAGE"->"Chọn biểu tượng và nghĩa tương ứng"
-            "LISTENING"->"Nghe và chọn từ bạn nghe được"
-            "FILL_BLANK"->"Viết từ tiếng Anh tương ứng"
-            else->"Chọn từ tiếng Anh tương ứng"
-        },18,bold=true,parent=prompt,center=true)
-        when(kind) {
-            "WORD_TO_IMAGE" -> text(word.english,34,Palette.blue,true,prompt,true)
-            "LISTENING" -> button("♫  Bấm để nghe",parent=prompt) { speak(word.english) }
-            else -> { text(word.symbol,76,parent=prompt,center=true);text(word.meaning,16,parent=prompt,center=true) }
+        if (isSpeakMode) {
+            text("Đọc to từ tiếng Anh sau",18,bold=true,parent=prompt,center=true)
+            text(word.english,34,Palette.purple,true,prompt,true)
+            if (word.ipa.isNotBlank()) text(word.ipa,16,Palette.blue,parent=prompt,center=true)
+            text("${word.symbol} ${word.meaning}",15,Palette.muted,parent=prompt,center=true)
+            button("♫  Nghe mẫu",outlined=true,parent=prompt) { speak(word.english) }
+        } else {
+            text(when(kind) {
+                "WORD_TO_IMAGE"->"Chọn biểu tượng và nghĩa tương ứng"
+                "LISTENING"->"Nghe và chọn từ bạn nghe được"
+                "FILL_BLANK"->"Viết từ tiếng Anh tương ứng"
+                else->"Chọn từ tiếng Anh tương ứng"
+            },18,bold=true,parent=prompt,center=true)
+            when(kind) {
+                "WORD_TO_IMAGE" -> text(word.english,34,Palette.blue,true,prompt,true)
+                "LISTENING" -> button("♫  Bấm để nghe",parent=prompt) { speak(word.english) }
+                else -> { text(word.symbol,76,parent=prompt,center=true);text(word.meaning,16,parent=prompt,center=true) }
+            }
         }
-        if (kind=="FILL_BLANK") {
+        if (isSpeakMode) {
+            if (feedback==null && pendingAnswer==null) {
+                button(
+                    if (listening) "⏹️  Đang nghe… (Chạm để dừng)" else "🎙️  Nhấn để nói",
+                    if (listening) Palette.orange else Palette.purple
+                ) {
+                    startOrStopListening(word.english)
+                }.isEnabled = !sending
+                if (listening && speechPartial.isNotBlank()) {
+                    notice("Đang nhận diện: \"$speechPartial\"")
+                }
+                speechError?.let { msg ->
+                    val errBox = column(color=Palette.surface)
+                    text(msg,13,Palette.orange,parent=errBox)
+                }
+                pronunciationResult?.takeIf { !it.isCorrect }?.let { res ->
+                    val missBox = column(color=Palette.surface)
+                    val heard = res.heardText.ifBlank { "…" }
+                    text("✕  Chưa khớp (${res.scorePercent}%)",15,Palette.red,true,missBox)
+                    text("Máy nghe được: \"$heard\". Hãy bấm 🎙️ để nói lại.",13,Palette.muted,parent=missBox)
+                }
+                button("Bỏ qua câu này (tính sai)",outlined=true) {
+                    destroyRecognizer()
+                    val fallback = pronunciationResult?.let { PronunciationMatcher.submissionAnswer(word.english, it) }
+                        ?: "[pronunciation_skipped]"
+                    answer(fallback)
+                }.isEnabled = !sending && !listening
+            }
+        } else if (kind=="FILL_BLANK") {
             val input=field("Nhập từ tiếng Anh",draft,viewId=R.id.input_quiz_answer)
             input.isSaveEnabled=false;input.isEnabled=feedback==null && !sending && pendingAnswer==null
             input.addTextChangedListener(object: android.text.TextWatcher {
@@ -223,7 +392,11 @@ class QuizFragment : ScreenFragment() {
             text("${result.correctAnswer} • ${word.meaning}",16,parent=info)
             text(word.example,13,Palette.muted,parent=info)
             button(if(index+1==data.totalQuestions) "Xem kết quả  →" else "Câu tiếp theo  →",Palette.green) {
-                if (index+1==data.totalQuestions) finish() else { index++;feedback=null;draft="";failure=null;refresh(false) }
+                if (index+1==data.totalQuestions) finish() else {
+                    destroyRecognizer()
+                    index++;feedback=null;draft="";failure=null;speechPartial="";speechError=null;pronunciationResult=null
+                    refresh(false)
+                }
             }.isEnabled=!sending
         }
     }

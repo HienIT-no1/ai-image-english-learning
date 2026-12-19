@@ -2,11 +2,16 @@ package com.example.englishlearningapp.ui
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.content.res.ColorStateList
 import android.graphics.Bitmap
+import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
+import android.view.Gravity
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.camera.core.CameraSelector
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
@@ -17,6 +22,7 @@ import com.example.englishlearningapp.data.model.DetectionItemDto
 import com.example.englishlearningapp.data.model.Word
 import com.example.englishlearningapp.data.model.RecognitionHistoryEntry
 import com.example.englishlearningapp.data.model.RecognitionHistoryCodec
+import com.google.android.material.button.MaterialButton
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.ensureActive
 import java.io.File
@@ -27,6 +33,7 @@ import java.util.Locale
 class CameraFragment : ScreenFragment() {
     private var image: String? = null
     private var hasCameraPermission = false
+    private var lensFacing: Int = CameraSelector.LENS_FACING_BACK
 
     // Steady detection tracking
     private var steadyWord: String? = null
@@ -56,6 +63,8 @@ class CameraFragment : ScreenFragment() {
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         image = state?.getString("image")
+        lensFacing = state?.getInt("lens_facing", CameraSelector.LENS_FACING_BACK)
+            ?: CameraSelector.LENS_FACING_BACK
         hasCameraPermission = ContextCompat.checkSelfPermission(
             requireContext(),
             Manifest.permission.CAMERA
@@ -65,6 +74,7 @@ class CameraFragment : ScreenFragment() {
     override fun onSaveInstanceState(state: Bundle) {
         super.onSaveInstanceState(state)
         state.putString("image", image)
+        state.putInt("lens_facing", lensFacing)
     }
 
     override fun render() {
@@ -104,18 +114,72 @@ class CameraFragment : ScreenFragment() {
 
         // Live CameraX view
         val camContainer = column(color = Palette.elevated, padding = 4)
+        val camFrame = FrameLayout(requireContext())
         val realtimeCam = CameraRealtimeView(
             context = requireContext(),
             lifecycleOwner = viewLifecycleOwner,
-            aiRepository = ai
+            aiRepository = ai,
+            initialLensFacing = lensFacing
         ) { detections ->
             handleDetections(detections)
         }
         realtimeCamView = realtimeCam
-        camContainer.addView(realtimeCam, LinearLayout.LayoutParams(-1, dp(320)))
+        camFrame.addView(realtimeCam, FrameLayout.LayoutParams(-1, -1))
+
+        val flipButton = MaterialButton(requireContext()).apply {
+            isAllCaps = false
+            textSize = 13f
+            cornerRadius = dp(20)
+            insetTop = 0
+            insetBottom = 0
+            minHeight = dp(40)
+            minWidth = dp(48)
+            setPadding(dp(14), dp(8), dp(14), dp(8))
+            backgroundTintList = ColorStateList.valueOf(0xCC191D30.toInt())
+            setTextColor(Color.WHITE)
+            strokeWidth = dp(1)
+            strokeColor = ColorStateList.valueOf(0x55FFFFFF)
+        }
+        fun updateFlipButtonLabel(facing: Int) {
+            val isFront = facing == CameraSelector.LENS_FACING_FRONT
+            flipButton.text = if (isFront) "🔄 Cam sau" else "🔄 Cam trước"
+            flipButton.contentDescription = if (isFront) "Xoay sang camera sau" else "Xoay sang camera trước"
+        }
+        updateFlipButtonLabel(lensFacing)
+        realtimeCam.onLensFacingChanged = { activeFacing ->
+            if (isAdded && view != null) {
+                lensFacing = activeFacing
+                updateFlipButtonLabel(activeFacing)
+            }
+        }
+        flipButton.setOnClickListener {
+            flipButton.isEnabled = false
+            val targetFront = realtimeCam.lensFacing != CameraSelector.LENS_FACING_FRONT
+            realtimeCam.switchCamera { switched, currentFacing ->
+                if (!isAdded || view == null) return@switchCamera
+                lensFacing = currentFacing
+                updateFlipButtonLabel(currentFacing)
+                flipButton.isEnabled = true
+                if (switched) {
+                    steadyWord = null
+                    steadyStartTime = 0L
+                    lastShownWord = null
+                } else {
+                    toast(if (targetFront) "Thiết bị không có camera trước." else "Thiết bị không có camera sau.")
+                }
+            }
+        }
+        camFrame.addView(
+            flipButton,
+            FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.END).apply {
+                topMargin = dp(10)
+                marginEnd = dp(10)
+            }
+        )
+        camContainer.addView(camFrame, LinearLayout.LayoutParams(-1, dp(320)))
 
         // 3. Nút chụp ảnh để lưu vào CSDL
-        button("📸 Chụp & Lưu vào CSDL", Palette.purple) {
+        button("📸 Chụp ảnh", Palette.purple) {
             captureAndSave(realtimeCam)
         }
 

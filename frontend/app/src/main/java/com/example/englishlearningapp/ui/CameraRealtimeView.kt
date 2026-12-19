@@ -16,10 +16,12 @@ import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.example.englishlearningapp.data.model.DetectionItemDto
 import com.example.englishlearningapp.data.repository.AiRepository
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -41,6 +43,9 @@ class CameraRealtimeView @JvmOverloads constructor(
     private var aiRepository: AiRepository? = null
     private var onDetections: ((List<DetectionItemDto>) -> Unit)? = null
     var onError: ((Throwable) -> Unit)? = null
+    var onLensFacingChanged: ((Int) -> Unit)? = null
+    var lensFacing: Int = CameraSelector.LENS_FACING_BACK
+        private set
 
     private val previewView = PreviewView(context).apply {
         scaleType = PreviewView.ScaleType.FILL_CENTER
@@ -49,15 +54,22 @@ class CameraRealtimeView @JvmOverloads constructor(
 
     private var loopJob: Job? = null
     private var isAnalyzing = false
+    private var cameraSession = 0
 
     constructor(
         context: Context,
         lifecycleOwner: LifecycleOwner,
         aiRepository: AiRepository,
+        initialLensFacing: Int = CameraSelector.LENS_FACING_BACK,
         onDetections: ((List<DetectionItemDto>) -> Unit)? = null
     ) : this(context) {
         this.lifecycleOwner = lifecycleOwner
         this.aiRepository = aiRepository
+        this.lensFacing = if (initialLensFacing == CameraSelector.LENS_FACING_FRONT) {
+            CameraSelector.LENS_FACING_FRONT
+        } else {
+            CameraSelector.LENS_FACING_BACK
+        }
         this.onDetections = onDetections
     }
 
@@ -69,33 +81,91 @@ class CameraRealtimeView @JvmOverloads constructor(
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         val owner = lifecycleOwner ?: return
-        startCamera(owner)
+        startCamera(owner, lensFacing, isExplicitSwitch = false)
     }
 
-    private fun startCamera(owner: LifecycleOwner) {
+    /** Switches between rear and front camera without interrupting the active camera if unsupported. */
+    fun switchCamera(onResult: ((Boolean, Int) -> Unit)? = null) {
+        val owner = lifecycleOwner
+        if (owner == null || !isAttachedToWindow) {
+            onResult?.invoke(false, lensFacing)
+            return
+        }
+        val nextFacing = toggleLensFacing(lensFacing)
+        startCamera(owner, nextFacing, isExplicitSwitch = true, onResult = onResult)
+    }
+
+    private fun selectorFor(facing: Int): CameraSelector =
+        if (facing == CameraSelector.LENS_FACING_FRONT) {
+            CameraSelector.DEFAULT_FRONT_CAMERA
+        } else {
+            CameraSelector.DEFAULT_BACK_CAMERA
+        }
+
+    private fun startCamera(
+        owner: LifecycleOwner,
+        requestedFacing: Int,
+        isExplicitSwitch: Boolean,
+        onResult: ((Boolean, Int) -> Unit)? = null
+    ) {
+        val bindToken = ++cameraSession
+        loopJob?.cancel()
+        isAnalyzing = false
+        overlayView.updateDetections(emptyList(), 0, 0)
+
         val cameraProviderFuture = ProcessCameraProvider.getInstance(context)
         cameraProviderFuture.addListener({
-            val cameraProvider = cameraProviderFuture.get()
+            if (bindToken != cameraSession || !isAttachedToWindow ||
+                owner.lifecycle.currentState == Lifecycle.State.DESTROYED
+            ) {
+                onResult?.invoke(false, lensFacing)
+                return@addListener
+            }
+
+            val cameraProvider = runCatching { cameraProviderFuture.get() }.getOrElse { err ->
+                onError?.invoke(err)
+                onResult?.invoke(false, lensFacing)
+                return@addListener
+            }
+
+            val hasBack = runCatching { cameraProvider.hasCamera(CameraSelector.DEFAULT_BACK_CAMERA) }.getOrDefault(false)
+            val hasFront = runCatching { cameraProvider.hasCamera(CameraSelector.DEFAULT_FRONT_CAMERA) }.getOrDefault(false)
+            val targetFacing = resolveLensFacing(requestedFacing, isExplicitSwitch, hasBack, hasFront)
+
+            if (targetFacing == null) {
+                if (isExplicitSwitch && (hasBack || hasFront)) {
+                    startDetectionLoop(owner, bindToken)
+                }
+                onResult?.invoke(false, lensFacing)
+                return@addListener
+            }
+
             val preview = Preview.Builder().build().also {
                 it.setSurfaceProvider(previewView.surfaceProvider)
             }
-            val cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA
 
             try {
                 cameraProvider.unbindAll()
-                cameraProvider.bindToLifecycle(owner, cameraSelector, preview)
-                startDetectionLoop(owner)
-            } catch (_: Exception) { }
+                cameraProvider.bindToLifecycle(owner, selectorFor(targetFacing), preview)
+                lensFacing = targetFacing
+                onLensFacingChanged?.invoke(lensFacing)
+                startDetectionLoop(owner, bindToken)
+                onResult?.invoke(true, lensFacing)
+            } catch (e: Exception) {
+                onError?.invoke(e)
+                onResult?.invoke(false, lensFacing)
+            }
         }, ContextCompat.getMainExecutor(context))
     }
 
-    private fun startDetectionLoop(owner: LifecycleOwner) {
+    private fun startDetectionLoop(owner: LifecycleOwner, session: Int) {
         val repo = aiRepository ?: return
         loopJob?.cancel()
+        isAnalyzing = false
         loopJob = owner.lifecycleScope.launch {
-            while (isActive) {
+            while (isActive && session == cameraSession) {
                 delay(250) // Interval between detections (~4 FPS)
-                if (isAnalyzing || !isAttachedToWindow) continue
+                if (isAnalyzing || !isAttachedToWindow || session != cameraSession) continue
 
                 val bitmap = previewView.bitmap ?: continue
                 isAnalyzing = true
@@ -120,22 +190,33 @@ class CameraRealtimeView @JvmOverloads constructor(
                     }
 
                     val result = repo.detectRealtime(compressedBytes)
+                    if (session != cameraSession) continue
                     result.onSuccess { res ->
+                        if (session != cameraSession) return@onSuccess
                         overlayView.updateDetections(res.detections, res.imageWidth, res.imageHeight)
                         withContext(Dispatchers.Main) {
-                            onDetections?.invoke(res.detections)
+                            if (session == cameraSession) {
+                                onDetections?.invoke(res.detections)
+                            }
                         }
                     }.onFailure { err ->
                         withContext(Dispatchers.Main) {
-                            onError?.invoke(err)
+                            if (session == cameraSession) {
+                                onError?.invoke(err)
+                            }
                         }
                     }
                 } catch (e: Exception) {
+                    if (e is CancellationException) throw e
                     withContext(Dispatchers.Main) {
-                        onError?.invoke(e)
+                        if (session == cameraSession) {
+                            onError?.invoke(e)
+                        }
                     }
                 } finally {
-                    isAnalyzing = false
+                    if (session == cameraSession) {
+                        isAnalyzing = false
+                    }
                 }
             }
         }
@@ -145,9 +226,39 @@ class CameraRealtimeView @JvmOverloads constructor(
     fun getCurrentBitmap(): Bitmap? = previewView.bitmap
 
     override fun onDetachedFromWindow() {
+        cameraSession++
         loopJob?.cancel()
         loopJob = null
+        isAnalyzing = false
         super.onDetachedFromWindow()
+    }
+
+    companion object {
+        internal fun toggleLensFacing(currentFacing: Int): Int =
+            if (currentFacing == CameraSelector.LENS_FACING_FRONT) {
+                CameraSelector.LENS_FACING_BACK
+            } else {
+                CameraSelector.LENS_FACING_FRONT
+            }
+
+        internal fun resolveLensFacing(
+            requestedFacing: Int,
+            isExplicitSwitch: Boolean,
+            hasBackCamera: Boolean,
+            hasFrontCamera: Boolean
+        ): Int? {
+            val normalized = if (requestedFacing == CameraSelector.LENS_FACING_FRONT) {
+                CameraSelector.LENS_FACING_FRONT
+            } else {
+                CameraSelector.LENS_FACING_BACK
+            }
+            val hasRequested = if (normalized == CameraSelector.LENS_FACING_FRONT) hasFrontCamera else hasBackCamera
+            if (hasRequested) return normalized
+            if (isExplicitSwitch) return null
+            val fallback = toggleLensFacing(normalized)
+            val hasFallback = if (fallback == CameraSelector.LENS_FACING_FRONT) hasFrontCamera else hasBackCamera
+            return if (hasFallback) fallback else null
+        }
     }
 
     /**

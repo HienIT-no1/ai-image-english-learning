@@ -15,6 +15,7 @@ class QuizRepository(private val api: ApiService,private val store: LearningStor
     private val mutex=Mutex()
     val resumeMode: String? get() = store.activeQuiz?.let {
         val type=gson.fromJson(it,QuizStartRequest::class.java).quizType
+        if (type == "FILL_BLANK" && store.activeQuizMode == "speak") return@let "speak"
         when(type) { "IMAGE_TO_WORD"->"image";"WORD_TO_IMAGE"->"word";"LISTENING"->"listen";"FILL_BLANK"->"fill";else->"mixed" }
     }
     private fun token() = store.token ?: error("Hãy đăng nhập để làm Quiz.")
@@ -39,6 +40,7 @@ class QuizRepository(private val api: ApiService,private val store: LearningStor
             check(expected)
             store.pendingQuizAnswer=null
             store.activeQuiz=null
+            store.activeQuizMode=null
             return
         }
         check(expected);catalog.remember(listOf(response.feedback.word))
@@ -51,8 +53,9 @@ class QuizRepository(private val api: ApiService,private val store: LearningStor
         val expected=token()
         mutex.withLock {
         check(expected);flush(expected)
-        val type=when(mode) { "image"->"IMAGE_TO_WORD";"word"->"WORD_TO_IMAGE";"listen"->"LISTENING";"fill"->"FILL_BLANK";else->"MIXED" }
+        val type=when(mode) { "image"->"IMAGE_TO_WORD";"word"->"WORD_TO_IMAGE";"listen"->"LISTENING";"fill","speak"->"FILL_BLANK";else->"MIXED" }
         val previous=store.activeQuiz?.let { gson.fromJson(it,QuizStartRequest::class.java) }
+        val previousMode=store.activeQuizMode
         val old=previous?.let { request ->
             try {
                 api.startQuiz(request,"Bearer $expected").requireData()
@@ -60,11 +63,13 @@ class QuizRepository(private val api: ApiService,private val store: LearningStor
                 if (!error.requiresTopicPurchase) throw error
                 check(expected)
                 store.activeQuiz=null
+                store.activeQuizMode=null
                 null
             }
         }
         check(expected)
-        if (old!=null && previous?.quizType!=type && !old.completed && !old.aborted) {
+        val sameResumeMode = previous?.quizType == type && (type != "FILL_BLANK" || previousMode == mode || (previousMode == null && mode == "fill"))
+        if (old!=null && !sameResumeMode && !old.completed && !old.aborted) {
             try {
                 api.abortQuiz(old.attemptId,"Bearer $expected").requireData()
             } catch (error: ApiException) {
@@ -72,14 +77,18 @@ class QuizRepository(private val api: ApiService,private val store: LearningStor
             }
         }
         check(expected)
-        val data=if (old!=null && previous?.quizType==type && !old.aborted) old else {
+        val data=if (old!=null && sameResumeMode && !old.aborted) old else {
             val request=QuizStartRequest(type,8,UUID.randomUUID().toString())
             store.activeQuiz=gson.toJson(request)
+            store.activeQuizMode=mode
             api.startQuiz(request,"Bearer $expected").requireData()
         }
         check(expected)
         remember(data)
-        if (data.completed) store.activeQuiz=null
+        if (data.completed) {
+            store.activeQuiz=null
+            store.activeQuizMode=null
+        }
         data
     } }
     suspend fun answer(id: Long,questionId: String,value: String): Result<QuizAnswerResponse> = apiResult {
@@ -97,6 +106,6 @@ class QuizRepository(private val api: ApiService,private val store: LearningStor
         val expected=token()
         mutex.withLock {
         check(expected);val result=api.completeQuiz(id,"Bearer $expected").requireData();check(expected)
-        store.activeQuiz=null;remember(result);learning.load();result
+        store.activeQuiz=null;store.activeQuizMode=null;remember(result);learning.load();result
     } }
 }
